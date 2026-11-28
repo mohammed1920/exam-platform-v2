@@ -86,7 +86,7 @@
       runWithLoading('جارٍ تحميل الإجراءات القانونية...', () => window.procedures?.open?.())
         .catch(() => showNotice('إجراءات الدعاوى', 'تعذر تحميل القسم. تحقق من الاتصال ثم أعد المحاولة.'));
       return;
-    } }
+    }
     if (action === 'contact') {
       if (window.app && typeof window.app.navigateTo === 'function') window.app.navigateTo('contact');
       return;
