@@ -16,6 +16,11 @@
     box._timer = setTimeout(() => box.classList.remove('is-visible'), 2600);
   }
 
+  function runWithLoading(label, task) {
+    const execute = () => Promise.resolve().then(task);
+    return window.MizanLoading?.track(execute, { label }) || execute();
+  }
+
   let mizanPulpitLoadPromise = null;
 
   function loadMizanPulpit() {
@@ -62,23 +67,37 @@
       if (window.studentLeaderboard) window.studentLeaderboard.render();
       return;
     }
-    if (action === 'mizan-pulpit') { loadMizanPulpit().then(api => api?.open?.()).catch(() => showNotice('منبر ميزان', 'تعذر تحميل المنبر. تحقق من الاتصال ثم أعد المحاولة.')); return; }
-    if (action === 'laws') { loadLaws().then(api => api?.open?.()).catch(() => showNotice('القوانين العراقية', 'تعذر تحميل القسم. تحقق من الاتصال ثم أعد المحاولة.')); return; }
-    if (action === 'judicial') { window.judicialInstitute?.open?.(); return; }
-    if (action === 'procedures') { window.procedures?.open?.(); return; }
+    if (action === 'mizan-pulpit') {
+      runWithLoading('جارٍ تحميل منبر ميزان...', () => loadMizanPulpit().then(api => api?.open?.()))
+        .catch(() => showNotice('منبر ميزان', 'تعذر تحميل المنبر. تحقق من الاتصال ثم أعد المحاولة.'));
+      return;
+    }
+    if (action === 'laws') {
+      runWithLoading('جارٍ تحميل القوانين العراقية...', () => loadLaws().then(api => api?.open?.()))
+        .catch(() => showNotice('القوانين العراقية', 'تعذر تحميل القسم. تحقق من الاتصال ثم أعد المحاولة.'));
+      return;
+    }
+    if (action === 'judicial') {
+      runWithLoading('جارٍ تحميل أرشيف المعهد القضائي...', () => window.judicialInstitute?.open?.())
+        .catch(() => showNotice('المعهد القضائي', 'تعذر تحميل القسم. تحقق من الاتصال ثم أعد المحاولة.'));
+      return;
+    }
+    if (action === 'procedures') {
+      runWithLoading('جارٍ تحميل الإجراءات القانونية...', () => window.procedures?.open?.())
+        .catch(() => showNotice('إجراءات الدعاوى', 'تعذر تحميل القسم. تحقق من الاتصال ثم أعد المحاولة.'));
+      return;
+    } }
     if (action === 'contact') {
       if (window.app && typeof window.app.navigateTo === 'function') window.app.navigateTo('contact');
       return;
     }
     if (action === 'lawyers') {
-      loadLawyerDirectory()
-        .then(() => window.app?.navigateTo('lawyers'))
+      runWithLoading('جارٍ تحميل دليل المحامين...', () => loadLawyerDirectory().then(() => window.app?.navigateTo('lawyers')))
         .catch(() => showNotice('دليل المحامين', 'تعذر تحميل الدليل. تحقق من الاتصال ثم أعد المحاولة.'));
       return;
     }
     if (action === 'petitions') {
-      loadPetitions()
-        .then(api => api?.open?.())
+      runWithLoading('جارٍ تحميل العرائض والطلبات...', () => loadPetitions().then(api => api?.open?.()))
         .catch(() => showNotice('العرائض والطلبات', 'تعذر تحميل القسم. تحقق من الاتصال ثم أعد المحاولة.'));
       return;
     }

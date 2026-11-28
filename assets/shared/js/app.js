@@ -19,6 +19,7 @@ class ExamApp {
 
   async init() {
     console.log('Initializing Exam App...');
+    const finishInitialLoading = window.MizanLoading?.beginInitial?.();
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const sharedArticleId = urlParams.get('article');
@@ -109,6 +110,8 @@ class ExamApp {
       }
     } catch (error) {
       console.error('Initialization error:', error);
+    } finally {
+      await finishInitialLoading?.();
     }
   }
 
