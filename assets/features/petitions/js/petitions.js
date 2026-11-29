@@ -714,7 +714,6 @@
     document.getElementById('petition-editor-print').onclick=()=>{syncEditorContent(editor);printPetition();};
     document.getElementById('petition-editor-word').onclick=()=>{syncEditorContent(editor);exportWord();};
     let savedEditorRange=null;
-    let savedPetitionEditorSelection=null;
     const rememberEditorSelection=()=>{
       const selection=window.getSelection();
       if(selection&&selection.rangeCount&&editor.contains(selection.anchorNode))savedEditorRange=selection.getRangeAt(0).cloneRange();
@@ -993,8 +992,6 @@
       selection.addRange(restored);
       liveStart.remove();
       if(liveEnd)liveEnd.remove();
-      const finalRange=selection.rangeCount?selection.getRangeAt(0):null;
-      if(finalRange){savedPetitionEditorSelection=finalRange.cloneRange();savedEditorRange=finalRange.cloneRange();}
     }
   }
   function paginatePetitionEditorPreservingCaret(editor){
