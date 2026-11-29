@@ -829,6 +829,7 @@
         if(!restoreEditorSelection())return;
         const applied=document.execCommand(btn.dataset.command,false,null);
         if(applied){
+          const selection=window.getSelection();
           if(selection&&selection.rangeCount&&editor.contains(selection.anchorNode)){
             savedEditorRange=selection.getRangeAt(0).cloneRange();
           }
