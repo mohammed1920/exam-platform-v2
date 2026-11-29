@@ -714,6 +714,7 @@
     document.getElementById('petition-editor-print').onclick=()=>{syncEditorContent(editor);printPetition();};
     document.getElementById('petition-editor-word').onclick=()=>{syncEditorContent(editor);exportWord();};
     let savedEditorRange=null;
+    let savedPetitionEditorSelection=null;
     const rememberEditorSelection=()=>{
       const selection=window.getSelection();
       if(selection&&selection.rangeCount&&editor.contains(selection.anchorNode))savedEditorRange=selection.getRangeAt(0).cloneRange();
@@ -739,7 +740,9 @@
         const span=document.createElement('span');span.style.fontSize=size+'px';
         try{span.appendChild(range.extractContents());range.insertNode(span);const next=document.createRange();next.selectNodeContents(span);selection.removeAllRanges();selection.addRange(next);savedEditorRange=next.cloneRange();}catch(e){return;}
       }
-      paginatePetitionEditor(editor);
+      savedEditorRange=window.getSelection().rangeCount?window.getSelection().getRangeAt(0).cloneRange():savedEditorRange;
+      paginatePetitionEditorPreservingSelection(editor);
+      rememberEditorSelection();
       fitPetitionEditorPage(editor,editorPageWrap);
       syncEditorContent(editor);
     };
@@ -827,9 +830,12 @@
         if(!restoreEditorSelection())return;
         const applied=document.execCommand(btn.dataset.command,false,null);
         if(applied){
-          paginatePetitionEditor(editor);
-          fitPetitionEditorPage(editor,editorPageWrap);
+          if(selection&&selection.rangeCount&&editor.contains(selection.anchorNode)){
+            savedEditorRange=selection.getRangeAt(0).cloneRange();
+          }
+          paginatePetitionEditorPreservingSelection(editor);
           rememberEditorSelection();
+          fitPetitionEditorPage(editor,editorPageWrap);
           syncEditorContent(editor);
         }
       };
@@ -947,32 +953,52 @@
     while(block.firstChild)remainder.appendChild(block.firstChild);
     return {first,remainder};
   }
-  function paginatePetitionEditorPreservingCaret(editor){
+  function paginatePetitionEditorPreservingSelection(editor){
     const selection=window.getSelection();
-    let marker=null;
-    if(selection&&selection.rangeCount&&editor.contains(selection.anchorNode)){
+    let startMarker=null,endMarker=null;
+    if(selection&&selection.rangeCount&&editor.contains(selection.anchorNode)&&editor.contains(selection.focusNode)){
       const range=selection.getRangeAt(0).cloneRange();
-      range.collapse(false);
-      marker=document.createElement('span');
-      marker.setAttribute('data-petition-caret','');
-      marker.textContent='\u200b';
-      range.deleteContents();
-      range.insertNode(marker);
-    }
-    paginatePetitionEditor(editor);
-    if(marker){
-      const liveMarker=editor.querySelector('[data-petition-caret]');
-      if(liveMarker){
-        const caret=document.createRange();
-        caret.setStartBefore(liveMarker);
-        caret.collapse(true);
-        liveMarker.remove();
-        if(selection){
-          selection.removeAllRanges();
-          selection.addRange(caret);
-        }
+      const makeMarker=attribute=>{
+        const marker=document.createElement('span');
+        marker.setAttribute(attribute,'');
+        marker.setAttribute('aria-hidden','true');
+        marker.textContent='\u200b';
+        return marker;
+      };
+      if(range.collapsed){
+        startMarker=makeMarker('data-petition-selection-caret');
+        const caret=range.cloneRange();
+        caret.insertNode(startMarker);
+      }else{
+        endMarker=makeMarker('data-petition-selection-end');
+        const end=range.cloneRange();
+        end.collapse(false);
+        end.insertNode(endMarker);
+        startMarker=makeMarker('data-petition-selection-start');
+        const start=range.cloneRange();
+        start.collapse(true);
+        start.insertNode(startMarker);
       }
     }
+    paginatePetitionEditor(editor);
+    const liveStart=startMarker&&editor.querySelector('[data-petition-selection-start],[data-petition-selection-caret]');
+    const liveEnd=endMarker&&editor.querySelector('[data-petition-selection-end]');
+    if(liveStart&&selection){
+      const restored=document.createRange();
+      if(liveEnd)restored.setStartAfter(liveStart);
+      else restored.setStartBefore(liveStart);
+      if(liveEnd)restored.setEndBefore(liveEnd);
+      else restored.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(restored);
+      liveStart.remove();
+      if(liveEnd)liveEnd.remove();
+      const finalRange=selection.rangeCount?selection.getRangeAt(0):null;
+      if(finalRange){savedPetitionEditorSelection=finalRange.cloneRange();savedEditorRange=finalRange.cloneRange();}
+    }
+  }
+  function paginatePetitionEditorPreservingCaret(editor){
+    paginatePetitionEditorPreservingSelection(editor);
   }
   function paginatePetitionEditor(editor){
     if(!editor)return;
