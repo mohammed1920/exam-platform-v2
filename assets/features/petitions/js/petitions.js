@@ -807,7 +807,10 @@
       editor.focus();
       selection.removeAllRanges();selection.addRange(range);
       savedEditorRange=range.cloneRange();
-      paginatePetitionEditor(editor);
+      // Pagination rebuilds page containers and moves content nodes. Preserve
+      // the live caret through that operation, then refresh the saved range.
+      paginatePetitionEditorPreservingCaret(editor);
+      rememberEditorSelection();
       fitPetitionEditorPage(editor,editorPageWrap);
       syncEditorContent(editor);
     };
