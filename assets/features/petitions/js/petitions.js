@@ -260,9 +260,11 @@
     const metadata=(table.metadataFields||[]).map(field=>String(field.value||'').trim()).filter(Boolean).map(value=>'<div class="meta-item">'+esc(value)+'</div>').join('');
     const printHeaders=(serialIndex<0?'<th>#</th>':'')+table.columns.map(name=>'<th>'+esc(name)+'</th>').join('');
     const rows=table.rows.map((row,rowIndex)=>'<tr>'+(serialIndex<0?'<td>'+(rowIndex+1).toLocaleString('ar-IQ')+'</td>':'')+table.columns.map((column,index)=>'<td>'+esc(serialIndex===index?(rowIndex+1).toLocaleString('ar-IQ'):(row[index]||''))+'</td>').join('')+'</tr>').join('');
-    const totalIndex=table.columns.findIndex(name=>/الإجمالي|المجموع|السعر\\s*الكلي|القيمة\\s*الكلية/i.test(String(name)));
+    const totalIndex=table.columns.findIndex(name=>/الإجمالي|المجموع|السعر\s*الكلي|القيمة\s*الكلية/i.test(String(name)));
     const totalValue=legalTableTotal(table);
-    const totalRow=totalIndex>=0?'<tfoot><tr class="legal-table-total-row"><th colspan="'+Math.max(1,totalIndex)+'">المجموع الكلي</th><th>'+esc(totalValue.toLocaleString('en-US'))+' د.ع</th>'+table.columns.slice(totalIndex+1).map(()=>'<td></td>').join('')+'</tr></tfoot>':'';
+    const amountIndex=table.columns.findIndex(name=>/^(?!.*المفرد)(?!.*الوحدة).*(?:القيمة|السعر|المبلغ)/i.test(String(name)));
+    const hasMoneyColumn=totalIndex>=0||amountIndex>=0;
+    const totalRow=hasMoneyColumn?'<tfoot><tr class="legal-table-total-row"><th colspan="'+Math.max(1,table.columns.length+(serialIndex<0?1:0)-1)+'">المجموع الكلي</th><th>'+esc(totalValue.toLocaleString('en-US'))+' د.ع</th></tr></tfoot>':'';
 
     const settings=table.printSettings||{},fontSize=Math.min(16,Math.max(10,Number(settings.fontSize)||13)),orientation=settings.orientation==='portrait'?'portrait':'landscape';
     const pageSize=orientation==='portrait'?'A4 portrait':'A4 landscape';
