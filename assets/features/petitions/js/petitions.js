@@ -136,11 +136,11 @@
   const LEGAL_TABLES_STORAGE_KEY='mizan.legalTables.v1';
   let activeLegalTable=null;
   const legalTableTemplates={
-    'marital-furniture':{title:'قائمة أثاث الزوجية',columns:['ت','وصف الأثاث والموجودات','العدد','القيمة (د.ع)','مصدر التملك','ملاحظات'],rows:6},
+    'marital-furniture':{title:'قائمة أثاث الزوجية',columns:['ت','وصف الأثاث والموجودات','العدد','سعر المفرد (د.ع)','السعر الكلي (د.ع)','مصدر التملك','ملاحظات'],rows:6},
     'materials-prices':{title:'جدول المواد والأسعار',columns:['ت','نوع المادة','الكمية','السعر (د.ع)','الإجمالي (د.ع)'],rows:6}
   };
   function readLegalTables(){
-    try{const value=JSON.parse(localStorage.getItem(LEGAL_TABLES_STORAGE_KEY)||'[]');if(!Array.isArray(value))return[];return value.filter(item=>item&&typeof item.id==='string'&&Array.isArray(item.columns)&&Array.isArray(item.rows)).map(item=>{if(item.type==='marital-furniture'&&!item.columns.includes('مصدر التملك')){const noteIndex=item.columns.findIndex(name=>String(name).trim()==='ملاحظات');const insertAt=noteIndex>=0?noteIndex:item.columns.length;item.columns.splice(insertAt,0,'مصدر التملك');item.rows.forEach(row=>row.splice(insertAt,0,''));}item.metadataFields=Array.isArray(item.metadataFields)?item.metadataFields.map(field=>typeof field==='string'?{value:field}:{value:String(field?.label?[field.label,field.value].filter(Boolean).join(': '):(field?.value??''))}):[];return item;});}
+    try{const value=JSON.parse(localStorage.getItem(LEGAL_TABLES_STORAGE_KEY)||'[]');if(!Array.isArray(value))return[];return value.filter(item=>item&&typeof item.id==='string'&&Array.isArray(item.columns)&&Array.isArray(item.rows)).map(item=>{if(item.type==='marital-furniture'){const unitIndex=item.columns.findIndex(name=>/سعر\s*المفرد|السعر\s*المفرد|سعر\s*الوحدة/i.test(String(name).trim()));const totalIndex=item.columns.findIndex(name=>/السعر\s*الكلي|القيمة\s*الكلية|الإجمالي/i.test(String(name).trim()));if(unitIndex<0){let insertAt=totalIndex;if(insertAt<0)insertAt=item.columns.findIndex(name=>/القيمة|السعر|المبلغ/i.test(String(name).trim()));if(insertAt<0)insertAt=item.columns.findIndex(name=>String(name).trim()==='مصدر التملك');if(insertAt<0)insertAt=item.columns.length;item.columns.splice(insertAt,0,'سعر المفرد (د.ع)');item.rows.forEach(row=>row.splice(insertAt,0,''));}const existingTotal=item.columns.findIndex(name=>/^القيمة\s*(\(د\.ع\))?$/i.test(String(name).trim()));if(existingTotal>=0)item.columns[existingTotal]='السعر الكلي (د.ع)';if(!item.columns.includes('مصدر التملك')){const noteIndex=item.columns.findIndex(name=>String(name).trim()==='ملاحظات');const insertAt=noteIndex>=0?noteIndex:item.columns.length;item.columns.splice(insertAt,0,'مصدر التملك');item.rows.forEach(row=>row.splice(insertAt,0,''));}}item.metadataFields=Array.isArray(item.metadataFields)?item.metadataFields.map(field=>typeof field==='string'?{value:field}:{value:String(field?.label?[field.label,field.value].filter(Boolean).join(': '):(field?.value??''))}):[];return item;});}
     catch(error){console.warn('تعذر قراءة الجداول المحفوظة:',error);return[];}
   }
   function writeLegalTables(items){
@@ -177,8 +177,8 @@
     return Number.isFinite(number)?number:null;
   }
   function legalTableTotal(table){
-    const totalIndex=table.columns.findIndex(name=>/الإجمالي|المجموع/i.test(String(name)));
-    const amountIndex=table.columns.findIndex(name=>/القيمة|السعر|المبلغ/i.test(String(name)));
+    const totalIndex=table.columns.findIndex(name=>/الإجمالي|المجموع|السعر\s*الكلي|القيمة\s*الكلية/i.test(String(name)));
+    const amountIndex=table.columns.findIndex(name=>/^(?!.*المفرد)(?!.*الوحدة).*(?:القيمة|السعر|المبلغ)/i.test(String(name)));
     if(totalIndex<0&&amountIndex<0)return 0;
     return table.rows.reduce((sum,row)=>{
       const totalValue=totalIndex>=0?parseLegalAmount(row[totalIndex]):null;
