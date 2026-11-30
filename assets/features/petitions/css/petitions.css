@@ -1381,3 +1381,31 @@ html[data-theme="light"] .petition-access-request textarea{
   height:265mm;
   max-height:265mm;
 }
+
+
+/* Legal tables — print controls */
+.legal-table-print-settings{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0;
+  padding:12px 14px;
+  border:1px solid var(--mizan-border);
+  border-radius:var(--mizan-radius-md);
+  background:var(--mizan-surface);
+}
+.legal-table-print-settings label{
+  color:var(--mizan-text);
+  font-size:var(--mizan-font-size-xs);
+  font-weight:700;
+}
+.legal-table-print-settings select{
+  min-width:76px;
+  padding:8px 10px;
+  border:1px solid var(--mizan-border);
+  border-radius:var(--mizan-radius-sm);
+  background:var(--mizan-bg-light);
+  color:var(--mizan-text);
+  font:inherit;
+}
