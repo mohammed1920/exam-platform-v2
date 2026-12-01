@@ -157,7 +157,27 @@
     results.filter(result=>result.status==='rejected').forEach(result=>console.warn('تعذر تحميل ملف من المحفوظات القديمة:',result.reason));
     try{localStorage.setItem(SAVED_DATA_KEY,JSON.stringify(records));}catch(_){notice('تعذر استرجاع المحفوظات','مساحة التخزين المحلي غير متاحة حالياً.');}
   }
-  let judicialAnswersCache=null,judicialAnswersPromise=null,judicialSubjectsCache=[];
+  let accessCacheUid=null,accessGranted=false,accessCheckPromise=null;
+  let judicialAnswersCache=null,judicialAnswersCacheUid=null,judicialAnswersPromise=null,judicialSubjectsCache=[];
+  function resetJudicialSession(uid){
+    if(accessCacheUid===uid)return;
+    accessCacheUid=uid||null;accessGranted=false;accessCheckPromise=null;
+    judicialAnswersCache=null;judicialAnswersCacheUid=null;judicialAnswersPromise=null;judicialSubjectsCache=[];
+  }
+  async function hasJudicialAccess(db,user){
+    if(!user?.uid)throw new Error('سجّل الدخول أولاً لتقديم طلب الوصول.');
+    resetJudicialSession(user.uid);
+    if(accessGranted)return true;
+    if(!accessCheckPromise){
+      accessCheckPromise=db.collection('judicialInstituteAccess').doc(user.uid).get()
+        .then(snapshot=>{
+          accessGranted=Boolean(snapshot.exists&&snapshot.data()?.enabled===true);
+          return accessGranted;
+        })
+        .finally(()=>{accessCheckPromise=null;});
+    }
+    return accessCheckPromise;
+  }
   async function getAllPublishedAnswers(db){
     const collection=db.collection('judicialInstituteAnswers');
     const pageSize=100, records=[];
@@ -176,18 +196,18 @@
     return records;
   }
   async function loadJudicialAnswers(){
-    if(judicialAnswersCache)return judicialAnswersCache;
     if(!window.publicAuth?.firestore)throw new Error('Firebase غير جاهز حالياً');
     const user=window.publicAuth.user;
     if(!user)throw new Error('سجّل الدخول أولاً لتقديم طلب الوصول.');
-    const db=window.publicAuth.firestore,uid=user.uid;
-    const grant=await db.collection('judicialInstituteAccess').doc(uid).get();
-    if(!grant.exists||grant.data()?.enabled!==true)throw new Error('ACCESS_REQUIRED');
+    resetJudicialSession(user.uid);
+    if(!accessGranted)throw new Error('ACCESS_REQUIRED');
+    if(judicialAnswersCache&&judicialAnswersCacheUid===user.uid)return judicialAnswersCache;
     if(!judicialAnswersPromise)judicialAnswersPromise=Promise.all([
-      getAllPublishedAnswers(db),
-      db.collection('judicialInstituteSubjects').where('active','==',true).limit(100).get()
+      getAllPublishedAnswers(window.publicAuth.firestore),
+      window.publicAuth.firestore.collection('judicialInstituteSubjects').where('active','==',true).limit(100).get()
     ]).then(([answers,subjectsSnap])=>{
       judicialAnswersCache=answers;
+      judicialAnswersCacheUid=user.uid;
       judicialSubjectsCache=subjectsSnap.docs.map(doc=>({id:doc.id,...doc.data()})).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ar'));
       return judicialAnswersCache;
     }).catch(error=>{judicialAnswersPromise=null;throw error;});
@@ -198,11 +218,9 @@
     if(!user){el.innerHTML=shell(emptyState('تسجيل الدخول مطلوب','سجّل الدخول إلى حسابك في ميزان أولاً، ثم قدّم طلب الوصول إلى موسوعة الأسئلة والأجوبة.'));return;}
     if(!db){el.innerHTML=shell(emptyState('الخدمة غير متاحة حالياً','تعذر الاتصال بخدمة الحسابات. حاول مرة أخرى لاحقاً.'));return;}
     try{
-      const uid=user.uid,[grantSnap,requestSnap]=await Promise.all([
-        db.collection('judicialInstituteAccess').doc(uid).get(),
-        db.collection('judicialInstituteAccessRequests').doc(uid).get()
-      ]);
-      if(grantSnap.exists&&grantSnap.data()?.enabled===true){judicialAnswersCache=null;judicialAnswersPromise=null;await loadJudicialAnswers();state.level='answers';render();return;}
+      const uid=user.uid,granted=await hasJudicialAccess(db,user);
+      if(granted){await loadJudicialAnswers();state.level='answers';render();return;}
+      const requestSnap=await db.collection('judicialInstituteAccessRequests').doc(uid).get();
       const request=requestSnap.exists?requestSnap.data():null;
       const pending=request?.status==='pending';
       const status=request?.status==='rejected'?'سبق رفض طلبك. يمكنك تقديم طلب جديد بعد توضيح السبب.':request?.status==='revoked'?'تم سحب صلاحية الوصول السابقة. يمكنك تقديم طلب جديد.':'';
@@ -307,7 +325,7 @@
       if(action==='home')return pushLevel('home',{year:null,subjectId:null});
       if(action==='answer-subjects'){state.answerSubject='all';state.query='';return pushLevel('answers',{answerSubject:'all'});}
       if(action==='answer-subject'){state.answerSubject=button.dataset.subject;state.query='';return pushLevel('answers',{answerSubject:state.answerSubject});}
-      if(action==='answers'){state.answerSubject='all';state.query='';button.disabled=true;button.setAttribute('aria-busy','true');el.innerHTML=shell('<div class="ji-loading"><span class="ji-spinner"></span><p>جارٍ التحقق من صلاحية الوصول...</p></div>');const user=window.publicAuth?.user,db=window.publicAuth?.firestore;if(!user){button.disabled=false;button.removeAttribute('aria-busy');return notice('تسجيل الدخول مطلوب','سجّل الدخول أولاً لتقديم طلب الوصول.');}if(!db){button.disabled=false;button.removeAttribute('aria-busy');return notice('الخدمة غير متاحة','تعذر الاتصال بخدمة الحسابات.');}db.collection('judicialInstituteAccess').doc(user.uid).get().then(snap=>{if(snap.exists&&snap.data()?.enabled===true){return loadJudicialAnswers().then(()=>pushLevel('answers',{year:null,subjectId:null}));}return renderJudicialAccessGate();}).catch(error=>{console.error('Judicial institute access check failed:',error);return renderJudicialAccessGate();}).finally(()=>{button.disabled=false;button.removeAttribute('aria-busy');});return;}
+      if(action==='answers'){state.answerSubject='all';state.query='';const user=window.publicAuth?.user,db=window.publicAuth?.firestore;if(!user)return notice('تسجيل الدخول مطلوب','سجّل الدخول أولاً لتقديم طلب الوصول.');if(!db)return notice('الخدمة غير متاحة','تعذر الاتصال بخدمة الحسابات.');if(accessGranted&&accessCacheUid===user.uid&&judicialAnswersCache&&judicialAnswersCacheUid===user.uid)return pushLevel('answers',{year:null,subjectId:null});button.disabled=true;button.setAttribute('aria-busy','true');el.innerHTML=shell('<div class="ji-loading"><span class="ji-spinner"></span><p>جارٍ التحقق من صلاحية الوصول...</p></div>');hasJudicialAccess(db,user).then(granted=>{if(!granted)return renderJudicialAccessGate();return loadJudicialAnswers().then(()=>pushLevel('answers',{year:null,subjectId:null}));}).catch(error=>{console.error('Judicial institute access check failed:',error);el.innerHTML=shell(emptyState('تعذر التحقق من صلاحية الوصول','تحقق من الاتصال ثم أعد المحاولة.'));}).finally(()=>{button.disabled=false;button.removeAttribute('aria-busy');});return;}
       if(action==='saved'){button.disabled=true;loadSavedQuestions().then(()=>pushLevel('saved',{year:null,subjectId:null})).catch(error=>{console.error('تعذر استرجاع الأسئلة المحفوظة:',error);notice('تعذر استرجاع المحفوظات','تعذر تحميل بعض ملفات الأرشيف.');pushLevel('saved',{year:null,subjectId:null});}).finally(()=>{button.disabled=false;});return;}
       if(action==='year')return pushLevel('subjects',{year:Number(button.dataset.year),subjectId:null});
       if(action==='subject'){const id=button.dataset.subject,year=state.year;button.disabled=true;button.setAttribute('aria-busy','true');loadYearSubject(year,id).then(()=>pushLevel('questions',{year,subjectId:id})).catch(error=>{console.error('تعذر تحميل ملف أسئلة المادة:',error);notice('تعذر تحميل الأسئلة','تحقق من ملف المادة ثم أعد المحاولة.');button.disabled=false;button.removeAttribute('aria-busy');});return;}
@@ -328,6 +346,7 @@
     });
   }
   async function open(){
+    resetJudicialSession(window.publicAuth?.user?.uid||null);
     state={level:'home',year:null,subjectId:null,query:'',fromYear:2005,toYear:2026};
     if(window.app&&window.app.navigateTo)window.app.navigateTo('judicial-institute',{judicialLevel:'home'});
     render();
