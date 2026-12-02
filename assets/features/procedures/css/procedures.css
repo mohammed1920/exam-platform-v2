@@ -261,3 +261,64 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .procedures-workf
 @media(prefers-reduced-motion:reduce){
   .procedures-step-card{transition:none}
 }
+
+
+/* General claim guide entry and reading layout — uses the central Mizan theme. */
+.procedures-overview-entry{
+  display:flex;align-items:center;gap:14px;width:100%;min-width:0;
+  margin:0 0 var(--mizan-space-4);padding:16px 18px;
+  border:1px solid var(--mizan-primary-500);border-radius:var(--mizan-radius-xl);
+  background:linear-gradient(115deg,var(--mizan-card),var(--mizan-accent-tile-bg));
+  color:var(--mizan-text);font:inherit;text-align:right;cursor:pointer;
+  box-shadow:var(--mizan-shadow-card);transition:transform var(--mizan-duration-medium) ease,border-color var(--mizan-duration-medium) ease,box-shadow var(--mizan-duration-medium) ease;
+}
+.procedures-overview-entry:hover{transform:translateY(-2px);border-color:var(--mizan-primary-600);box-shadow:var(--mizan-shadow-card-raised)}
+.procedures-overview-entry:focus-visible{outline:var(--mizan-focus-ring-width) solid var(--mizan-focus-ring);outline-offset:var(--mizan-focus-ring-offset)}
+.procedures-overview-entry-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:var(--mizan-primary-600);color:var(--mizan-white);font-size:20px}
+.procedures-overview-entry-copy{display:grid;gap:5px;flex:1;min-width:0}
+.procedures-overview-entry-copy strong{font-size:var(--mizan-font-size-md);font-weight:900;line-height:1.6}
+.procedures-overview-entry-copy small{color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.7}
+.procedures-overview-entry-action{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--mizan-accent-text);font-size:var(--mizan-font-size-sm);font-weight:900}
+.procedures-overview[hidden]{display:none}
+.procedures-overview{min-width:0;scroll-margin-top:18px}
+.procedures-overview-article{overflow:hidden;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-xl);background:var(--mizan-card);box-shadow:var(--mizan-shadow-card)}
+.procedures-overview-header{padding:clamp(20px,4vw,32px);background:var(--mizan-procedures-search-bg);border-bottom:1px solid var(--mizan-border)}
+.procedures-overview-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--mizan-accent-text);font-size:var(--mizan-font-size-xs);font-weight:900}
+.procedures-overview-header h3{margin:12px 0 8px;color:var(--mizan-text);font-size:clamp(21px,3vw,28px);line-height:1.55}
+.procedures-overview-header p{max-width:850px;margin:0;color:var(--mizan-muted);font-size:var(--mizan-font-size-sm);line-height:2}
+.procedures-overview-summary,.procedures-overview-detail{padding:clamp(18px,3vw,28px)}
+.procedures-overview-section-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.procedures-overview-section-heading>span{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--mizan-accent-tile-bg);color:var(--mizan-accent-text);font-weight:900}
+.procedures-overview-section-heading h4{margin:0;color:var(--mizan-text);font-size:var(--mizan-font-size-lg);font-weight:900}
+.procedures-overview-section-heading p{margin:3px 0 0;color:var(--mizan-muted);font-size:var(--mizan-font-size-xs)}
+.procedures-overview-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:none}
+.procedures-overview-summary-item{display:flex;align-items:center;gap:11px;min-width:0;padding:13px;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-md);background:var(--mizan-surface)}
+.procedures-overview-summary-item>span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--mizan-primary-600);color:var(--mizan-white);font-size:var(--mizan-font-size-xs);font-weight:900}
+.procedures-overview-summary-item strong{color:var(--mizan-text);font-size:var(--mizan-font-size-sm);line-height:1.7}
+.procedures-overview-detail{border-top:1px solid var(--mizan-border)}
+.procedures-overview-timeline{display:grid;gap:0;margin:0;padding:0;list-style:none;counter-reset:none}
+.procedures-overview-step{position:relative;display:flex;gap:14px;min-width:0;padding:0 0 22px}
+.procedures-overview-step:not(:last-child)::after{content:"";position:absolute;right:19px;top:42px;bottom:0;width:2px;background:var(--mizan-border);pointer-events:none}
+.procedures-overview-step-number{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid var(--mizan-primary-600);border-radius:50%;background:var(--mizan-primary-600);color:var(--mizan-white);font-weight:900}
+.procedures-overview-step-body{flex:1;min-width:0;padding:3px 0 0}
+.procedures-overview-step-kicker{display:block;margin-bottom:4px;color:var(--mizan-accent-text);font-size:var(--mizan-font-size-xs);font-weight:900}
+.procedures-overview-step-body h4{margin:0 0 6px;color:var(--mizan-text);font-size:var(--mizan-font-size-md);font-weight:900;line-height:1.7}
+.procedures-overview-step-body p{margin:0;color:var(--mizan-muted);font-size:var(--mizan-font-size-sm);line-height:2;overflow-wrap:anywhere}
+.procedures-overview-note{display:flex;gap:12px;margin:0 clamp(18px,3vw,28px) 22px;padding:15px;border:1px solid var(--mizan-accent-tile-border);border-radius:var(--mizan-radius-md);background:var(--mizan-accent-tile-bg);color:var(--mizan-muted)}
+.procedures-overview-note>i{flex:0 0 auto;margin-top:4px;color:var(--mizan-accent-text)}
+.procedures-overview-note strong{display:block;margin-bottom:4px;color:var(--mizan-text);font-size:var(--mizan-font-size-sm)}
+.procedures-overview-note p{margin:0;font-size:var(--mizan-font-size-xs);line-height:1.9}
+.procedures-overview-references{display:grid;gap:5px;padding:16px clamp(18px,3vw,28px);border-top:1px solid var(--mizan-border);color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.9}
+.procedures-overview-references strong{color:var(--mizan-text)}
+@media(max-width:600px){
+  .procedures-overview-entry{gap:10px;padding:13px}
+  .procedures-overview-entry-icon{flex-basis:42px;width:42px;height:42px}
+  .procedures-overview-entry-copy strong{font-size:var(--mizan-font-size-sm)}
+  .procedures-overview-entry-action{font-size:var(--mizan-font-size-xs)}
+  .procedures-overview-summary-grid{grid-template-columns:1fr;gap:8px}
+  .procedures-overview-summary-item{padding:11px}
+  .procedures-overview-step{gap:11px;padding-bottom:19px}
+  .procedures-overview-step-number{flex-basis:36px;width:36px;height:36px}
+  .procedures-overview-step:not(:last-child)::after{right:17px;top:38px}
+}
+@media(prefers-reduced-motion:reduce){.procedures-overview-entry{transition:none}.procedures-overview-entry:hover{transform:none}}
