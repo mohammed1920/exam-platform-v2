@@ -533,39 +533,41 @@ $('jpg').onclick=()=>{if(!need())return;
 $('prt').onclick=()=>{
   if(!need())return;
 
-  // Open the print destination synchronously from the user's tap.
-  // iOS Safari may block a new window if it is opened after PDF generation.
-  let printWindow=null;
-  try{printWindow=window.open('about:blank','_blank');}catch(_){}
+  // iOS Safari requires print() to be invoked in the original user gesture.
+  // Render print canvases synchronously in this document; do not navigate to
+  // a Blob URL or wait for image load events (both lose the print activation).
+  const pa=$('pa');
+  pa.replaceChildren();
 
   try{
-    const pdf=makePDF(pagesJpg(.95),2480,3508);
-    const pdfUrl=URL.createObjectURL(pdf);
-
-    if(printWindow&&!printWindow.closed){
-      printWindow.document.title='مستمسكاتي - ملف الطباعة';
-      printWindow.location.replace(pdfUrl);
-      // Keep the object URL alive while the native PDF viewer is using it.
-      window.addEventListener('pagehide',()=>URL.revokeObjectURL(pdfUrl),{once:true});
-      return;
+    for(let page=0;page<pageCount;page++){
+      const sheet=document.createElement('canvas');
+      sheet.width=2480;
+      sheet.height=3508;
+      const context=sheet.getContext('2d');
+      if(!context)throw new Error('تعذر إنشاء صفحة الطباعة');
+      context.imageSmoothingEnabled=true;
+      context.imageSmoothingQuality='high';
+      drawTo(context,2480/21,false,page);
+      sheet.className='documents-print-page';
+      sheet.setAttribute('aria-label',`صفحة ${page+1}`);
+      pa.appendChild(sheet);
     }
 
-    // Popup-blocked / standalone-PWA fallback: expose the PDF itself,
-    // rather than attempting a delayed window.print() call.
-    const link=document.createElement('a');
-    link.href=pdfUrl;
-    link.download='id-sheet.pdf';
-    link.rel='noopener';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    alert('تعذر فتح نافذة الطباعة تلقائياً. تم تجهيز ملف PDF؛ افتحه ثم اختر طباعة من قائمة المشاركة.');
+    // Keep the call synchronous and in the click handler for iPhone/iPad.
+    window.print();
   }catch(error){
-    if(printWindow&&!printWindow.closed)printWindow.close();
-    console.error('Mizan documents print failed:',error);
-    alert('تعذر تجهيز ملف الطباعة. حاول مرة أخرى أو استخدم «حفظ PDF».');
+    pa.replaceChildren();
+    console.error('Mizan direct print failed:',error);
+    alert('تعذر تجهيز الطباعة. يمكنك استخدام «حفظ PDF» ثم اختيار طباعة من قائمة المشاركة.');
   }
 };
+
+// Release temporary print canvases after the native print sheet closes.
+window.addEventListener('afterprint',()=>{
+  const pa=$('pa');
+  if(pa)pa.replaceChildren();
+});
 $('shr').onclick=async()=>{
   if(!need())return;
   const f=new File([makePDF(pagesJpg(),2480,3508)],'id-sheet.pdf',{type:'application/pdf'});
