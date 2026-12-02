@@ -374,7 +374,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       panel.classList.toggle('active',active);
     });
     if(view!=='lawyers'&&els.lawyerEdit)closeLawyerEdit();
-    if(view==='procedures'){loadProcedureAccessRequests();loadLegalProcedures();}if(view==='petitions'){loadPetitionAccessRequests();loadPetitions();}if(view==='judicial-answers'){setJudicialAdminPanel('access');loadJudicialAccessRequests();loadJudicialSubjects();}
+    if(view==='procedures'){loadProcedureAccessRequests();loadLegalProcedures();}if(view==='petitions'){loadPetitionAccessRequests();loadPetitions();}if(view==='judicial-answers'){setJudicialAdminPanel('access');loadJudicialSubjects();}
   }
   function setPendingCount(key,count){
     const value=count===null?'—':String(Math.max(0,Number(count)||0));
