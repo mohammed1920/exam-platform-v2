@@ -169,26 +169,3 @@
   #documents-section .documents-export-actions button{flex-basis:calc(50% - var(--mizan-space-2))}
   #documents-section .documents-help{font-size:var(--mizan-font-size-2xs)}
 }
-@media print{
-  @page{size:A4;margin:0}
-  body *{visibility:hidden!important}
-  #documents-section,#documents-section *{visibility:visible!important}
-  #documents-section{
-    position:absolute!important;
-    inset:0!important;
-    width:100%!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:0!important;
-    background:var(--mizan-white)!important;
-  }
-  #documents-section>*:not(#pa){display:none!important}
-  #documents-section #pa{display:block!important}
-  #documents-section #pa img{
-    display:block;
-    width:210mm;
-    height:297mm;
-    page-break-after:always;
-  }
-  #documents-section #pa img:last-child{page-break-after:auto}
-}
