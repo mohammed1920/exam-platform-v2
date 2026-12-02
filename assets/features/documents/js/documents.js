@@ -532,42 +532,52 @@ $('jpg').onclick=()=>{if(!need())return;
   pagesJpg().forEach((u,i)=>setTimeout(()=>save(new Blob([u],{type:'image/jpeg'}),pageCount>1?`id-sheet-${i+1}.jpg`:'id-sheet.jpg'),i*500));};
 $('prt').onclick=()=>{
   if(!need())return;
-
-  // iOS Safari requires print() to be invoked in the original user gesture.
-  // Render print canvases synchronously in this document; do not navigate to
-  // a Blob URL or wait for image load events (both lose the print activation).
-  const pa=$('pa');
-  pa.replaceChildren();
-
   try{
+    const pdf=makePDF(pagesJpg(.95),2480,3508);
+    const ua=navigator.userAgent||'';
+    const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+
+    if(isIOS){
+      const file=new File([pdf],'id-sheet.pdf',{type:'application/pdf'});
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'مستمسكاتي - للطباعة'}).catch(error=>{
+          if(error&&error.name!=='AbortError')console.error('Mizan iOS print share failed:',error);
+        });
+        return;
+      }
+      const url=URL.createObjectURL(pdf);
+      const link=document.createElement('a');
+      link.href=url;
+      link.target='_blank';
+      link.rel='noopener';
+      link.textContent='فتح ملف PDF للطباعة';
+      link.style.cssText='display:block;margin:12px;padding:14px;text-align:center;font-weight:700';
+      const pa=$('pa');
+      pa.replaceChildren(link);
+      alert('تعذر فتح قائمة الطباعة تلقائياً. اضغط رابط فتح ملف PDF ثم اختر طباعة من قائمة المشاركة.');
+      return;
+    }
+
+    const pa=$('pa');
+    pa.replaceChildren();
     for(let page=0;page<pageCount;page++){
       const sheet=document.createElement('canvas');
-      sheet.width=2480;
-      sheet.height=3508;
+      sheet.width=2480;sheet.height=3508;
       const context=sheet.getContext('2d');
-      if(!context)throw new Error('تعذر إنشاء صفحة الطباعة');
+      if(!context)throw new Error('Print canvas unavailable');
       context.imageSmoothingEnabled=true;
       context.imageSmoothingQuality='high';
       drawTo(context,2480/21,false,page);
       sheet.className='documents-print-page';
-      sheet.setAttribute('aria-label',`صفحة ${page+1}`);
       pa.appendChild(sheet);
     }
-
-    // Keep the call synchronous and in the click handler for iPhone/iPad.
-    window.print();
+    if(typeof window.print==='function')window.print();
+    else throw new Error('Native print is unavailable');
   }catch(error){
-    pa.replaceChildren();
-    console.error('Mizan direct print failed:',error);
-    alert('تعذر تجهيز الطباعة. يمكنك استخدام «حفظ PDF» ثم اختيار طباعة من قائمة المشاركة.');
+    console.error('Mizan documents print failed:',error);
+    alert('تعذر تجهيز الطباعة. استخدم «حفظ PDF» ثم اختر طباعة من قائمة المشاركة.');
   }
 };
-
-// Release temporary print canvases after the native print sheet closes.
-window.addEventListener('afterprint',()=>{
-  const pa=$('pa');
-  if(pa)pa.replaceChildren();
-});
 $('shr').onclick=async()=>{
   if(!need())return;
   const f=new File([makePDF(pagesJpg(),2480,3508)],'id-sheet.pdf',{type:'application/pdf'});
