@@ -532,12 +532,39 @@ $('jpg').onclick=()=>{if(!need())return;
   pagesJpg().forEach((u,i)=>setTimeout(()=>save(new Blob([u],{type:'image/jpeg'}),pageCount>1?`id-sheet-${i+1}.jpg`:'id-sheet.jpg'),i*500));};
 $('prt').onclick=()=>{
   if(!need())return;
-  const pa=$('pa');pa.innerHTML='';
-  const ims=pagesJpg(.95).map(u=>{const im=new Image();im.src=URL.createObjectURL(new Blob([u],{type:'image/jpeg'}));pa.appendChild(im);return im;});
-  let left=ims.length,once=false;
-  const go=()=>{if(--left>0||once)return;once=true;
-    try{window.print();}catch(e){alert('الطباعة غير مدعومة هنا. استعمل «حفظ PDF» أو «مشاركة» ثم اطبع من تطبيق آخر');}};
-  ims.forEach(im=>{im.onload=go;im.onerror=go;});
+
+  // Open the print destination synchronously from the user's tap.
+  // iOS Safari may block a new window if it is opened after PDF generation.
+  let printWindow=null;
+  try{printWindow=window.open('about:blank','_blank');}catch(_){}
+
+  try{
+    const pdf=makePDF(pagesJpg(.95),2480,3508);
+    const pdfUrl=URL.createObjectURL(pdf);
+
+    if(printWindow&&!printWindow.closed){
+      printWindow.document.title='مستمسكاتي - ملف الطباعة';
+      printWindow.location.replace(pdfUrl);
+      // Keep the object URL alive while the native PDF viewer is using it.
+      window.addEventListener('pagehide',()=>URL.revokeObjectURL(pdfUrl),{once:true});
+      return;
+    }
+
+    // Popup-blocked / standalone-PWA fallback: expose the PDF itself,
+    // rather than attempting a delayed window.print() call.
+    const link=document.createElement('a');
+    link.href=pdfUrl;
+    link.download='id-sheet.pdf';
+    link.rel='noopener';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    alert('تعذر فتح نافذة الطباعة تلقائياً. تم تجهيز ملف PDF؛ افتحه ثم اختر طباعة من قائمة المشاركة.');
+  }catch(error){
+    if(printWindow&&!printWindow.closed)printWindow.close();
+    console.error('Mizan documents print failed:',error);
+    alert('تعذر تجهيز ملف الطباعة. حاول مرة أخرى أو استخدم «حفظ PDF».');
+  }
 };
 $('shr').onclick=async()=>{
   if(!need())return;
