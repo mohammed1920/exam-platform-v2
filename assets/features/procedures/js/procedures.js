@@ -247,7 +247,7 @@
           <span class="procedures-overview-eyebrow"><i class="fas fa-scale-balanced" aria-hidden="true"></i> الدليل الإجرائي العام · ميزان</span>
           <h3>إجراءات إقامة الدعوى في المحاكم العراقية</h3>
           <p>دليل تفصيلي لمسار الدعوى المدنية والحقوقية، يبدأ بإعداد عريضة الدعوى وتسجيلها، ويمر بالمرافعة وإصدار الحكم وطرق الطعن، وينتهي بالتنفيذ وغلق الإضبارة.</p>
-          <div class="procedures-overview-meta"><span><i class="fas fa-list-ol" aria-hidden="true"></i> ${stepNumber} إجراءً تفصيلياً</span><span><i class="fas fa-book-open" aria-hidden="true"></i> 6 مراحل رئيسية</span></div>
+          <div class="procedures-overview-meta"><span><i class="fas fa-list-ol" aria-hidden="true"></i> ${stepNumber} إجراءً تفصيلياً</span><span><i class="fas fa-book-open" aria-hidden="true"></i> 5 مراحل رئيسية</span></div>
         </header>
         <section class="procedures-overview-summary">
           <div class="procedures-overview-section-heading"><span>01</span><div><h4>المختصر العملي</h4><p>المسار العام للدعوى بنظرة واحدة</p></div></div>
