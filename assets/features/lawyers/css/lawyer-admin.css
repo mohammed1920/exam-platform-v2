@@ -1113,14 +1113,14 @@ html[data-theme="light"] .lawyer-directory-admin-detail{background:var(--mizan-b
 .judicial-admin-form label{display:grid;gap:var(--mizan-space-1);min-width:0;color:var(--mizan-text);font-size:var(--mizan-font-size-2xs);font-weight:800}
 .judicial-admin-form label>span{color:var(--mizan-danger-text)}
 .judicial-admin-form :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){width:100%;min-width:0;min-height:var(--mizan-control-min-height);padding:var(--mizan-space-2) var(--mizan-space-3);border:var(--mizan-admin-border-width) solid var(--mizan-border);border-radius:var(--mizan-radius-control);background:var(--mizan-bg);color:var(--mizan-text);font:inherit;font-size:var(--mizan-font-size-xs);font-weight:400}
-.judicial-admin-form input[type="file"]{width:100%;min-width:0;padding:var(--mizan-space-2);border:1px dashed var(--mizan-border-strong,var(--mizan-border));border-radius:var(--mizan-radius-md);background:var(--mizan-bg);color:var(--mizan-muted);font:inherit;font-size:var(--mizan-font-size-2xs)}
+.judicial-admin-form input[type="file"]{width:100%;min-width:0;padding:var(--mizan-space-2);border:1px dashed var(--mizan-border);border-radius:var(--mizan-radius-md);background:var(--mizan-bg);color:var(--mizan-muted);font:inherit;font-size:var(--mizan-font-size-2xs)}
 .judicial-admin-form textarea{resize:vertical;min-height:110px;line-height:1.8}
 .judicial-admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--mizan-space-3)}
 .judicial-admin-form-grid>.full{grid-column:1/-1}
 .judicial-admin-subject-form{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding:var(--mizan-space-3);border:var(--mizan-admin-border-width) solid var(--mizan-border);border-radius:var(--mizan-radius-lg);background:var(--mizan-bg)}
 .judicial-admin-primary,.judicial-admin-secondary,.judicial-admin-danger{display:inline-flex;align-items:center;justify-content:center;gap:var(--mizan-space-2);min-height:var(--mizan-admin-button-min-height-prominent);padding:var(--mizan-admin-button-padding-prominent);border:var(--mizan-admin-border-width) solid var(--mizan-admin-button-primary-border);border-radius:var(--mizan-admin-button-radius);background:var(--mizan-admin-button-primary-bg);color:var(--mizan-admin-button-primary-fg);font:inherit;font-size:var(--mizan-admin-button-font-size);font-weight:900;line-height:1.5;text-align:center;cursor:pointer;transition:var(--mizan-admin-button-transition)}
 .judicial-admin-secondary{border-color:var(--mizan-admin-button-secondary-border);background:var(--mizan-admin-button-secondary-bg);color:var(--mizan-admin-button-secondary-fg)}
-.judicial-admin-danger{border-color:var(--mizan-admin-button-danger-border);background:var(--mizan-admin-button-danger-bg);color:var(--mizan-admin-button-danger-fg)}
+.judicial-admin-danger{border-color:var(--mizan-admin-button-danger-border);background:var(--mizan-admin-button-neutral-bg);color:var(--mizan-admin-button-danger-fg)}
 .judicial-admin-primary:hover,.judicial-admin-secondary:hover,.judicial-admin-danger:hover{transform:translateY(-1px);box-shadow:var(--mizan-shadow-sm)}
 .judicial-admin-primary:disabled,.judicial-admin-secondary:disabled,.judicial-admin-danger:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
 .judicial-admin-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--mizan-space-2);margin-top:var(--mizan-space-2)}
@@ -1128,7 +1128,7 @@ html[data-theme="light"] .lawyer-directory-admin-detail{background:var(--mizan-b
 .judicial-admin-list-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--mizan-space-2);margin:var(--mizan-space-4) 0 var(--mizan-space-2)}
 .judicial-admin-list-heading h4{margin:0;color:var(--mizan-heading);font-size:var(--mizan-font-size-sm);font-weight:900}
 .judicial-admin-list-heading span,.judicial-admin-footnote{color:var(--mizan-muted);font-size:var(--mizan-font-size-micro);line-height:1.7}
-.judicial-admin-import-guide{display:flex;align-items:flex-start;gap:var(--mizan-space-2);margin-bottom:var(--mizan-space-3);padding:var(--mizan-space-3);border:var(--mizan-admin-border-width) solid var(--mizan-info-border,var(--mizan-border));border-radius:var(--mizan-radius-md);background:var(--mizan-info-bg,var(--mizan-bg));color:var(--mizan-info-text,var(--mizan-text))}
+.judicial-admin-import-guide{display:flex;align-items:flex-start;gap:var(--mizan-space-2);margin-bottom:var(--mizan-space-3);padding:var(--mizan-space-3);border:var(--mizan-admin-border-width) solid var(--mizan-border);border-radius:var(--mizan-radius-md);background:var(--mizan-accent-tile-bg);color:var(--mizan-info-text,var(--mizan-text))}
 .judicial-admin-import-guide>i{margin-top:3px;color:var(--mizan-accent-text)}
 .judicial-admin-import-guide p{margin:0;font-size:var(--mizan-font-size-2xs);line-height:1.8}
 .judicial-admin-import-preview{min-width:0;overflow-x:auto;color:var(--mizan-text);font-size:var(--mizan-font-size-2xs);line-height:1.8}
