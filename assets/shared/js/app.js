@@ -1152,7 +1152,14 @@ class ExamApp {
           parentState.petitionLevel = 'legal-tables';
           parentState.legalTableId = null;
         }
-        if (viewId === 'procedures' && params.proceduresLevel === 'detail') {
+        if (viewId === 'procedures' && params.proceduresLevel === 'overview') {
+          // The general lawsuit guide is a nested Procedures screen.
+          // Its Back action must restore the Procedures catalog, never Home.
+          parentState.view = 'procedures';
+          parentState.proceduresLevel = 'catalog';
+          parentState.procedureCategoryId = null;
+          parentState.procedureId = null;
+        } else if (viewId === 'procedures' && params.proceduresLevel === 'detail') {
           // Keep the previous history entry inside Procedures at its direct category.
           parentState.view = 'procedures';
           parentState.proceduresLevel = 'category';
