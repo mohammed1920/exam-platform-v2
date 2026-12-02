@@ -169,3 +169,43 @@
   #documents-section .documents-export-actions button{flex-basis:calc(50% - var(--mizan-space-2))}
   #documents-section .documents-help{font-size:var(--mizan-font-size-2xs)}
 }
+
+/* Native print flow: print the already-rendered A4 canvases in this document. */
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
+  body *{visibility:hidden!important}
+  #documents-section,#documents-section #pa,#documents-section #pa *{visibility:visible!important}
+  #documents-section{
+    position:static!important;
+    display:block!important;
+    width:210mm!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    background:#fff!important;
+  }
+  #documents-section>*:not(#pa){display:none!important}
+  #documents-section #pa{
+    display:block!important;
+    position:static!important;
+    width:210mm!important;
+    margin:0!important;
+    padding:0!important;
+    background:#fff!important;
+  }
+  #documents-section #pa .documents-print-page{
+    display:block!important;
+    width:210mm!important;
+    height:297mm!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    page-break-after:always;
+    break-after:page;
+  }
+  #documents-section #pa .documents-print-page:last-child{
+    page-break-after:auto;
+    break-after:auto;
+  }
+}
