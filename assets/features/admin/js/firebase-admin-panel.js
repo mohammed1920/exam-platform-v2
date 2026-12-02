@@ -835,7 +835,6 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       section.hidden=section.dataset.judicialContent!==panel;
     });
     if(panel==='access')loadJudicialAccessRequests();
-    if(panel==='subjects')loadJudicialSubjects();
     if(panel==='library')loadJudicialAnswers(false);
   }
   function handleJudicialHubClick(event){
