@@ -222,11 +222,12 @@
       const steps = section.steps.map(step => {
         stepNumber += 1;
         const [title, body, bullets, legal] = step;
+        const legalText = legal || (typeof bullets === 'string' ? bullets : '');
         const bulletList = Array.isArray(bullets)
           ? '<ul class="procedures-overview-bullets">' + bullets.map(item => '<li>' + esc(item) + '</li>').join('') + '</ul>'
           : '';
-        const legalNote = legal
-          ? '<div class="procedures-overview-legal"><i class="fas fa-scale-balanced" aria-hidden="true"></i><span>' + esc(legal) + '</span></div>'
+        const legalNote = legalText
+          ? '<div class="procedures-overview-legal"><i class="fas fa-scale-balanced" aria-hidden="true"></i><span>' + esc(legalText) + '</span></div>'
           : '';
         return '<article class="procedures-overview-step"><span class="procedures-overview-step-number">' + String(stepNumber).padStart(2, '0') +
           '</span><div class="procedures-overview-step-body"><h4>' + esc(title) + '</h4><p>' + esc(body) + '</p>' + bulletList + legalNote + '</div></article>';
