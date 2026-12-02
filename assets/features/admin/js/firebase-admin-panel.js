@@ -243,7 +243,7 @@
         </header>
 
         <nav class="judicial-admin-navigation" aria-label="أقسام إدارة موسوعة المعهد القضائي">
-          <button type="button" class="judicial-admin-nav is-active" data-judicial-panel="access" aria-pressed="true"><span class="judicial-admin-nav-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span><span><strong>طلبات الوصول</strong><small>مراجعة الصلاحيات</small></span><span class="judicial-admin-nav-count" id="fa-judicial-access-count">0</span></button>
+          <button type="button" class="judicial-admin-nav is-active" data-judicial-panel="access" aria-pressed="true"><span class="judicial-admin-nav-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span><span><strong>طلبات الوصول</strong><small>مراجعة الصلاحيات</small></span></button>
           <button type="button" class="judicial-admin-nav" data-judicial-panel="subjects" aria-pressed="false"><span class="judicial-admin-nav-icon"><i class="fas fa-scale-balanced" aria-hidden="true"></i></span><span><strong>المواد القانونية</strong><small>إدارة التصنيفات</small></span></button>
           <button type="button" class="judicial-admin-nav" data-judicial-panel="import" aria-pressed="false"><span class="judicial-admin-nav-icon"><i class="fas fa-file-import" aria-hidden="true"></i></span><span><strong>استيراد JSON</strong><small>إضافة جماعية</small></span></button>
           <button type="button" class="judicial-admin-nav" data-judicial-panel="add" aria-pressed="false"><span class="judicial-admin-nav-icon"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span><span><strong>إضافة سؤال</strong><small>إدخال يدوي</small></span></button>
@@ -252,7 +252,7 @@
 
         <section class="judicial-admin-panel" data-judicial-content="access">
           <div class="firebase-admin-card lawyer-admin-card judicial-admin-card">
-            <div class="judicial-admin-section-heading"><div><span class="judicial-admin-kicker">ACCESS CONTROL</span><h3>طلبات الوصول إلى الموسوعة</h3><p>إدارة طلبات الاطلاع والصلاحيات الممنوحة للمستخدمين.</p></div><span class="judicial-admin-section-icon"><i class="fas fa-user-lock" aria-hidden="true"></i></span></div>
+            <div class="judicial-admin-section-heading"><div><span class="judicial-admin-kicker">ACCESS CONTROL</span><h3>طلبات الوصول إلى الموسوعة</h3><p>إدارة طلبات الاطلاع والصلاحيات الممنوحة للمستخدمين.</p></div><span class="judicial-admin-library-count" id="fa-judicial-access-count">0 طلب معلق</span></div>
             <div class="judicial-admin-status-tabs" role="group" aria-label="حالة طلبات الوصول"><button type="button" data-judicial-access-view="pending" class="active">الطلبات المعلقة</button><button type="button" data-judicial-access-view="active">الصلاحيات المفعّلة</button><button type="button" data-judicial-access-view="revoked">المرفوضة / المسحوبة</button></div>
             <div id="fa-judicial-access-requests" class="firebase-admin-record-list"><p class="firebase-admin-list-state">اختر القسم لتحميل الطلبات.</p></div>
           </div>
@@ -679,7 +679,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     try{await window.publicAuth.firestore.collection('judicialInstituteSubjects').doc(id).update({name:value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadJudicialSubjects();await loadJudicialAnswers();setStatus('تم تحديث اسم المادة.');}
     catch(error){console.error(error);setStatus('تعذر تعديل المادة.',true);}
   }
-  function resetJudicialAnswer(){const form=els.judicialAnswerForm;if(!form)return;form.reset();form.elements.id.value='';form.elements.published.checked=false;form.querySelector('button[type="submit"]').textContent='حفظ السؤال والإجابة';renderJudicialSubjectOptions();}
+  function resetJudicialAnswer(){const form=els.judicialAnswerForm;if(!form)return;form.reset();form.elements.id.value='';form.elements.published.checked=false;form.querySelector('button[type="submit"]').textContent='حفظ السؤال والإجابة';const heading=els.section.querySelector('#fa-judicial-form-heading');if(heading)heading.textContent='إضافة سؤال وإجابة';renderJudicialSubjectOptions();}
   let judicialImportRows=[];
   function downloadJudicialImportSample(){
     const sample=[{question:"اكتب نص السؤال هنا",answer:"اكتب الإجابة أو الحل هنا"},{question:"اكتب السؤال الثاني هنا",answer:"اكتب الإجابة الثانية هنا"}];
@@ -818,7 +818,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   function handleJudicialAnswerAction(event){
     const edit=event.target.closest('[data-judicial-answer-edit]'),toggle=event.target.closest('[data-judicial-answer-toggle]'),remove=event.target.closest('[data-judicial-answer-delete]'),rename=event.target.closest('[data-judicial-subject-rename]');
     if(rename){renameJudicialSubject(rename.dataset.judicialSubjectRename);return;}
-    if(edit){const item=judicialAnswerItems.find(row=>row.id===edit.dataset.judicialAnswerEdit);if(!item)return;const f=els.judicialAnswerForm;f.elements.id.value=item.id;renderJudicialSubjectOptions(item.subjectId||'');f.elements.type.value=item.type||'theoretical';f.elements.question.value=item.question||'';f.elements.answer.value=item.answer||'';f.elements.source.value=item.source||'';f.elements.published.checked=item.published===true;f.querySelector('button[type="submit"]').textContent='حفظ التعديلات';f.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    if(edit){const item=judicialAnswerItems.find(row=>row.id===edit.dataset.judicialAnswerEdit);if(!item)return;const f=els.judicialAnswerForm;f.elements.id.value=item.id;renderJudicialSubjectOptions(item.subjectId||'');f.elements.type.value=item.type||'theoretical';f.elements.question.value=item.question||'';f.elements.answer.value=item.answer||'';f.elements.source.value=item.source||'';f.elements.published.checked=item.published===true;f.querySelector('button[type="submit"]').textContent='حفظ التعديلات';const heading=els.section.querySelector('#fa-judicial-form-heading');if(heading)heading.textContent='تعديل السؤال والإجابة';setJudicialAdminPanel('add');f.scrollIntoView({behavior:'smooth',block:'start'});return;}
     if(toggle){const item=judicialAnswerItems.find(row=>row.id===toggle.dataset.judicialAnswerToggle);if(!item)return;applyJudicialAnswerBatch([item.id],item.published?'unpublish':'publish');return;}
     if(remove){const item=judicialAnswerItems.find(row=>row.id===remove.dataset.judicialAnswerDelete);if(!item)return;applyJudicialAnswerBatch([item.id],'delete');}
   }
