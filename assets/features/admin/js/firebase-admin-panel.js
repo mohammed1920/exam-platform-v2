@@ -70,7 +70,7 @@
       els.section=existingSection;
       return;
     }
-    if(!document.querySelector('link[data-lawyer-admin-css]')){const css=document.createElement('link');css.rel='stylesheet';css.href='assets/features/lawyers/css/lawyer-admin.css?v=1.41';css.dataset.lawyerAdminCss='1';document.head.appendChild(css);}
+    if(!document.querySelector('link[data-lawyer-admin-css]')){const css=document.createElement('link');css.rel='stylesheet';css.href='assets/features/lawyers/css/lawyer-admin.css?v=1.42';css.dataset.lawyerAdminCss='1';document.head.appendChild(css);}
     const header=document.querySelector('header');if(!header)return;
     const tab=existingTab||document.createElement('button');
     if(!existingTab){
@@ -235,58 +235,92 @@
       </div>
     </section>
     <section id="fa-admin-view-judicial-answers" class="firebase-admin-subview" hidden>
-      <button type="button" class="firebase-admin-subview-back" data-admin-home>← العودة لأقسام الإدارة</button>
-      <div class="firebase-admin-card lawyer-admin-card">
-        <div class="firebase-admin-card-head"><h3>طلبات الوصول إلى الموسوعة</h3><span id="fa-judicial-access-count">0 طلب معلق</span></div>
-        <div class="firebase-admin-access-tabs"><button type="button" data-judicial-access-view="pending" class="active">المعلقة</button><button type="button" data-judicial-access-view="active">الصلاحيات المفعّلة</button><button type="button" data-judicial-access-view="revoked">المرفوضة / المسحوبة</button></div>
-        <div id="fa-judicial-access-requests" class="firebase-admin-record-list"><p class="firebase-admin-list-state">اختر القسم لتحميل الطلبات.</p></div>
-      </div>
-      <div class="firebase-admin-card lawyer-admin-card">
-        <div class="firebase-admin-card-head"><h3>المواد القانونية</h3><span>إضافة المواد وتنظيمها</span></div>
-        <div class="procedures-admin-form">
-          <form id="fa-judicial-subject-form">
-            <label>إضافة مادة قانونية جديدة *<input name="name" required maxlength="160" placeholder="اكتب اسم المادة القانونية"></label>
-            <div class="lawyer-admin-actions"><button class="approve" type="submit">إضافة المادة</button></div>
-          </form>
-          <div id="fa-judicial-subjects-list" class="firebase-admin-record-list"><p class="firebase-admin-list-state">جارٍ تحميل المواد...</p></div>
-        </div>
-      </div>
-      <div class="firebase-admin-card lawyer-admin-card">
-        <div class="firebase-admin-card-head"><h3>استيراد الأسئلة والأجوبة</h3><span>استيراد جماعي</span></div>
-        <section class="procedures-admin-form" aria-labelledby="fa-judicial-import-title">
-          <h4 id="fa-judicial-import-title">استيراد من ملف JSON</h4>
-          <p class="lawyer-admin-note">اختر المادة القانونية ثم ارفع ملفاً يحتوي على السؤال والإجابة فقط. ينشئ النظام معرفاً مستقلاً لكل سجل ويربطه بالمادة المختارة.</p>
-          <label>المادة القانونية * <select id="fa-judicial-import-subject" required><option value="">اختر المادة القانونية</option></select></label>
-          <label>ملف الأسئلة بصيغة JSON <input id="fa-judicial-import-file" type="file" accept=".json,application/json"></label>
-          <div class="lawyer-admin-actions"><button type="button" class="approve" id="fa-judicial-import-preview">فحص الملف ومعاينة الأسئلة</button><button type="button" id="fa-judicial-import-sample">تنزيل نموذج JSON</button></div>
-          <div id="fa-judicial-import-preview-area" aria-live="polite"></div>
-          <div class="lawyer-admin-actions"><button type="button" class="approve" id="fa-judicial-import-confirm" disabled>استيراد الأسئلة المعاينة</button></div>
+      <button type="button" class="firebase-admin-subview-back" data-admin-home><i class="fas fa-arrow-right" aria-hidden="true"></i> العودة لأقسام الإدارة</button>
+      <div class="firebase-admin-content-hub judicial-admin-hub">
+        <header class="judicial-admin-heading">
+          <div><span class="judicial-admin-eyebrow">JUDICIAL INSTITUTE · KNOWLEDGE MANAGEMENT</span><h3>إدارة موسوعة المعهد القضائي</h3><p>نظّم المواد القانونية، وأضف الأسئلة وحلولها، وراجع المحتوى قبل نشره للطلاب.</p></div>
+          <span class="judicial-admin-heading-mark" aria-hidden="true"><i class="fas fa-scale-balanced"></i></span>
+        </header>
+
+        <nav class="judicial-admin-navigation" aria-label="أقسام إدارة موسوعة المعهد القضائي">
+          <button type="button" class="judicial-admin-nav is-active" data-judicial-panel="access" aria-pressed="true"><span class="judicial-admin-nav-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span><span><strong>طلبات الوصول</strong><small>مراجعة الصلاحيات</small></span><span class="judicial-admin-nav-count" id="fa-judicial-access-count">0</span></button>
+          <button type="button" class="judicial-admin-nav" data-judicial-panel="subjects" aria-pressed="false"><span class="judicial-admin-nav-icon"><i class="fas fa-scale-balanced" aria-hidden="true"></i></span><span><strong>المواد القانونية</strong><small>إدارة التصنيفات</small></span></button>
+          <button type="button" class="judicial-admin-nav" data-judicial-panel="import" aria-pressed="false"><span class="judicial-admin-nav-icon"><i class="fas fa-file-import" aria-hidden="true"></i></span><span><strong>استيراد JSON</strong><small>إضافة جماعية</small></span></button>
+          <button type="button" class="judicial-admin-nav" data-judicial-panel="add" aria-pressed="false"><span class="judicial-admin-nav-icon"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span><span><strong>إضافة سؤال</strong><small>إدخال يدوي</small></span></button>
+          <button type="button" class="judicial-admin-nav" data-judicial-panel="library" aria-pressed="false"><span class="judicial-admin-nav-icon"><i class="fas fa-books" aria-hidden="true"></i></span><span><strong>بنك الأسئلة</strong><small>النشر والتحرير</small></span></button>
+        </nav>
+
+        <section class="judicial-admin-panel" data-judicial-content="access">
+          <div class="firebase-admin-card lawyer-admin-card judicial-admin-card">
+            <div class="judicial-admin-section-heading"><div><span class="judicial-admin-kicker">ACCESS CONTROL</span><h3>طلبات الوصول إلى الموسوعة</h3><p>إدارة طلبات الاطلاع والصلاحيات الممنوحة للمستخدمين.</p></div><span class="judicial-admin-section-icon"><i class="fas fa-user-lock" aria-hidden="true"></i></span></div>
+            <div class="judicial-admin-status-tabs" role="group" aria-label="حالة طلبات الوصول"><button type="button" data-judicial-access-view="pending" class="active">الطلبات المعلقة</button><button type="button" data-judicial-access-view="active">الصلاحيات المفعّلة</button><button type="button" data-judicial-access-view="revoked">المرفوضة / المسحوبة</button></div>
+            <div id="fa-judicial-access-requests" class="firebase-admin-record-list"><p class="firebase-admin-list-state">اختر القسم لتحميل الطلبات.</p></div>
+          </div>
         </section>
-      </div>
-      <div class="firebase-admin-card lawyer-admin-card">
-        <div class="firebase-admin-card-head"><h3>إضافة سؤال وإجابة</h3><span>إضافة يدوية</span></div>
-        <form id="fa-judicial-answer-form" class="procedures-admin-form">
-          <input type="hidden" name="id">
-          <label>المادة القانونية *<select name="subjectId" required><option value="">اختر المادة القانونية</option></select></label>
-          <label>تصنيف السؤال<select name="type"><option value="theoretical">سؤال نظري</option><option value="practical">واقعة عملية</option><option value="topic">موضوع قانوني</option></select></label>
-          <label>السؤال *<textarea name="question" required rows="4" maxlength="12000"></textarea></label>
-          <label>الإجابة / الحل *<textarea name="answer" required rows="7" maxlength="24000"></textarea></label>
-          <label>المصدر أو رقم الصفحة<input name="source" maxlength="500" placeholder="اسم الملف ورقم الصفحة إن وجد"></label>
-          <label><input type="checkbox" name="published"> نشر السؤال والإجابة للطلاب</label>
-          <div class="lawyer-admin-actions"><button class="approve" type="submit">حفظ السؤال والإجابة</button><button type="button" id="fa-judicial-answer-reset">إلغاء / سؤال جديد</button></div>
-          <p class="lawyer-admin-note">تبقى هذه الموسوعة مستقلة عن بنك أسئلة امتحان القبول.</p>
-        </form>
-      </div>
-      <div class="firebase-admin-card lawyer-admin-card">
-        <div class="firebase-admin-card-head"><h3>مكتبة الأسئلة والأجوبة</h3><span id="fa-judicial-answers-count">اختر قسماً</span></div>
-        <div class="lawyer-admin-actions" style="margin:12px 0">
-          <button type="button" data-judicial-answers-status="draft" class="active" aria-selected="true">الأسئلة غير المنشورة</button>
-          <button type="button" data-judicial-answers-status="published" aria-selected="false">الأسئلة المنشورة</button>
-        </div>
-        <label>تصفية حسب المادة القانونية <select id="fa-judicial-answers-subject-filter"><option value="">جميع المواد</option></select></label>
-        <div class="lawyer-admin-actions" style="margin:12px 0;align-items:center"><label><input type="checkbox" id="fa-judicial-answers-select-all"> تحديد أسئلة الصفحة</label><button type="button" id="fa-judicial-answers-bulk-publish" class="approve" disabled>نشر المحدد</button><button type="button" id="fa-judicial-answers-bulk-unpublish" disabled>إلغاء نشر المحدد</button><button type="button" id="fa-judicial-answers-bulk-delete" class="reject" disabled>حذف المحدد</button></div>
-        <div id="fa-judicial-answers-list" class="firebase-admin-record-list"><p class="firebase-admin-list-state">اختر القسم لتحميل الأسئلة.</p></div>
-        <div class="lawyer-admin-actions" style="justify-content:center;margin-top:12px"><button type="button" id="fa-judicial-answers-load-more" hidden>تحميل المزيد من الأسئلة</button></div>
+
+        <section class="judicial-admin-panel" data-judicial-content="subjects" hidden>
+          <div class="firebase-admin-card lawyer-admin-card judicial-admin-card">
+            <div class="judicial-admin-section-heading"><div><span class="judicial-admin-kicker">SUBJECT DIRECTORY</span><h3>المواد القانونية</h3><p>أنشئ المواد التي ستُربط بها الأسئلة، وعدّل أسماءها من القائمة.</p></div><span class="judicial-admin-section-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span></div>
+            <form id="fa-judicial-subject-form" class="judicial-admin-form judicial-admin-subject-form">
+              <label>اسم المادة القانونية <span>*</span><input name="name" required maxlength="160" placeholder="مثال: قانون المرافعات المدنية"></label>
+              <button class="judicial-admin-primary" type="submit"><i class="fas fa-plus" aria-hidden="true"></i> إضافة المادة</button>
+            </form>
+            <div class="judicial-admin-list-heading"><h4>المواد المسجلة</h4><span>تظهر هذه المواد في نماذج الأسئلة والاستيراد</span></div>
+            <div id="fa-judicial-subjects-list" class="firebase-admin-record-list"><p class="firebase-admin-list-state">جارٍ تحميل المواد...</p></div>
+          </div>
+        </section>
+
+        <section class="judicial-admin-panel" data-judicial-content="import" hidden>
+          <div class="firebase-admin-card lawyer-admin-card judicial-admin-card">
+            <div class="judicial-admin-section-heading"><div><span class="judicial-admin-kicker">BULK IMPORT</span><h3>استيراد الأسئلة من JSON</h3><p>استورد مجموعة أسئلة بعد فحص البنية وربطها بالمادة القانونية الصحيحة.</p></div><span class="judicial-admin-section-icon"><i class="fas fa-file-arrow-up" aria-hidden="true"></i></span></div>
+            <div class="judicial-admin-import-guide"><i class="fas fa-circle-info" aria-hidden="true"></i><p>اختر المادة القانونية ثم ارفع ملف JSON يحتوي على السؤال والإجابة. سيُنشئ النظام معرّفاً مستقلاً لكل سجل، ولن تُنشر الأسئلة إلا إذا كانت محددة للنشر داخل الملف.</p></div>
+            <div class="judicial-admin-form">
+              <label>المادة القانونية <span>*</span><select id="fa-judicial-import-subject" required><option value="">اختر المادة القانونية</option></select></label>
+              <label>ملف الأسئلة بصيغة JSON<input id="fa-judicial-import-file" type="file" accept=".json,application/json"></label>
+              <div class="judicial-admin-actions">
+                <button type="button" class="judicial-admin-primary" id="fa-judicial-import-preview"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> فحص الملف ومعاينة الأسئلة</button>
+                <button type="button" class="judicial-admin-secondary" id="fa-judicial-import-sample"><i class="fas fa-download" aria-hidden="true"></i> تنزيل نموذج JSON</button>
+              </div>
+              <div id="fa-judicial-import-preview-area" class="judicial-admin-import-preview" aria-live="polite"></div>
+              <div class="judicial-admin-confirm-row"><button type="button" class="judicial-admin-primary" id="fa-judicial-import-confirm" disabled><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> استيراد الأسئلة المعاينة</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="judicial-admin-panel" data-judicial-content="add" hidden>
+          <div class="firebase-admin-card lawyer-admin-card judicial-admin-card">
+            <div class="judicial-admin-section-heading"><div><span class="judicial-admin-kicker">QUESTION EDITOR</span><h3 id="fa-judicial-form-heading">إضافة سؤال وإجابة</h3><p>أدخل السؤال والحل وحدد المادة ونوع المحتوى وحالة النشر.</p></div><span class="judicial-admin-section-icon"><i class="fas fa-file-pen" aria-hidden="true"></i></span></div>
+            <form id="fa-judicial-answer-form" class="judicial-admin-form">
+              <input type="hidden" name="id">
+              <div class="judicial-admin-form-grid">
+                <label>المادة القانونية <span>*</span><select name="subjectId" required><option value="">اختر المادة القانونية</option></select></label>
+                <label>تصنيف السؤال<select name="type"><option value="theoretical">سؤال نظري</option><option value="practical">واقعة عملية</option><option value="topic">موضوع قانوني</option></select></label>
+                <label class="full">نص السؤال <span>*</span><textarea name="question" required rows="5" maxlength="12000" placeholder="اكتب نص السؤال بوضوح..."></textarea></label>
+                <label class="full">الإجابة / الحل القانوني <span>*</span><textarea name="answer" required rows="8" maxlength="24000" placeholder="اكتب الإجابة أو الحل القانوني..."></textarea></label>
+                <label class="full">المصدر أو رقم الصفحة<input name="source" maxlength="500" placeholder="اسم الكتاب أو الملف ورقم الصفحة إن وجد"></label>
+              </div>
+              <label class="judicial-admin-publish-toggle"><input type="checkbox" name="published"><span><strong>نشر السؤال والإجابة للطلاب</strong><small>عند عدم التفعيل يُحفظ المحتوى كمسودة داخل لوحة الإدارة.</small></span></label>
+              <div class="judicial-admin-actions"><button class="judicial-admin-primary" type="submit"><i class="fas fa-floppy-disk" aria-hidden="true"></i> حفظ السؤال والإجابة</button><button type="button" class="judicial-admin-secondary" id="fa-judicial-answer-reset"><i class="fas fa-rotate-left" aria-hidden="true"></i> سؤال جديد / إلغاء التعديل</button></div>
+              <p class="judicial-admin-footnote"><i class="fas fa-shield-halved" aria-hidden="true"></i> هذه الموسوعة مستقلة عن بنك أسئلة امتحان القبول، وتُحفظ بياناتها في مجموعة Firestore المخصصة لها.</p>
+            </form>
+          </div>
+        </section>
+
+        <section class="judicial-admin-panel" data-judicial-content="library" hidden>
+          <div class="firebase-admin-card lawyer-admin-card judicial-admin-card">
+            <div class="judicial-admin-section-heading"><div><span class="judicial-admin-kicker">QUESTION LIBRARY</span><h3>بنك الأسئلة والأجوبة</h3><p>راجع المسودات والمنشور، وحرّر السجلات أو نفّذ إجراءات جماعية.</p></div><span class="judicial-admin-library-count" id="fa-judicial-answers-count">اختر حالة العرض</span></div>
+            <div class="judicial-admin-library-toolbar">
+              <div class="judicial-admin-status-tabs" role="tablist" aria-label="حالة الأسئلة"><button type="button" data-judicial-answers-status="draft" class="active" aria-selected="true">المسودات</button><button type="button" data-judicial-answers-status="published" aria-selected="false">الأسئلة المنشورة</button></div>
+              <label class="judicial-admin-filter">المادة القانونية<select id="fa-judicial-answers-subject-filter"><option value="">جميع المواد</option></select></label>
+            </div>
+            <div class="judicial-admin-bulkbar">
+              <label><input type="checkbox" id="fa-judicial-answers-select-all"><span>تحديد أسئلة الصفحة</span></label>
+              <div class="judicial-admin-actions"><button type="button" id="fa-judicial-answers-bulk-publish" class="judicial-admin-secondary" disabled>نشر المحدد</button><button type="button" id="fa-judicial-answers-bulk-unpublish" class="judicial-admin-secondary" disabled>إلغاء نشر المحدد</button><button type="button" id="fa-judicial-answers-bulk-delete" class="judicial-admin-danger" disabled>حذف المحدد</button></div>
+            </div>
+            <div id="fa-judicial-answers-list" class="firebase-admin-record-list judicial-admin-question-list"><p class="firebase-admin-list-state">اختر حالة العرض لتحميل الأسئلة.</p></div>
+            <div class="judicial-admin-load-more"><button type="button" class="judicial-admin-secondary" id="fa-judicial-answers-load-more" hidden>تحميل المزيد من الأسئلة</button></div>
+          </div>
+        </section>
       </div>
     </section></div>
     </div></div>`;
@@ -299,7 +333,7 @@
 els.lawyerEditClose?.addEventListener('click',closeLawyerEdit);els.lawyerEditCancel?.addEventListener('click',closeLawyerEdit);els.lawyerEditForm?.addEventListener('submit',saveLawyerEdit);
 els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventListener('click',()=>switchLawyerView(btn.dataset.lawyerView)));
      els.procedureForm?.addEventListener('submit',saveLegalProcedure);els.procedureReset?.addEventListener('click',resetLegalProcedure);els.petitionForm?.addEventListener('submit',savePetition);els.petitionReset?.addEventListener('click',()=>{resetPetition();setPetitionPanel('add');});
-     els.petitionsHub?.addEventListener('click',handlePetitionHubClick);els.proceduresHub?.addEventListener('click',handleProcedureHubClick);els.judicialSubjectForm?.addEventListener('submit',saveJudicialSubject);els.judicialImportPreview?.addEventListener('click',previewJudicialImport);els.judicialImportConfirm?.addEventListener('click',confirmJudicialImport);els.judicialImportSample?.addEventListener('click',downloadJudicialImportSample);els.judicialAnswerForm?.addEventListener('submit',saveJudicialAnswer);els.judicialAnswerReset?.addEventListener('click',resetJudicialAnswer);els.judicialAnswersList?.addEventListener('click',handleJudicialAnswerAction);els.judicialAnswersLoadMore?.addEventListener('click',()=>loadJudicialAnswers(true));els.judicialAnswersSelectAll?.addEventListener('change',()=>{els.judicialAnswersList?.querySelectorAll('[data-judicial-answer-select]').forEach(box=>{box.checked=els.judicialAnswersSelectAll.checked;});updateJudicialAnswerBulkControls();});els.judicialAnswersList?.addEventListener('change',event=>{if(event.target.matches('[data-judicial-answer-select]'))updateJudicialAnswerBulkControls();});els.judicialAnswersBulkPublish?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'publish'));els.judicialAnswersBulkUnpublish?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'unpublish'));els.judicialAnswersBulkDelete?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'delete'));els.section.querySelectorAll('[data-judicial-answers-status]').forEach(button=>button.addEventListener('click',()=>setJudicialAnswersStatus(button.dataset.judicialAnswersStatus)));els.judicialAnswersSubjectFilter?.addEventListener('change',()=>{judicialAnswersSubjectId=els.judicialAnswersSubjectFilter.value||'';loadJudicialAnswers(false);});els.judicialSubjectsList?.addEventListener('click',handleJudicialAnswerAction);els.judicialAccessRequests?.addEventListener('click',handleJudicialAccessAction);els.section.querySelectorAll('[data-judicial-access-view]').forEach(button=>button.addEventListener('click',()=>{activeJudicialAccessView=button.dataset.judicialAccessView;els.section.querySelectorAll('[data-judicial-access-view]').forEach(item=>item.classList.toggle('active',item===button));loadJudicialAccessRequests();}));
+     els.petitionsHub?.addEventListener('click',handlePetitionHubClick);els.proceduresHub?.addEventListener('click',handleProcedureHubClick);els.judicialHub?.addEventListener('click',handleJudicialHubClick);els.judicialSubjectForm?.addEventListener('submit',saveJudicialSubject);els.judicialImportPreview?.addEventListener('click',previewJudicialImport);els.judicialImportConfirm?.addEventListener('click',confirmJudicialImport);els.judicialImportSample?.addEventListener('click',downloadJudicialImportSample);els.judicialAnswerForm?.addEventListener('submit',saveJudicialAnswer);els.judicialAnswerReset?.addEventListener('click',resetJudicialAnswer);els.judicialAnswersList?.addEventListener('click',handleJudicialAnswerAction);els.judicialAnswersLoadMore?.addEventListener('click',()=>loadJudicialAnswers(true));els.judicialAnswersSelectAll?.addEventListener('change',()=>{els.judicialAnswersList?.querySelectorAll('[data-judicial-answer-select]').forEach(box=>{box.checked=els.judicialAnswersSelectAll.checked;});updateJudicialAnswerBulkControls();});els.judicialAnswersList?.addEventListener('change',event=>{if(event.target.matches('[data-judicial-answer-select]'))updateJudicialAnswerBulkControls();});els.judicialAnswersBulkPublish?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'publish'));els.judicialAnswersBulkUnpublish?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'unpublish'));els.judicialAnswersBulkDelete?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'delete'));els.section.querySelectorAll('[data-judicial-answers-status]').forEach(button=>button.addEventListener('click',()=>setJudicialAnswersStatus(button.dataset.judicialAnswersStatus)));els.judicialAnswersSubjectFilter?.addEventListener('change',()=>{judicialAnswersSubjectId=els.judicialAnswersSubjectFilter.value||'';loadJudicialAnswers(false);});els.judicialSubjectsList?.addEventListener('click',handleJudicialAnswerAction);els.judicialAccessRequests?.addEventListener('click',handleJudicialAccessAction);els.section.querySelectorAll('[data-judicial-access-view]').forEach(button=>button.addEventListener('click',()=>{activeJudicialAccessView=button.dataset.judicialAccessView;els.section.querySelectorAll('[data-judicial-access-view]').forEach(item=>item.classList.toggle('active',item===button));loadJudicialAccessRequests();}));
   }
   function setStatus(text,error){if(!els.status)return;els.status.textContent=text||'';els.status.hidden=!text;els.status.classList.toggle('error',Boolean(error));}
   function switchLawyerView(view){
@@ -340,7 +374,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       panel.classList.toggle('active',active);
     });
     if(view!=='lawyers'&&els.lawyerEdit)closeLawyerEdit();
-    if(view==='procedures'){loadProcedureAccessRequests();loadLegalProcedures();}if(view==='petitions'){loadPetitionAccessRequests();loadPetitions();}if(view==='judicial-answers'){loadJudicialAccessRequests();loadJudicialSubjects();loadJudicialAnswers();}
+    if(view==='procedures'){loadProcedureAccessRequests();loadLegalProcedures();}if(view==='petitions'){loadPetitionAccessRequests();loadPetitions();}if(view==='judicial-answers'){setJudicialAdminPanel('access');loadJudicialAccessRequests();loadJudicialSubjects();}
   }
   function setPendingCount(key,count){
     const value=count===null?'—':String(Math.max(0,Number(count)||0));
@@ -787,6 +821,27 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     if(edit){const item=judicialAnswerItems.find(row=>row.id===edit.dataset.judicialAnswerEdit);if(!item)return;const f=els.judicialAnswerForm;f.elements.id.value=item.id;renderJudicialSubjectOptions(item.subjectId||'');f.elements.type.value=item.type||'theoretical';f.elements.question.value=item.question||'';f.elements.answer.value=item.answer||'';f.elements.source.value=item.source||'';f.elements.published.checked=item.published===true;f.querySelector('button[type="submit"]').textContent='حفظ التعديلات';f.scrollIntoView({behavior:'smooth',block:'start'});return;}
     if(toggle){const item=judicialAnswerItems.find(row=>row.id===toggle.dataset.judicialAnswerToggle);if(!item)return;applyJudicialAnswerBatch([item.id],item.published?'unpublish':'publish');return;}
     if(remove){const item=judicialAnswerItems.find(row=>row.id===remove.dataset.judicialAnswerDelete);if(!item)return;applyJudicialAnswerBatch([item.id],'delete');}
+  }
+
+  function setJudicialAdminPanel(panel){
+    const allowed=['access','subjects','import','add','library'];
+    if(!allowed.includes(panel))return;
+    els.judicialHub?.querySelectorAll('[data-judicial-panel]').forEach(button=>{
+      const active=button.dataset.judicialPanel===panel;
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    els.judicialHub?.querySelectorAll('[data-judicial-content]').forEach(section=>{
+      section.hidden=section.dataset.judicialContent!==panel;
+    });
+    if(panel==='access')loadJudicialAccessRequests();
+    if(panel==='subjects')loadJudicialSubjects();
+    if(panel==='library')loadJudicialAnswers(false);
+  }
+  function handleJudicialHubClick(event){
+    const button=event.target.closest('[data-judicial-panel]');
+    if(!button||!els.judicialHub?.contains(button))return;
+    setJudicialAdminPanel(button.dataset.judicialPanel);
   }
 
   const procedureAdminCategories={civil:{title:'الدعاوى المدنية',icon:'fa-landmark'},criminal:{title:'الدعاوى الجزائية',icon:'fa-scale-balanced'},administrative:{title:'الدعاوى الإدارية',icon:'fa-building-columns'},personal:{title:'دعاوى الأحوال الشخصية',icon:'fa-people-roof'}};
