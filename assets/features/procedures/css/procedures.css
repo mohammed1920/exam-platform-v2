@@ -322,3 +322,44 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .procedures-workf
   .procedures-overview-step:not(:last-child)::after{right:17px;top:38px}
 }
 @media(prefers-reduced-motion:reduce){.procedures-overview-entry{transition:none}.procedures-overview-entry:hover{transform:none}}
+
+
+/* Expanded general lawsuit guide: chapter hierarchy, readable lists and responsive table. */
+.procedures-overview-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.procedures-overview-meta span{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--mizan-border);border-radius:999px;background:var(--mizan-surface);color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);font-weight:800}
+.procedures-overview-chapter{margin-top:18px;overflow:hidden;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-lg);background:var(--mizan-surface)}
+.procedures-overview-chapter-heading{display:flex;align-items:center;gap:13px;padding:17px 18px;background:var(--mizan-procedures-search-bg);border-bottom:1px solid var(--mizan-border)}
+.procedures-overview-chapter-index{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--mizan-primary-600);color:var(--mizan-white);font-weight:900}
+.procedures-overview-chapter-heading h4{margin:0;color:var(--mizan-text);font-size:var(--mizan-font-size-md);font-weight:900;line-height:1.7}
+.procedures-overview-chapter-heading p{margin:3px 0 0;color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.7}
+.procedures-overview-chapter-steps{padding:8px 18px}
+.procedures-overview-step{display:flex;align-items:flex-start;gap:13px;position:relative;padding:17px 0;border-bottom:1px solid var(--mizan-border)}
+.procedures-overview-step:last-child{border-bottom:0}
+.procedures-overview-step-number{flex:0 0 36px;width:36px;height:36px;border-radius:11px;border:0;background:var(--mizan-accent-tile-bg);color:var(--mizan-accent-text);font-size:var(--mizan-font-size-xs);font-weight:900}
+.procedures-overview-step-body{padding:1px 0 0}
+.procedures-overview-step-body h4{font-size:var(--mizan-font-size-md);line-height:1.75}
+.procedures-overview-step-body p{color:var(--mizan-text);font-size:var(--mizan-font-size-sm);line-height:2.05;white-space:normal}
+.procedures-overview-bullets{display:grid;gap:7px;margin:11px 0 0;padding:0 20px 0 0;color:var(--mizan-text);font-size:var(--mizan-font-size-sm);line-height:1.9}
+.procedures-overview-bullets li{padding-right:3px}
+.procedures-overview-bullets li::marker{color:var(--mizan-accent-text)}
+.procedures-overview-legal{display:flex;align-items:flex-start;gap:9px;margin-top:13px;padding:11px 13px;border-right:3px solid var(--mizan-accent-text);border-radius:var(--mizan-radius-sm);background:var(--mizan-accent-tile-bg);color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.9}
+.procedures-overview-legal i{flex:0 0 auto;margin-top:4px;color:var(--mizan-accent-text)}
+.procedures-overview-side{padding:clamp(18px,3vw,28px);border-top:1px solid var(--mizan-border)}
+.procedures-overview-table-wrap{overflow-x:auto;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-md)}
+.procedures-overview-table{width:100%;border-collapse:collapse;text-align:right;color:var(--mizan-text);font-size:var(--mizan-font-size-sm)}
+.procedures-overview-table th,.procedures-overview-table td{padding:12px 13px;border-bottom:1px solid var(--mizan-border);vertical-align:top;line-height:1.8}
+.procedures-overview-table thead th{background:var(--mizan-procedures-search-bg);font-weight:900;white-space:nowrap}
+.procedures-overview-table tbody tr:last-child th,.procedures-overview-table tbody tr:last-child td{border-bottom:0}
+.procedures-overview-table tbody td:first-child{width:42px;color:var(--mizan-accent-text);font-weight:900}
+.procedures-overview-table tbody th{min-width:125px;font-weight:800}
+.procedures-overview-table tbody td:last-child{color:var(--mizan-muted)}
+.procedures-overview-side-note{margin:13px 0 0;padding:12px 14px;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-md);color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.95}
+@media(max-width:600px){
+ .procedures-overview-chapter-heading{gap:10px;padding:14px}
+ .procedures-overview-chapter-steps{padding:5px 13px}
+ .procedures-overview-step{gap:10px;padding:15px 0}
+ .procedures-overview-step-number{flex-basis:32px;width:32px;height:32px}
+ .procedures-overview-step-body p,.procedures-overview-bullets{font-size:var(--mizan-font-size-sm);line-height:2}
+ .procedures-overview-table{font-size:var(--mizan-font-size-xs)}
+ .procedures-overview-table th,.procedures-overview-table td{padding:10px 9px}
+}
