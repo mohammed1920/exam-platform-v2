@@ -43,6 +43,15 @@
     if(action==='home'){ if(window.app) window.app.navigateTo('home'); return; }
     if(action==='books'){ if(window.app) window.app.navigateTo('books'); return; }
     if(action==='random'){ if(window.app) window.app.showCustomExamSetup(); return; }
+    if (action === 'profile' || action === 'dashboard') {
+      const target = action === 'dashboard' ? 'exam-dashboard' : 'profile';
+      if (window.studentDashboard && typeof window.studentDashboard.open === 'function') {
+        window.studentDashboard.open(target);
+      } else if (window.app && typeof window.app.showHomeNotice === 'function') {
+        window.app.showHomeNotice('حساب الطالب', 'تعذر تحميل واجهة الحساب. حدّث الصفحة ثم أعد المحاولة.');
+      }
+      return;
+    }
     if (['judicial', 'procedures', 'lawyers', 'petitions', 'laws', 'mizan-pulpit'].includes(action)) {
       if (typeof window.MizanHomeActions?.run === 'function') window.MizanHomeActions.run(action);
       else window.app?.showHomeNotice?.('ميزان', 'تعذر تهيئة القسم. حدّث الصفحة ثم أعد المحاولة.');
