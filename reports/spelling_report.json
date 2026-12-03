@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 21:25:39",
+  "generated_at": "2026-12-03 21:29:42",
   "items": [
     {
       "question_id": 523,
@@ -40,6 +40,76 @@
       "book_id": "law_Named_contracts",
       "chapter": 9,
       "question_uid": "q_25363a03fcd0108078d5"
+    },
+    {
+      "question_id": 542,
+      "field": "option_4",
+      "flagged_word": "عم لاً",
+      "original": "لأن الإيراد يعّد عم لاً",
+      "corrected": "لأن الإيراد يعّد عملاً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_750ace34d61538a2616b"
+    },
+    {
+      "question_id": 543,
+      "field": "option_1",
+      "flagged_word": "نقد اً",
+      "original": "لأن الإيراد من النقود ويكفي لاعتبار العقد بيعاً أن يكون الثمن نقد اً",
+      "corrected": "لأن الإيراد من النقود ويكفي لاعتبار العقد بيعاً أن يكون الثمن نقداً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_783d6a7762ff65ff3a2d"
+    },
+    {
+      "question_id": 544,
+      "field": "option_1",
+      "flagged_word": "أص لاً",
+      "original": "لا ينعقد العقد أص لاً",
+      "corrected": "لا ينعقد العقد أصلاً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_048dc311646be4bead8e"
+    },
+    {
+      "question_id": 553,
+      "field": "option_2",
+      "flagged_word": "عاد لاً",
+      "original": "أن يكون الثمن عاد لاً",
+      "corrected": "أن يكون الثمن عادلاً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_a94104a01d7d30d50195"
+    },
+    {
+      "question_id": 555,
+      "field": "option_4",
+      "flagged_word": "معلق اً",
+      "original": "يبقى العقد معلق اً",
+      "corrected": "يبقى العقد معلقًا",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_26cfd6fa0c8738072723"
+    },
+    {
+      "question_id": 557,
+      "field": "option_4",
+      "flagged_word": "تلقائي اً",
+      "original": "يفسخ العقد تلقائي اً",
+      "corrected": "يفسخ العقد تلقائيًا",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_c93bbfa91fc90748055a"
+    },
+    {
+      "question_id": 559,
+      "field": "option_1",
+      "flagged_word": "ضمن اً",
+      "original": "لا، يجوز تعيينه ضمن اً",
+      "corrected": "لا، يجوز تعيينه ضمنًا",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_1676be20d8878298f348"
     }
   ],
   "reports": {
