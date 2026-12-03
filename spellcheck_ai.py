@@ -16,7 +16,7 @@ BOOKS_FILE = "books.json"
 DATA_DIR = "data"
 STATE_FILE = os.path.join("reports", "scan_state.json")
 REPORT_FILE = os.path.join("reports", "spelling_report.json")
-BATCH_SIZE = max(1, int(os.getenv("SPELLCHECK_BATCH_SIZE", "20")))
+BATCH_SIZE = max(1, int(os.getenv("SPELLCHECK_BATCH_SIZE", "8")))
 
 
 def analyze_with_ai(prompt):
