@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 21:29:42",
+  "generated_at": "2026-12-03 21:30:13",
   "items": [
     {
       "question_id": 523,
@@ -110,6 +110,36 @@
       "book_id": "law_Named_contracts",
       "chapter": 9,
       "question_uid": "q_1676be20d8878298f348"
+    },
+    {
+      "question_id": 562,
+      "field": "option_4",
+      "flagged_word": "بخس اً",
+      "original": "نعم، إذا كان السعر بخس اً",
+      "corrected": "نعم، إذا كان السعر بخسًا",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_9579771ab9ef6bc43d7e"
+    },
+    {
+      "question_id": 563,
+      "field": "option_4",
+      "flagged_word": "كبير اً",
+      "original": "إذا كان الثمن كبير اً",
+      "corrected": "إذا كان الثمن كبيرًا",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_144e30e4693e2bba4595"
+    },
+    {
+      "question_id": 564,
+      "field": "option_1",
+      "flagged_word": "ضمن اً",
+      "original": "إذا اعتاد المتعاقدان التعامل به ضمن اً",
+      "corrected": "إذا اعتاد المتعاقدان التعامل به ضمنًا",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_ca3bb47decebedcbf6d8"
     }
   ],
   "reports": {
