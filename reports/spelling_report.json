@@ -1,6 +1,47 @@
 {
-  "generated_at": "2026-12-03 10:58:15",
-  "items": [],
+  "generated_at": "2026-12-03 21:25:39",
+  "items": [
+    {
+      "question_id": 523,
+      "field": "question",
+      "flagged_word": "بناًء",
+      "original": "بناًء على المادة 526 من القانون المدني، ما هو التعريف القانوني للثمن في عقد البيع؟",
+      "corrected": "بناءً على المادة 526 من القانون المدني، ما هو التعريف القانوني للثمن في عقد البيع؟",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_896b56b5b5c89a261893"
+    },
+    {
+      "question_id": 527,
+      "field": "question",
+      "flagged_word": "ف ي حا ل",
+      "original": "ف ي حا ل هلاك النموذج (سواء بخطأ البائع أو لسبب أجنبي)، ما هي الوسيلة القانونية المتاحة للبائع لإثبات المطابقة؟",
+      "corrected": "فإذا هلاك النموذج (سواء بخطأ البائع أو لسبب أجنبي)، ما هي الوسيلة القانونية المتاحة للبائع لإثبات المطابقة؟",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_3354287eb9f2d5dc4048"
+    },
+    {
+      "question_id": 527,
+      "field": "option_4",
+      "flagged_word": "القرائن القضائية فقط المبحث الأول: الثمن مبلغ من النقود",
+      "original": "القرائن القضائية فقط المبحث الأول: الثمن مبلغ من النقود",
+      "corrected": "القرائن القضائية فقط",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_3354287eb9f2d5dc4048"
+    },
+    {
+      "question_id": 534,
+      "field": "option_2",
+      "flagged_word": "نقد اً",
+      "original": "تقديم بضائع يسهل معرفة ثمنها نقد اً",
+      "corrected": "تقديم بضائع يسهل معرفة ثمنها نقداً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_25363a03fcd0108078d5"
+    }
+  ],
   "reports": {
     "law_general_penalties": {
       "chapter_3.json": [
