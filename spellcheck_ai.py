@@ -16,7 +16,7 @@ BOOKS_FILE = "books.json"
 DATA_DIR = "data"
 STATE_FILE = os.path.join("reports", "scan_state.json")
 REPORT_FILE = os.path.join("reports", "spelling_report.json")
-BATCH_SIZE = 5
+BATCH_SIZE = max(1, int(os.getenv("SPELLCHECK_BATCH_SIZE", "20")))
 
 
 def analyze_with_ai(prompt):
@@ -100,11 +100,11 @@ def extract_questions_from_file(filepath):
     if raw_data is None:
         return []
     if isinstance(raw_data, list):
-        return raw_data
+        return [item for item in raw_data if isinstance(item, dict)]
     if isinstance(raw_data, dict):
         questions = raw_data.get("questions", [])
         if isinstance(questions, list):
-            return questions
+            return [item for item in questions if isinstance(item, dict)]
     return []
 
 
@@ -114,9 +114,7 @@ def get_all_chapters():
         for root, dirs, files in os.walk(DATA_DIR):
             dirs.sort()
             for filename in sorted(files):
-                if filename.endswith(".json") and filename not in (
-                    "books.json", "books_info.json", "contact.json"
-                ):
+                if filename.startswith("chapter_") and filename.endswith(".json"):
                     folder_name = os.path.basename(root)
                     if folder_name != DATA_DIR:
                         chapter_text = filename.replace("chapter_", "").replace(".json", "")
@@ -196,7 +194,8 @@ def run_checker():
         print("✅ اكتمل هذا الفصل؛ سيتم الانتقال للفصل التالي في التشغيل القادم.")
         return
 
-    end_batch = min(start_batch + BATCH_SIZE, total_q)
+    batch_size = BATCH_SIZE
+    end_batch = min(start_batch + batch_size, total_q)
     batch_questions = questions[start_batch:end_batch]
 
     texts_to_check = []
@@ -205,6 +204,8 @@ def run_checker():
         question_uid = question.get("uid") or question_id
         question_text = question.get("question") or question.get("q", "")
         options = question.get("options") or question.get("opts", [])
+        if not isinstance(options, list):
+            options = []
 
         if question_text:
             texts_to_check.append({
@@ -255,16 +256,42 @@ def run_checker():
 """
 
     # لا يتم تعديل التقرير أو مؤشر الفحص إلا بعد استلام JSON صالح وتحليله بالكامل.
-    raw_result = analyze_with_ai(prompt)
-    parsed_items = parse_ai_response(raw_result)
+    parsed_items = []
+    if texts_to_check:
+        raw_result = analyze_with_ai(prompt)
+        candidates = parse_ai_response(raw_result)
+        source_by_key = {
+            (str(entry["question_id"]), entry["field"]): entry["text"]
+            for entry in texts_to_check
+        }
+        questions_by_id = {str(question.get("id", "?")): question for question in batch_questions}
 
-    by_id = {str(question.get("id")): question for question in batch_questions}
-    for item in parsed_items:
-        item["book_id"] = current_ch["book_id"]
-        item["chapter"] = current_ch["chapter_num"]
-        source_question = by_id.get(str(item.get("question_id")))
-        if source_question and source_question.get("uid"):
-            item["question_uid"] = source_question["uid"]
+        # لا نقبل تصحيحاً لا يطابق سؤالاً/حقلاً ونصاً أرسل فعلياً إلى النموذج.
+        for item in candidates:
+            question_id = str(item.get("question_id", ""))
+            field = item.get("field")
+            original = item.get("original")
+            corrected = item.get("corrected")
+            expected = source_by_key.get((question_id, field))
+            if expected is None or not isinstance(corrected, str) or not corrected.strip():
+                continue
+            if not isinstance(original, str) or original != expected or corrected == original:
+                continue
+            source_question = questions_by_id.get(question_id)
+            if not source_question:
+                continue
+            normalized = {
+                "question_id": source_question.get("id", question_id),
+                "field": field,
+                "flagged_word": str(item.get("flagged_word") or ""),
+                "original": original,
+                "corrected": corrected,
+                "book_id": current_ch["book_id"],
+                "chapter": current_ch["chapter_num"],
+            }
+            if source_question.get("uid"):
+                normalized["question_uid"] = source_question["uid"]
+            parsed_items.append(normalized)
 
     print("\n--- 📝 نتيجة الفحص ---")
     print(json.dumps(parsed_items, ensure_ascii=False, indent=2))
@@ -276,7 +303,16 @@ def run_checker():
     if not isinstance(report.get("items"), list):
         report["items"] = []
 
-    report["items"].extend(parsed_items)
+    # منع تكرار الملاحظة نفسها عند إعادة المحاولة بعد تعثر حفظ مؤشر الفحص.
+    existing_keys = {
+        (str(item.get("question_uid") or item.get("question_id")), item.get("field"), item.get("corrected"))
+        for item in report["items"] if isinstance(item, dict)
+    }
+    for item in parsed_items:
+        key = (str(item.get("question_uid") or item.get("question_id")), item.get("field"), item.get("corrected"))
+        if key not in existing_keys:
+            report["items"].append(item)
+            existing_keys.add(key)
     report["generated_at"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     save_json(REPORT_FILE, report)
 
@@ -293,7 +329,11 @@ def run_checker():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="AI Arabic spelling checker")
     parser.add_argument("--repo-root", default=".", help="مسار جذر المستودع")
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help="عدد الأسئلة في كل تشغيل")
     args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error("--batch-size يجب أن يكون رقماً موجباً")
+    BATCH_SIZE = args.batch_size
     os.chdir(os.path.abspath(args.repo_root))
 
     try:
