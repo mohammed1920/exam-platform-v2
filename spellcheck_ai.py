@@ -226,7 +226,14 @@ def run_checker():
 
     prompt = f"""
 أنت مدقق لغوي متخصص في مراجعة الأسئلة والخيارات القانونية.
-مهمتك: اكتشاف الأخطاء الإملائية واللغوية الجوهرية فقط.
+مهمتك: اكتشاف الأخطاء الإملائية الجوهرية فقط، وإصلاح الكلمة الخاطئة بأقل تغيير ممكن.
+
+قواعد إلزامية لصحة التصحيح:
+- لا تعِد صياغة السؤال أو الخيار، ولا تلخصه أو تكمله أو تحذف أي جزء منه.
+- أبقِ جميع الكلمات والجمل السليمة كما هي حرفياً، وغيّر موضع الخطأ فقط.
+- لا تستنتج نصاً مفقوداً من السياق، ولا تخلط نص السؤال بنص خيار آخر.
+- يجب أن تكون flagged_word مقطعاً موجوداً حرفياً داخل original.
+- إذا لم تكن متأكداً من التصحيح الدقيق أو كان النص ملتبساً، تجاهل الملاحظة ولا تُدرجها.
 
 ⚠️ قواعد التجاوز الصارمة (تجاهل هذه الأمور تماماً ولا تعتبرها خطأ):
 1. تجاهل همزات القطع والوصل (مثل: الى/إلى، اصلاح/إصلاح، احمد/أحمد، استئناف/إستئناف).
@@ -249,7 +256,7 @@ def run_checker():
   }}
 ]
 
-إذا لم تجد أخطاء جوهرية واضحة (غير الهمزات)، أرجع مصفوفة فارغة: []
+إذا لم تجد أخطاء جوهرية واضحة (غير الهمزات)، أو لم تستطع تصحيح الخطأ دون تغيير المعنى، أرجع مصفوفة فارغة: []
 
 القائمة للتدقيق:
 {json.dumps(texts_to_check, ensure_ascii=False, indent=2)}
@@ -273,9 +280,12 @@ def run_checker():
             original = item.get("original")
             corrected = item.get("corrected")
             expected = source_by_key.get((question_id, field))
+            flagged_word = item.get("flagged_word")
             if expected is None or not isinstance(corrected, str) or not corrected.strip():
                 continue
             if not isinstance(original, str) or original != expected or corrected == original:
+                continue
+            if not isinstance(flagged_word, str) or not flagged_word.strip() or flagged_word not in original:
                 continue
             source_question = questions_by_id.get(question_id)
             if not source_question:
@@ -283,7 +293,7 @@ def run_checker():
             normalized = {
                 "question_id": source_question.get("id", question_id),
                 "field": field,
-                "flagged_word": str(item.get("flagged_word") or ""),
+                "flagged_word": flagged_word,
                 "original": original,
                 "corrected": corrected,
                 "book_id": current_ch["book_id"],
