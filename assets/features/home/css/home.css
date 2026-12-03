@@ -87,6 +87,19 @@ main.container{
   font-size:var(--mizan-font-size-sm);
   line-height:var(--mizan-line-height-relaxed);
 }
+.home-hero-copy>.home-hero-tagline{
+  margin:0 0 var(--mizan-space-2);
+  color:var(--mizan-warning-200);
+  font-size:var(--mizan-font-size-md);
+  font-weight:800;
+  line-height:1.7;
+}
+.home-hero-copy>.home-hero-description{
+  max-width:650px;
+  color:var(--mizan-ice);
+  font-size:var(--mizan-font-size-sm);
+  font-weight:400;
+}
 .home-hero-actions{
   display:flex;
   flex-wrap:wrap;
