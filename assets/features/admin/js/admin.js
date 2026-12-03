@@ -441,27 +441,44 @@
         // ===== مراجعة الأخطاء الإملائية ومعالجة القبول والرفض =====
         let spellingItems = [];
 
+        let legacySpellingEntries = [];
+
         async function loadSpellingReport() {
             const listEl = document.getElementById('spellcheck-list');
             const summaryEl = document.getElementById('spellcheck-summary');
             const applyBtn = document.getElementById('apply-spellcheck-btn');
-            listEl.innerHTML = 'جاري التحميل...';
+            if (!listEl || !summaryEl || !applyBtn) return;
+
+            listEl.textContent = 'جاري تحميل تقرير التدقيق...';
             applyBtn.style.display = 'none';
 
             try {
                 const data = await ghRequest('reports/spelling_report.json');
                 const report = JSON.parse(decode(data.content));
-                spellingItems = (report.items || []).map(it => ({ ...it, decision: 'pending' }));
+                spellingItems = Array.isArray(report.items)
+                    ? report.items.filter(item => item && typeof item === 'object').map(it => ({ ...it, decision: 'pending' }))
+                    : [];
 
-                if (spellingItems.length === 0) {
-                    listEl.innerHTML = '<p class="empty-hint">لا توجد أي ملاحظات حالياً 🎉 (شغّل فحصاً جديداً من تبويب Actions في GitHub إذا أردت الفحص).</p>';
-                    summaryEl.textContent = '';
-                    return;
-                }
-                summaryEl.textContent = `آخر فحص: ${report.generated_at || '—'} | عدد الملاحظات: ${spellingItems.length}`;
+                // التوافق مع سجل الفحص القديم: عرضه محفوظاً للقراءة دون تحويل نصوص AI الحرة إلى تصحيحات قابلة للتطبيق.
+                legacySpellingEntries = Object.entries(report.reports || {}).flatMap(([bookId, chapters]) =>
+                    Object.entries(chapters || {}).flatMap(([chapterFile, entries]) =>
+                        (Array.isArray(entries) ? entries : []).map(entry => ({
+                            bookId, chapterFile,
+                            batch: entry.batch || '',
+                            result: entry.result || '',
+                            timestamp: entry.timestamp || '',
+                            status: entry.status || ''
+                        }))
+                    )
+                );
+
                 renderSpellingReport();
+                const latest = report.generated_at || report.last_updated || '—';
+                summaryEl.textContent = `آخر فحص: ${latest} | ملاحظات قابلة للمراجعة: ${spellingItems.length} | سجلات سابقة: ${legacySpellingEntries.length}`;
             } catch (e) {
-                listEl.innerHTML = `<p class="admin-report-error">تعذّر تحميل التقرير: ${e.message}<br>تأكد من وجود ملف reports/spelling_report.json.</p>`;
+                spellingItems = [];
+                legacySpellingEntries = [];
+                listEl.innerHTML = `<p class="admin-report-error">تعذّر تحميل التقرير: ${escapeHtml(e.message)}<br>تحقق من صلاحية GitHub ووجود reports/spelling_report.json.</p>`;
                 summaryEl.textContent = '';
             }
         }
@@ -517,11 +534,22 @@
                 }).join('');
             }
 
+            if (legacySpellingEntries.length) {
+                const legacyHtml = legacySpellingEntries.map(entry => `
+                    <article class="item-card admin-spelling-legacy">
+                        <div class="admin-report-meta">سجل فحص سابق · ${escapeHtml(entry.bookId)} · ${escapeHtml(entry.chapterFile)} · الدفعة ${escapeHtml(entry.batch || '—')}</div>
+                        <div class="admin-report-current">${escapeHtml(entry.result || 'لا يوجد نص محفوظ لهذه الدفعة.').replace(/\\n/g, '<br>')}</div>
+                        <div class="admin-report-meta">${escapeHtml(entry.timestamp)} · الحالة القديمة: ${escapeHtml(entry.status || 'غير محددة')}</div>
+                        <p class="admin-report-muted">سجل تاريخي للقراءة فقط؛ لا تُطبّق تصحيحاته تلقائياً لعدم توفر بيانات موثوقة لكل سؤال وحقل.</p>
+                    </article>`).join('');
+                listEl.innerHTML += legacyHtml;
+            }
+
             const acceptedCount = spellingItems.filter(i => i.decision === 'accepted').length;
             const rejectedCount = spellingItems.filter(i => i.decision === 'rejected').length;
             const processedCount = acceptedCount + rejectedCount;
 
-            summaryEl.textContent = `متبقي للمراجعة: ${pendingItems.length} | تم تحديد: ${acceptedCount} قبول، ${rejectedCount} رفض (لسا غير مرفوعة)`;
+            summaryEl.textContent = `متبقي للمراجعة: ${pendingItems.length} | تم تحديد: ${acceptedCount} قبول، ${rejectedCount} رفض (لسا غير مرفوعة) | سجلات سابقة: ${legacySpellingEntries.length}`;
             applyBtn.style.display = processedCount > 0 ? 'inline-block' : 'none';
             applyBtn.textContent = `🚀 حفظ المعالجات (${processedCount}) وتنظيف السجل`;
         }
