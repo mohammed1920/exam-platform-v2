@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 12:37:33",
+  "generated_at": "2026-12-04 22:18:00",
   "items": [
     {
       "question_id": 523,
@@ -170,6 +170,36 @@
       "book_id": "law_Named_contracts",
       "chapter": 9,
       "question_uid": "q_140ad69c99f2d955e776"
+    },
+    {
+      "question_id": 578,
+      "field": "option_4",
+      "flagged_word": "اً",
+      "original": "ينتقل الملك للمشتري فور اً",
+      "corrected": "ينتقل الملك للمشتري فورًا",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_ba529d4e108f9ad573f4"
+    },
+    {
+      "question_id": 581,
+      "field": "option_1",
+      "flagged_word": "اً",
+      "original": "إذا ثبت ارتكابه تدليس اً أو وقوعه في غلط",
+      "corrected": "إذا ثبت ارتكابه تدليسا أو وقوعه في غلط",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_49ff433f24ddac75e2df"
+    },
+    {
+      "question_id": 583,
+      "field": "option_2",
+      "flagged_word": "ثا ن",
+      "original": "تعيين أجنبي ثا ن",
+      "corrected": "تعيين أجنبي ثان",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_fccce43873733698f218"
     }
   ],
   "reports": {
