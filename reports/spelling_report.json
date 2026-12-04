@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 21:30:13",
+  "generated_at": "2026-12-04 12:37:33",
   "items": [
     {
       "question_id": 523,
@@ -140,6 +140,36 @@
       "book_id": "law_Named_contracts",
       "chapter": 9,
       "question_uid": "q_ca3bb47decebedcbf6d8"
+    },
+    {
+      "question_id": 569,
+      "field": "option_1",
+      "flagged_word": "بياعات",
+      "original": "بياعات الأمانة",
+      "corrected": "بيعات الأمانة",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_e29607e7cc409dab5061"
+    },
+    {
+      "question_id": 570,
+      "field": "question",
+      "flagged_word": "بياعات",
+      "original": "في بياعات الأمانة، على ماذا يعتمد المشتري عند تحديد الثمن؟",
+      "corrected": "في بيعات الأمانة، على ماذا يعتمد المشتري عند تحديد الثمن؟",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_8efc4da3027a262948c9"
+    },
+    {
+      "question_id": 572,
+      "field": "option_4",
+      "flagged_word": "فضالة",
+      "original": "فضالة",
+      "corrected": "فضيلة",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_140ad69c99f2d955e776"
     }
   ],
   "reports": {
