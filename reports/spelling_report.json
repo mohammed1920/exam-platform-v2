@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 09:27:54",
+  "generated_at": "2026-12-05 15:12:58",
   "items": [
     {
       "question_id": 611,
@@ -60,6 +60,66 @@
       "book_id": "law__ofreal_rights",
       "chapter": 1,
       "question_uid": "q_c583d96023b094717226"
+    },
+    {
+      "question_id": 17,
+      "field": "option_1",
+      "flagged_word": "األفضلية",
+      "original": "األفضلية",
+      "corrected": "الأفضلية",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_2b98c7959c98d878aa61"
+    },
+    {
+      "question_id": 20,
+      "field": "option_2",
+      "flagged_word": "لألطراف",
+      "original": "النه حق مؤبد ولكن يمكن لألطراف الاتفاق على توقيته",
+      "corrected": "النه حق مؤبد ولكن يمكن للأطراف الاتفاق على توقيته",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_96e0089ee6f38f55dffd"
+    },
+    {
+      "question_id": 20,
+      "field": "option_5",
+      "flagged_word": "األشخاص",
+      "original": "الن محله عمل او امتناع عن عمل ولا يسمح القانون بالحد من حرية األشخاص الى االبد",
+      "corrected": "الن محله عمل او امتناع عن عمل ولا يسمح القانون بالحد من حرية الأشخاص الى االبد",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_96e0089ee6f38f55dffd"
+    },
+    {
+      "question_id": 21,
+      "field": "option_2",
+      "flagged_word": "األصل",
+      "original": "في األصل حق مؤبد والاستثناء مؤقت",
+      "corrected": "في الأصل حق مؤبد والاستثناء مؤقت",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_7dc0be521e03582b7461"
+    },
+    {
+      "question_id": 24,
+      "field": "option_1",
+      "flagged_word": "واالفضلية",
+      "original": "خ ول صاحبه حق التتبع واالفضلية",
+      "corrected": "خ ول صاحبه حق التتبع والأفضلية",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_763c246b564c59b9e00d"
+    },
+    {
+      "question_id": 24,
+      "field": "option_4",
+      "flagged_word": "مابقيء",
+      "original": "النه يرد على شيء معين, فيدوم مابقيء الشيء محل الحق دائم",
+      "corrected": "النه يرد على شيء معين, فيدوم ما بقي الشيء محل الحق دائم",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_763c246b564c59b9e00d"
     }
   ],
   "reports": {
