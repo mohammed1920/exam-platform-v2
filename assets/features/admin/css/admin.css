@@ -358,13 +358,13 @@ body :is(input, textarea, select, option, [contenteditable="true"], [contentedit
 .admin-report-current{margin-bottom:6px;color:var(--mizan-danger);font-size:13px}
 .admin-report-suggested{margin-bottom:10px;color:var(--mizan-success);font-size:13px}
 .admin-spelling-archive{margin-top:18px}
-.admin-spelling-archive-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:var(--mizan-text)}
+.admin-spelling-archive-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:var(--mizan-muted)}
 .admin-spelling-legacy{margin:0 0 10px}
 .admin-spelling-legacy>summary{display:grid;gap:6px;cursor:pointer;list-style:none}
 .admin-spelling-legacy>summary::-webkit-details-marker{display:none}
 .admin-spelling-archive-batch{color:var(--mizan-text);font-weight:700}
 .admin-spelling-archive-preview,.admin-spelling-archive-content{color:var(--mizan-muted);font-size:13px;line-height:1.8;overflow-wrap:anywhere;white-space:normal}
-.admin-spelling-archive-content{margin-top:12px;padding-top:12px;border-top:1px solid var(--mizan-border);direction:rtl;text-align:right}
+.admin-spelling-archive-content{margin-top:12px;padding-top:12px;border-top:1px solid rgba(148,163,184,.25);direction:rtl;text-align:right}
 .admin-spelling-legacy .admin-report-muted{margin-top:10px;font-size:12px;line-height:1.7}
 .admin-qa-tag{font-weight:700}
 .admin-qa-tag--success{color:var(--mizan-success)}
