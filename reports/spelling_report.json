@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 09:27:25",
+  "generated_at": "2026-12-05 09:27:54",
   "items": [
     {
       "question_id": 611,
@@ -40,6 +40,26 @@
       "book_id": "law__ofreal_rights",
       "chapter": 1,
       "question_uid": "q_36a46e3364bffe5f2391"
+    },
+    {
+      "question_id": 13,
+      "field": "option_2",
+      "flagged_word": "االشخاص",
+      "original": "االشخاص",
+      "corrected": "الأشخاص",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_472634ba4bd5439ba355"
+    },
+    {
+      "question_id": 16,
+      "field": "option_0",
+      "flagged_word": "األفضلية",
+      "original": "حق األفضلية",
+      "corrected": "حق الأفضلية",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_c583d96023b094717226"
     }
   ],
   "reports": {
