@@ -746,6 +746,36 @@
           "questionCount": 2
         }
       ]
+    },
+    {
+      "year": 2025,
+      "subjects": [
+        {
+          "subjectId": "civil-law",
+          "path": "questions/2025/civil-law.json",
+          "questionCount": 5
+        },
+        {
+          "subjectId": "civil-procedure",
+          "path": "questions/2025/civil-procedure.json",
+          "questionCount": 10
+        },
+        {
+          "subjectId": "personal-status",
+          "path": "questions/2025/personal-status.json",
+          "questionCount": 3
+        },
+        {
+          "subjectId": "criminal-law",
+          "path": "questions/2025/criminal-law.json",
+          "questionCount": 6
+        },
+        {
+          "subjectId": "criminal-procedure",
+          "path": "questions/2025/criminal-procedure.json",
+          "questionCount": 10
+        }
+      ]
     }
   ]
 }
