@@ -12,6 +12,7 @@ class ExamApp {
     this.currentQuestions = [];
     this.examActive = false;
     this.timerInterval = null;
+    this.elapsedExamSeconds = 0;
     this.isCustomExam = false;
     this.lastCustomExamParams = null;
     this.navigationEpoch = history.state?.mizanNavigationEpoch || this.createNavigationEpoch();
@@ -150,13 +151,13 @@ class ExamApp {
       Math.max(0, Number(draft.questionIndex) || 0),
       Math.max(0, examEngine.totalQuestions - 1)
     );
-    const savedStart = draft.startedAt ? new Date(draft.startedAt) : new Date();
-    examEngine.startTime = Number.isNaN(savedStart.getTime()) ? new Date() : savedStart;
+    const elapsedSeconds = Math.max(0, Number(draft.elapsedSeconds) || 0);
+    examEngine.startTime = new Date(Date.now() - elapsedSeconds * 1000);
     this.isCustomExam = false;
     this.examActive = true;
     document.body.classList.add('exam-mode');
     this.navigateTo('exam', { book: book.id, chapter: draft.chapter, resumed: true });
-    this.startTimer(Math.max(0, Math.round((Date.now() - examEngine.startTime.getTime()) / 1000)));
+    this.startTimer(elapsedSeconds);
     this.renderQuestion();
   }
 
@@ -185,17 +186,15 @@ class ExamApp {
             Math.max(0, Number(draft.questionIndex) || 0),
             Math.max(0, examEngine.totalQuestions - 1)
           );
-          const savedStart = draft.startedAt ? new Date(draft.startedAt) : new Date();
-          examEngine.startTime = Number.isNaN(savedStart.getTime()) ? new Date() : savedStart;
+          const elapsedSeconds = Math.max(0, Number(draft.elapsedSeconds) || 0);
+          examEngine.startTime = new Date(Date.now() - elapsedSeconds * 1000);
         }
 
         this.isCustomExam = false;
         this.examActive = true;
         document.body.classList.add('exam-mode');
         this.navigateTo('exam', {}, false); // الحالة موجودة في سجل التنقل مسبقاً
-        const elapsed = draft
-          ? Math.max(0, Math.round((Date.now() - examEngine.startTime.getTime()) / 1000))
-          : undefined;
+        const elapsed = draft ? Math.max(0, Number(draft.elapsedSeconds) || 0) : 0;
         this.startTimer(elapsed);
         this.renderQuestion();
         return true;
@@ -1044,14 +1043,23 @@ class ExamApp {
 
   startTimer(initialSeconds = 0) {
     clearInterval(this.timerInterval);
-    const el = document.getElementById('exam-timer');
     let sec = Math.max(0, Number(initialSeconds) || 0);
-    el.innerText = `${Math.floor(sec / 60).toString().padStart(2, '0')}:${(sec % 60).toString().padStart(2, '0')}`;
-    this.timerInterval = setInterval(() => {
-      sec++;
+    this.elapsedExamSeconds = sec;
+    // Keep result duration aligned with active exam time, excluding time spent outside it.
+    examEngine.startTime = new Date(Date.now() - sec * 1000);
+    const el = document.getElementById('exam-timer');
+    const renderTime = () => {
+      if (!el) return;
       const m = Math.floor(sec / 60).toString().padStart(2, '0');
       const s = (sec % 60).toString().padStart(2, '0');
-      el.innerText = `${m}:${s}`;
+      el.innerText = m + ':' + s;
+    };
+    renderTime();
+    this.timerInterval = setInterval(() => {
+      sec++;
+      this.elapsedExamSeconds = sec;
+      renderTime();
+      if (sec % 10 === 0) this.saveExamDraft();
     }, 1000);
   }
 
@@ -1109,6 +1117,13 @@ class ExamApp {
   }
 
   navigateTo(viewId, params = {}, pushState = true) {
+    if (viewId !== 'exam' && this.examActive && this.timerInterval) {
+      this.saveExamDraft();
+      clearInterval(this.timerInterval);
+      this.timerInterval = null;
+      this.examActive = false;
+      document.body.classList.remove('exam-mode');
+    }
     if(viewId!=='firebase-admin'){
       window.dispatchEvent(new CustomEvent('mizan:before-navigate',{detail:{viewId}}));
     }
@@ -1330,10 +1345,7 @@ class ExamApp {
           this.examActive = true;
           document.body.classList.add('exam-mode');
           this.navigateTo('exam', {}, false);
-          const elapsed = examEngine.startTime
-            ? Math.max(0, Math.round((Date.now() - examEngine.startTime.getTime()) / 1000))
-            : 0;
-          this.startTimer(elapsed);
+          this.startTimer(this.elapsedExamSeconds);
           this.renderQuestion();
         } else {
           this.restoreState(state);
