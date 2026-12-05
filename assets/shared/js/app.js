@@ -14,7 +14,17 @@ class ExamApp {
     this.timerInterval = null;
     this.isCustomExam = false;
     this.lastCustomExamParams = null;
+    this.navigationEpoch = history.state?.mizanNavigationEpoch || this.createNavigationEpoch();
+    history.replaceState(
+      { ...(history.state && typeof history.state === 'object' ? history.state : {}), mizanNavigationEpoch: this.navigationEpoch },
+      '',
+      window.location.href
+    );
     this.init();
+  }
+
+  createNavigationEpoch() {
+    return window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   }
 
   async init() {
@@ -38,12 +48,12 @@ class ExamApp {
           }
           const pulpit = await window.loadMizanPulpit?.();
           if (!pulpit?.openArticleFromUrl) throw new Error('Mizan Pulpit is unavailable');
-          history.replaceState({ view: 'mizan-article', articleId: sharedArticleId }, '', window.location.href);
+          history.replaceState({ view: 'mizan-article', articleId: sharedArticleId, mizanNavigationEpoch: this.navigationEpoch }, '', window.location.href);
           await pulpit.openArticleFromUrl(sharedArticleId);
           return;
         } catch (error) {
           console.error('Mizan shared article initialization error:', error);
-          history.replaceState({ view: 'home' }, '', window.location.pathname);
+          history.replaceState({ view: 'home', mizanNavigationEpoch: this.navigationEpoch }, '', window.location.pathname);
           this.navigateTo('home', {}, false);
         }
       }
@@ -76,7 +86,7 @@ class ExamApp {
         );
         if (opened) return;
         // فشل فتح الرابط (كتاب/فصل غير موجود): ننظف الرابط ونكمل بالمسار العادي بالأسفل
-        history.replaceState({ view: 'books' }, '', window.location.pathname);
+        history.replaceState({ view: 'books', mizanNavigationEpoch: this.navigationEpoch }, '', window.location.pathname);
       }
 
       // نتحقق هل فيه حالة محفوظة بمتصفح قبل الريفرش (كان الطالب بمنتصف اختبار مثلاً)
@@ -105,7 +115,7 @@ class ExamApp {
 
       if (!restored) {
         // ما فيه حالة محفوظة صالحة: نبدأ من قائمة الكتب كالمعتاد
-        history.replaceState({ view: 'home' }, '');
+        history.replaceState({ view: 'home', mizanNavigationEpoch: this.navigationEpoch }, '');
         this.navigateTo('home', {}, false);
       }
     } catch (error) {
@@ -239,7 +249,7 @@ class ExamApp {
       document.body.classList.add('exam-mode');
 
       // ننظف رابط الصفحة من الباراميترات ونثبت حالة تاريخ صحيحة (نفس شكل الحالات العادية)
-      history.replaceState({ view: 'exam', bookId: book.id, chapter: chapterNum }, '', window.location.pathname);
+      history.replaceState({ view: 'exam', bookId: book.id, chapter: chapterNum, mizanNavigationEpoch: this.navigationEpoch }, '', window.location.pathname);
       this.navigateTo('exam', {}, false);
       this.startTimer();
       this.renderQuestion();
@@ -1110,13 +1120,18 @@ class ExamApp {
 
     if (pushState) {
       // The home view is a clean root: never carry a previous book or chapter into it.
+      if (viewId === 'home') {
+        // Home starts a new navigation session; previous sections become stale.
+        this.navigationEpoch = this.createNavigationEpoch();
+      }
       const state = viewId === 'home'
-        ? { view: 'home', bookId: null, chapter: null, ...params }
+        ? { view: 'home', bookId: null, chapter: null, ...params, mizanNavigationEpoch: this.navigationEpoch }
         : {
             view: viewId,
             bookId: this.currentBook ? this.currentBook.id : null,
             chapter: this.currentChapter,
-            ...params
+            ...params,
+            mizanNavigationEpoch: this.navigationEpoch
           };
 
       const parentView = viewId === 'exam' && params.custom
@@ -1133,7 +1148,8 @@ class ExamApp {
         const parentState = {
           view: parentView,
           bookId: this.currentBook ? this.currentBook.id : null,
-          chapter: this.currentChapter == null ? null : this.currentChapter
+          chapter: this.currentChapter == null ? null : this.currentChapter,
+          mizanNavigationEpoch: this.navigationEpoch
         };
 
         // Preserve the direct parent inside multi-level feature flows.
@@ -1186,7 +1202,7 @@ class ExamApp {
       } else if (this.isTopLevelView(viewId)) {
         // كل قسم رئيسي يبدأ من الرئيسية، حتى لو فُتح من قسم آخر.
         history.replaceState(
-          { view: 'home', bookId: null, chapter: null },
+          { view: 'home', bookId: null, chapter: null, mizanNavigationEpoch: this.navigationEpoch },
           '',
           window.location.href
         );
@@ -1229,6 +1245,13 @@ class ExamApp {
   // مستمع أحداث زر الرجوع الفيزيائي للهاتف
   setupHistoryListener() {
     window.onpopstate = (event) => {
+      // Ignore entries from before the latest explicit Home navigation.
+      // They must not reopen sections from the previous navigation session.
+      if (event.state?.mizanNavigationEpoch !== this.navigationEpoch) {
+        history.forward();
+        return;
+      }
+
       // Give the petition editor first refusal before the generic history handler
       // restores the category list. This covers Android's physical Back action.
       if (window.petitions?.handleEditorHistoryBack?.()) return;
