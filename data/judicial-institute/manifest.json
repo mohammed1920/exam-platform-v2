@@ -758,7 +758,7 @@
         {
           "subjectId": "civil-procedure",
           "path": "questions/2025/civil-procedure.json",
-          "questionCount": 10
+          "questionCount": 1
         },
         {
           "subjectId": "personal-status",
@@ -773,7 +773,7 @@
         {
           "subjectId": "criminal-procedure",
           "path": "questions/2025/criminal-procedure.json",
-          "questionCount": 10
+          "questionCount": 1
         }
       ]
     }
