@@ -1226,6 +1226,7 @@
         // popstate has already moved one entry back; restore the editor entry so
         // Android's physical Back button leaves the user in the same editor.
         history.pushState({
+          ...(history.state || {}),
           view:'petitions',
           petitionLevel:'document',
           categoryId:state.categoryId,
