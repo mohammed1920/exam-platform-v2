@@ -293,7 +293,7 @@
     bind();
   }
   function pushLevel(level,extra){
-    const next={view:'judicial-institute',judicialLevel:level,...(extra||{})};
+    const next={...(history.state||{}),view:'judicial-institute',judicialLevel:level,...(extra||{})};
     history.pushState(next,'',window.location.href);
     state={...state,level:level,year:next.year===undefined?state.year:next.year,subjectId:next.subjectId===undefined?state.subjectId:next.subjectId,query:''};
     render();
