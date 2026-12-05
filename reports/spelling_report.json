@@ -1,6 +1,47 @@
 {
-  "generated_at": "2026-12-05 07:30:02",
-  "items": [],
+  "generated_at": "2026-12-05 07:31:31",
+  "items": [
+    {
+      "question_id": 593,
+      "field": "option_4",
+      "flagged_word": "مطلق اً",
+      "original": "نعم، وإلا اعتبر البيع باطلاً بطلاناً مطلق اً",
+      "corrected": "نعم، وإلا اعتبر البيع باطلاً بطلاناً مطلقاً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_7e7663f416679043afd4"
+    },
+    {
+      "question_id": 598,
+      "field": "option_2",
+      "flagged_word": "باط لاً",
+      "original": "يعّد البيع باط لاً",
+      "corrected": "يعّد البيع باطلاً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_344cb29fadabc8206741"
+    },
+    {
+      "question_id": 598,
+      "field": "option_3",
+      "flagged_word": "بناًء",
+      "original": "يفسخ العقد بناًء على طلب المشتري",
+      "corrected": "يفسخ العقد بناءً على طلب المشتري",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_344cb29fadabc8206741"
+    },
+    {
+      "question_id": 599,
+      "field": "option_2",
+      "flagged_word": "استثناً ء",
+      "original": "عدم الاعتداد بعدم التناسب إلا استثناً ء",
+      "corrected": "عدم الاعتداد بعدم التناسب إلا استثناءً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_51d453903e1099e4b887"
+    }
+  ],
   "reports": {
     "law_general_penalties": {
       "chapter_3.json": [
