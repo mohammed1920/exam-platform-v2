@@ -553,7 +553,7 @@
                         </div>
                         ${legacySpellingEntries.map(entry => {
                             const fullResult = entry.result || 'لا يوجد نص محفوظ لهذه الدفعة.';
-                            const preview = fullResult.replace(/\\s+/g, ' ').trim();
+                            const preview = fullResult.replace(/\s+/g, ' ').trim();
                             const shortPreview = preview.length > 150 ? preview.slice(0, 150) + '…' : preview;
                             return `
                             <details class="item-card admin-spelling-legacy">
@@ -563,7 +563,7 @@
                                     <span class="admin-spelling-archive-preview">${escapeHtml(shortPreview)}</span>
                                     <span class="admin-report-meta">${escapeHtml(entry.timestamp || 'تاريخ غير متوفر')} · محفوظ تاريخياً</span>
                                 </summary>
-                                <div class="admin-spelling-archive-content">${escapeHtml(fullResult).replace(/\\r?\\n/g, '<br>')}</div>
+                                <div class="admin-spelling-archive-content">${escapeHtml(fullResult).replace(/\r?\n/g, '<br>')}</div>
                                 <p class="admin-report-muted">هذا سجل تاريخي لا يدخل في عداد الملاحظات الحالية ولا يمكن تطبيقه تلقائياً لعدم احتوائه على ربط موثوق بكل سؤال وحقل.</p>
                             </details>`;
                         }).join('')}
