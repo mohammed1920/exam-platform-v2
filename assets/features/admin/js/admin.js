@@ -459,18 +459,28 @@
                     ? report.items.filter(item => item && typeof item === 'object').map(it => ({ ...it, decision: 'pending' }))
                     : [];
 
-                // التوافق مع سجل الفحص القديم: عرضه محفوظاً للقراءة دون تحويل نصوص AI الحرة إلى تصحيحات قابلة للتطبيق.
-                legacySpellingEntries = Object.entries(report.reports || {}).flatMap(([bookId, chapters]) =>
+                // الأرشيف القديم للقراءة فقط. نزيل التكرار المتطابق عند العرض دون حذف أي سجل من ملف التقرير.
+                const legacyRows = Object.entries(report.reports || {}).flatMap(([bookId, chapters]) =>
                     Object.entries(chapters || {}).flatMap(([chapterFile, entries]) =>
-                        (Array.isArray(entries) ? entries : []).map(entry => ({
+                        (Array.isArray(entries) ? entries : []).filter(entry => entry && typeof entry === 'object').map(entry => ({
                             bookId, chapterFile,
-                            batch: entry.batch || '',
-                            result: entry.result || '',
-                            timestamp: entry.timestamp || '',
-                            status: entry.status || ''
+                            batch: String(entry.batch || ''),
+                            result: String(entry.result || ''),
+                            timestamp: String(entry.timestamp || ''),
+                            status: String(entry.status || '')
                         }))
                     )
                 );
+                const seenLegacyEntries = new Set();
+                legacySpellingEntries = legacyRows.filter(entry => {
+                    const identity = JSON.stringify([
+                        entry.bookId, entry.chapterFile, entry.batch,
+                        entry.timestamp, entry.result
+                    ]);
+                    if (seenLegacyEntries.has(identity)) return false;
+                    seenLegacyEntries.add(identity);
+                    return true;
+                });
 
                 renderSpellingReport();
                 const latest = report.generated_at || report.last_updated || '—';
@@ -535,14 +545,30 @@
             }
 
             if (legacySpellingEntries.length) {
-                const legacyHtml = legacySpellingEntries.map(entry => `
-                    <article class="item-card admin-spelling-legacy">
-                        <div class="admin-report-meta">سجل فحص سابق · ${escapeHtml(entry.bookId)} · ${escapeHtml(entry.chapterFile)} · الدفعة ${escapeHtml(entry.batch || '—')}</div>
-                        <div class="admin-report-current">${escapeHtml(entry.result || 'لا يوجد نص محفوظ لهذه الدفعة.').replace(/\\n/g, '<br>')}</div>
-                        <div class="admin-report-meta">${escapeHtml(entry.timestamp)} · الحالة القديمة: ${escapeHtml(entry.status || 'غير محددة')}</div>
-                        <p class="admin-report-muted">سجل تاريخي للقراءة فقط؛ لا تُطبّق تصحيحاته تلقائياً لعدم توفر بيانات موثوقة لكل سؤال وحقل.</p>
-                    </article>`).join('');
-                listEl.innerHTML += legacyHtml;
+                const legacyHtml = `
+                    <section class="admin-spelling-archive" aria-label="أرشيف الفحوصات السابقة">
+                        <div class="admin-spelling-archive-heading">
+                            <strong>أرشيف الفحوصات السابقة</strong>
+                            <span class="admin-report-muted">${legacySpellingEntries.length} سجلات محفوظة · للقراءة فقط</span>
+                        </div>
+                        ${legacySpellingEntries.map(entry => {
+                            const fullResult = entry.result || 'لا يوجد نص محفوظ لهذه الدفعة.';
+                            const preview = fullResult.replace(/\\s+/g, ' ').trim();
+                            const shortPreview = preview.length > 150 ? preview.slice(0, 150) + '…' : preview;
+                            return `
+                            <details class="item-card admin-spelling-legacy">
+                                <summary>
+                                    <span class="admin-report-meta">فحص سابق · ${escapeHtml(entry.bookId)} · ${escapeHtml(entry.chapterFile)}</span>
+                                    <span class="admin-spelling-archive-batch">الدفعة ${escapeHtml(entry.batch || '—')}</span>
+                                    <span class="admin-spelling-archive-preview">${escapeHtml(shortPreview)}</span>
+                                    <span class="admin-report-meta">${escapeHtml(entry.timestamp || 'تاريخ غير متوفر')} · محفوظ تاريخياً</span>
+                                </summary>
+                                <div class="admin-spelling-archive-content">${escapeHtml(fullResult).replace(/\\r?\\n/g, '<br>')}</div>
+                                <p class="admin-report-muted">هذا سجل تاريخي لا يدخل في عداد الملاحظات الحالية ولا يمكن تطبيقه تلقائياً لعدم احتوائه على ربط موثوق بكل سؤال وحقل.</p>
+                            </details>`;
+                        }).join('')}
+                    </section>`;
+                listEl.insertAdjacentHTML('beforeend', legacyHtml);
             }
 
             const acceptedCount = spellingItems.filter(i => i.decision === 'accepted').length;
