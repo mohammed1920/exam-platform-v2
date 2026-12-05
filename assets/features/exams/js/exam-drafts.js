@@ -56,6 +56,7 @@
         totalQuestions: examEngine.totalQuestions,
         userAnswers: examEngine.userAnswers,
         score: examEngine.score,
+        elapsedSeconds: Math.max(0, Number(app.elapsedExamSeconds) || 0),
         startedAt: examEngine.startTime ? examEngine.startTime.toISOString() : new Date().toISOString(),
         savedAt: new Date().toISOString()
       };
