@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 22:18:00",
+  "generated_at": "2026-12-05 05:45:46",
   "items": [
     {
       "question_id": 523,
@@ -200,6 +200,36 @@
       "book_id": "law_Named_contracts",
       "chapter": 9,
       "question_uid": "q_fccce43873733698f218"
+    },
+    {
+      "question_id": 586,
+      "field": "question",
+      "flagged_word": "وقضاًء",
+      "original": "ما هو الرأي الراجح فقهاً وقضاًء حول تدخل المحكمة لتسمية الأجنبي إذا لم يسمه الطرفان؟",
+      "corrected": "ما هو الرأي الراجح فقهاً وقضاءً حول تدخل المحكمة لتسمية الأجنبي إذا لم يسمه الطرفان؟",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_043f695bb676b97cfc3e"
+    },
+    {
+      "question_id": 586,
+      "field": "option_4",
+      "flagged_word": "خبير اً",
+      "original": "يجوز إذا كان الأجنبي خبير اً",
+      "corrected": "يجوز إذا كان الأجنبي خبيراً",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_043f695bb676b97cfc3e"
+    },
+    {
+      "question_id": 587,
+      "field": "question",
+      "flagged_word": "م ا ذ ا ي ن ش أ",
+      "original": "م ا ذ ا ي ن ش أ عن الاتفاق على تفويض أجنبي لم يحدد (في حال عدم انعقاد البيع)؟",
+      "corrected": "ماذا ينشأ عن الاتفاق على تفويض أجنبي لم يحدد (في حال عدم انعقاد البيع)؟",
+      "book_id": "law_Named_contracts",
+      "chapter": 9,
+      "question_uid": "q_5e7b05eda526e30daa37"
     }
   ],
   "reports": {
