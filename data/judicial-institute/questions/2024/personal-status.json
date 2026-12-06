@@ -39,13 +39,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثالثاً: قانون الاحوال الشخصية (الدورة 50 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -75,13 +71,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثالثاً: قانون الاحوال الشخصية (الدورة 51 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]
