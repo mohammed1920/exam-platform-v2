@@ -8,9 +8,13 @@
       "uid": "JI-2026-JUVENILE-LAW-001",
       "id": 1,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "من هم الأشخاص الذين يسري عليهم قانون رعاية الأحداث؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "من هم الأشخاص الذين يسري عليهم قانون رعاية الأحداث؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -18,16 +22,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون رعاية الأحداث (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-JUVENILE-LAW-002",
       "id": 2,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "متى يعتبر الصغير أو الحدث مشرداً؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "متى يعتبر الصغير أو الحدث مشرداً؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -35,16 +43,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون رعاية الأحداث (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-JUVENILE-LAW-003",
       "id": 3,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "ما هو تأثير تبدل عمر الحدث المحكوم على مكان إيداعه؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "ما هو تأثير تبدل عمر الحدث المحكوم على مكان إيداعه؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -52,16 +64,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون رعاية الأحداث (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-JUVENILE-LAW-004",
       "id": 4,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "ممن يتألف مكتب الخدمات المدرسية النفسية والاجتماعية، وما هي اختصاصاته؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "ممن يتألف مكتب الخدمات المدرسية النفسية والاجتماعية، وما هي اختصاصاته؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -69,7 +85,7 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون رعاية الأحداث (دورة ادعاء عام)."
       }
     }
   ]
