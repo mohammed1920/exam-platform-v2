@@ -1,0 +1,131 @@
+name: One-time Judicial Archive Cleanup
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/_one-time-clean-judicial-cleanup.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mizan-judicial-cleanup-main
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Remove only the requested metadata and validate every file
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const assert = require('node:assert/strict');
+
+          const root = 'data/judicial-institute/questions';
+          const files = execFileSync('git', ['ls-files', root], { encoding: 'utf8' })
+            .trim().split('\n')
+            .filter(Boolean)
+            .filter(path => /^data\/judicial-institute\/questions\/(?:200[6-9]|201[0-9]|202[0-2])\/[^/]+\.json$/.test(path))
+            .sort();
+
+          if (files.length !== 103) {
+            throw new Error(`Expected exactly 103 JSON files for 2006–2022; found ${files.length}. No files changed.`);
+          }
+
+          const totals = { notes: 0, questionNumber: 0 };
+          const containsTargetMetadata = value => {
+            if (Array.isArray(value)) return value.some(containsTargetMetadata);
+            if (!value || typeof value !== 'object') return false;
+            if (value.verification && Object.hasOwn(value.verification, 'notes')) return true;
+            if (value.source && Object.hasOwn(value.source, 'questionNumber')) return true;
+            return Object.values(value).some(containsTargetMetadata);
+          };
+
+          for (const path of files) {
+            const original = JSON.parse(fs.readFileSync(path, 'utf8'));
+            const expected = structuredClone(original);
+
+            function clean(value) {
+              if (Array.isArray(value)) {
+                for (const item of value) clean(item);
+                return;
+              }
+              if (!value || typeof value !== 'object') return;
+
+              if (value.verification && typeof value.verification === 'object' &&
+                  Object.hasOwn(value.verification, 'notes')) {
+                delete value.verification.notes;
+                totals.notes++;
+              }
+              if (value.source && typeof value.source === 'object' &&
+                  Object.hasOwn(value.source, 'questionNumber')) {
+                delete value.source.questionNumber;
+                totals.questionNumber++;
+              }
+              for (const child of Object.values(value)) clean(child);
+            }
+
+            clean(expected);
+            if (containsTargetMetadata(expected)) {
+              throw new Error(`Target metadata remains after cleanup: ${path}`);
+            }
+
+            const serialized = JSON.stringify(expected, null, 2) + '\n';
+            fs.writeFileSync(path, serialized, 'utf8');
+
+            const actual = JSON.parse(fs.readFileSync(path, 'utf8'));
+            assert.deepStrictEqual(actual, expected, `JSON round-trip mismatch: ${path}`);
+          }
+
+          if (totals.notes !== 155 || totals.questionNumber !== 155) {
+            throw new Error(`Unexpected removal totals: verification.notes=${totals.notes}, source.questionNumber=${totals.questionNumber}. Expected 155 of each; stopping before commit.`);
+          }
+
+          for (const path of files) {
+            const data = JSON.parse(fs.readFileSync(path, 'utf8'));
+            if (containsTargetMetadata(data)) throw new Error(`Metadata remains in ${path}`);
+          }
+
+          fs.writeFileSync('/tmp/mizan-cleanup-report.json', JSON.stringify({
+            files: files.length,
+            removed: totals,
+            validation: 'all JSON parsed; remaining data round-tripped; target fields absent'
+          }, null, 2));
+          console.log(fs.readFileSync('/tmp/mizan-cleanup-report.json', 'utf8'));
+          NODE
+
+      - name: Commit the clean archive as one atomic change
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm -- .github/workflows/_one-time-clean-judicial-cleanup.yml
+          git add -- data/judicial-institute/questions
+          git diff --cached --check
+
+          changed="$(git diff --cached --name-only)"
+          while IFS= read -r path; do
+            [[ "$path" == data/judicial-institute/questions/200[6-9]/*.json ||
+               "$path" == data/judicial-institute/questions/201[0-9]/*.json ||
+               "$path" == data/judicial-institute/questions/202[0-2]/*.json ||
+               "$path" == .github/workflows/_one-time-clean-judicial-cleanup.yml ]] || {
+              echo "Unexpected changed path: $path" >&2
+              exit 1
+            }
+          done <<< "$changed"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "تنظيف بيانات أسئلة المعهد القضائي 2006–2022"
+          git push origin HEAD:main
