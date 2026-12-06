@@ -15,7 +15,7 @@
   function notice(title,message){if(window.app&&window.app.showHomeNotice)window.app.showHomeNotice(title,message);else window.alert(title+'\n'+message);}
   function loadData(){
     if(data)return Promise.resolve(data);
-    if(!dataPromise)dataPromise=fetch(DATA_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(v=>{
+    if(!dataPromise)dataPromise=fetch(DATA_URL,{cache:'default'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(v=>{
       if(!v||v.schemaVersion!==1||!Array.isArray(v.subjects)||!Array.isArray(v.years))throw new Error('Invalid archive manifest');
       data=v;return data;
     }).catch(e=>{dataPromise=null;throw e;});
@@ -35,7 +35,7 @@
     if(!filePath)throw new Error('Subject archive path is missing from manifest');
     const manifestUrl=new URL(DATA_URL,window.location.href);
     const archiveUrl=new URL(filePath,manifestUrl).toString();
-    const response=await fetch(archiveUrl,{cache:'no-store'});
+    const response=await fetch(archiveUrl,{cache:'default'});
     if(!response.ok)throw new Error('Archive file HTTP '+response.status);
     const file=await response.json();
     if(file.schemaVersion!==1||file.year!==Number(year)||file.subjectId!==id||!Array.isArray(file.questions))throw new Error('Invalid subject archive file');
@@ -94,7 +94,7 @@
   function renderSubjects(){
     const entry=yearEntry(state.year), available=entry&&Array.isArray(entry.subjects)?entry.subjects:[], count=yearQuestionCount(entry);
     return shell('<section class="ji-breadcrumb"><button type="button" data-ji-action="years">الأرشيف</button><i class="fas fa-chevron-left"></i><span>امتحانات '+esc(state.year)+'</span></section>'+
-      '<section class="ji-intro ji-intro-compact mizan-section-hero"><span class="ji-kicker">أرشيف سنة '+esc(state.year)+'</span><div class="mizan-section-hero-heading"><span class="mizan-section-hero-icon" aria-hidden="true"><i class="fas fa-folder-open"></i></span><h2>اختر المادة القانونية</h2></div><p>تصفح الأسئلة الأصلية حسب المادة، مع المحافظة على رقم السؤال ومصدره.</p><div class="ji-stats ji-stats-single"><div><strong>'+count+'</strong><span>سؤال متاح لهذه السنة</span></div><div><strong>'+available.length+'</strong><span>مواد متاحة لهذه السنة</span></div></div></section>'+
+      '<section class="ji-intro ji-intro-compact mizan-section-hero"><span class="ji-kicker">أرشيف سنة '+esc(state.year)+'</span><div class="mizan-section-hero-heading"><span class="mizan-section-hero-icon" aria-hidden="true"><i class="fas fa-folder-open"></i></span><h2>اختر المادة القانونية</h2></div><p>تصفح الأسئلة حسب المادة، مع المحافظة على ترتيبها ونصوصها.</p><div class="ji-stats ji-stats-single"><div><strong>'+count+'</strong><span>سؤال متاح لهذه السنة</span></div><div><strong>'+available.length+'</strong><span>مواد متاحة لهذه السنة</span></div></div></section>'+
       '<section class="ji-panel"><div class="ji-section-heading"><div><span class="ji-kicker">المواد الدراسية</span><h2>مواد المعهد القضائي</h2></div></div><div class="ji-subject-grid">'+available.map((item,i)=>{
         const s=subject(item.subjectId);if(!s)return '';
         const total=Number(item.questionCount||0);
@@ -102,8 +102,13 @@
         return '<button class="ji-subject-card" type="button" data-ji-action="subject" data-subject="'+esc(s.id)+'"><span class="ji-subject-number">'+String(i+1).padStart(2,'0')+'</span><span class="ji-subject-copy"><strong>'+esc(s.name)+'</strong>'+(description?'<small>'+esc(description)+'</small>':'')+'</span><span class="ji-subject-count">'+total+' سؤال</span><i class="fas fa-arrow-left" aria-hidden="true"></i></button>';
       }).join('')+'</div></section>');
   }
+  function questionTypeLabel(type){
+    const labels={essay:'سؤال مقالي',practical:'واقعة عملية',topic:'موضوع قانوني',mcq:'اختيار من متعدد','multiple-choice':'اختيار من متعدد',multiple_choice:'اختيار من متعدد','short-answer':'سؤال قصير',short_answer:'سؤال قصير','true-false':'صح أو خطأ',true_false:'صح أو خطأ','case-study':'دراسة حالة',case_study:'دراسة حالة'};
+    return labels[String(type||'').trim().toLowerCase()]||'سؤال';
+  }
   function questionCard(q,index){
-    const uid=String(q.uid||q.id||''), saved=uid&&savedIds().includes(uid), number=q.id==null?(q.questionNumber==null?index+1:q.questionNumber):q.id;
+    const uid=String(q.uid||q.id||''), saved=uid&&savedIds().includes(uid), number=q.id==null?index+1:q.id;
+    const verificationBadge=q.verification?.textVerified===false?'<span class="ji-verification-status" title="لم يتم تدقيق نص السؤال بعد">بحاجة إلى تدقيق</span>':'';
     const text=q.text||q.question||'', answer=q.answer, hasAnswer=answer!==undefined&&answer!==null&&String(answer).trim()!=='';
     const options=Array.isArray(q.options)&&q.options.length?'<ol class="ji-options">'+q.options.map(o=>'<li>'+esc(typeof o==='string'?o:o.text||'')+'</li>').join('')+'</ol>':'';
     const parts=Array.isArray(q.parts)&&q.parts.length?'<div class="ji-question-parts">'+q.parts.map(p=>'<div class="ji-question-part"><strong>'+esc(p.label||'')+'</strong><p>'+esc(p.text||'')+'</p></div>').join('')+'</div>':'';
@@ -113,8 +118,8 @@
       if(q.source.file)sourceParts.push('الملف: '+esc(q.source.file));
       if(q.source.page)sourceParts.push('الصفحة '+esc(q.source.page));
       if(sourceParts.length)source='<div class="ji-question-source">'+sourceParts.join(' · ')+'</div>';
-    }else if(q.source)source='<div class="ji-question-source">'+esc(q.source)+'</div>';    const answerText=hasAnswer&&typeof answer==='number'&&Array.isArray(q.options)?(q.options[answer]===undefined?String(answer):typeof q.options[answer]==='string'?q.options[answer]:q.options[answer].text):answer;
-    return '<article class="ji-question-card"><div class="ji-question-meta"><span>السؤال '+esc(number)+'</span><span>'+esc(q.year||state.year||'')+'</span><span>'+esc(q.type||'سؤال')+'</span></div>'+(String(text).trim()?'<h3>'+esc(text)+'</h3>':'')+parts +options+source+
+    }else if(q.source)source='<div class="ji-question-source">'+esc(q.source)+'</div>';
+    return '<article class="ji-question-card"><div class="ji-question-meta"><span>السؤال '+esc(number)+'</span><span>'+esc(q.year||state.year||'')+'</span><span>'+esc(questionTypeLabel(q.type))+'</span>'+verificationBadge+'</div>'+(String(text).trim()?'<h3>'+esc(text)+'</h3>':'')+parts +options+source+
       '<div class="ji-question-bottom"><span class="ji-answer-pending"><i class="fas fa-book-open" aria-hidden="true"></i> بنك القبول: أسئلة دون إجابات</span>'+
       '<button type="button" class="ji-save-question '+(saved?'is-saved':'')+'" data-ji-action="save" data-uid="'+esc(uid)+'" '+(uid?'':'disabled')+'><i class="fas fa-bookmark" aria-hidden="true"></i>'+(saved?'إزالة من المحفوظات':'حفظ السؤال')+'</button></div></article>';
   }
@@ -154,61 +159,72 @@
     results.filter(result=>result.status==='rejected').forEach(result=>console.warn('تعذر تحميل ملف من المحفوظات القديمة:',result.reason));
     try{localStorage.setItem(SAVED_DATA_KEY,JSON.stringify(records));}catch(_){notice('تعذر استرجاع المحفوظات','مساحة التخزين المحلي غير متاحة حالياً.');}
   }
-  let accessCacheUid=null,accessGranted=false,accessCheckPromise=null;
-  let judicialAnswersCache=null,judicialAnswersCacheUid=null,judicialAnswersPromise=null,judicialSubjectsCache=[];
+  let accessCacheUid=null,accessGranted=false,accessCheckPromise=null,accessCheckedAt=0;
+  const ACCESS_CHECK_CACHE_MS=30000;
+  let judicialAnswersCache=new Map(),judicialAnswerPromises=new Map(),judicialAnswersCacheUid=null,judicialSubjectsPromise=null,judicialSubjectsLoaded=false,judicialSubjectsCache=[];
   function resetJudicialSession(uid){
     if(accessCacheUid===uid)return;
-    accessCacheUid=uid||null;accessGranted=false;accessCheckPromise=null;
-    judicialAnswersCache=null;judicialAnswersCacheUid=null;judicialAnswersPromise=null;judicialSubjectsCache=[];
+    accessCacheUid=uid||null;accessGranted=false;accessCheckPromise=null;accessCheckedAt=0;
+    judicialAnswersCache=new Map();judicialAnswerPromises=new Map();judicialAnswersCacheUid=null;judicialSubjectsPromise=null;judicialSubjectsLoaded=false;judicialSubjectsCache=[];
   }
   async function hasJudicialAccess(db,user){
     if(!user?.uid)throw new Error('سجّل الدخول أولاً لتقديم طلب الوصول.');
     resetJudicialSession(user.uid);
-    if(accessGranted)return true;
+    if(accessCheckedAt&&Date.now()-accessCheckedAt<ACCESS_CHECK_CACHE_MS)return accessGranted;
     if(!accessCheckPromise){
       accessCheckPromise=db.collection('judicialInstituteAccess').doc(user.uid).get()
         .then(snapshot=>{
           accessGranted=Boolean(snapshot.exists&&snapshot.data()?.enabled===true);
+          accessCheckedAt=Date.now();
           return accessGranted;
         })
+        .catch(error=>{accessCheckedAt=0;throw error;})
         .finally(()=>{accessCheckPromise=null;});
     }
     return accessCheckPromise;
   }
-  async function getAllPublishedAnswers(db){
-    const collection=db.collection('judicialInstituteAnswers');
-    const pageSize=100, records=[];
-    let lastDocument=null;
-    while(true){
-      let query=collection.where('published','==',true)
-        .orderBy(firebase.firestore.FieldPath.documentId())
-        .limit(pageSize);
-      if(lastDocument)query=query.startAfter(lastDocument);
-      const snapshot=await query.get();
-      if(snapshot.empty)break;
-      snapshot.docs.forEach(doc=>records.push({id:doc.id,...doc.data()}));
-      lastDocument=snapshot.docs[snapshot.docs.length-1];
-      if(snapshot.size<pageSize)break;
-    }
-    return records;
-  }
-  async function loadJudicialAnswers(){
+  async function loadJudicialAnswers(subjectId){
     if(!window.publicAuth?.firestore)throw new Error('Firebase غير جاهز حالياً');
     const user=window.publicAuth.user;
     if(!user)throw new Error('سجّل الدخول أولاً لتقديم طلب الوصول.');
     resetJudicialSession(user.uid);
     if(!accessGranted)throw new Error('ACCESS_REQUIRED');
-    if(judicialAnswersCache&&judicialAnswersCacheUid===user.uid)return judicialAnswersCache;
-    if(!judicialAnswersPromise)judicialAnswersPromise=Promise.all([
-      getAllPublishedAnswers(window.publicAuth.firestore),
-      window.publicAuth.firestore.collection('judicialInstituteSubjects').where('active','==',true).limit(100).get()
-    ]).then(([answers,subjectsSnap])=>{
-      judicialAnswersCache=answers;
-      judicialAnswersCacheUid=user.uid;
-      judicialSubjectsCache=subjectsSnap.docs.map(doc=>({id:doc.id,...doc.data()})).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ar'));
-      return judicialAnswersCache;
-    }).catch(error=>{judicialAnswersPromise=null;throw error;});
-    return judicialAnswersPromise;
+    const db=window.publicAuth.firestore;
+    if(!judicialSubjectsLoaded){
+      if(!judicialSubjectsPromise)judicialSubjectsPromise=db.collection('judicialInstituteSubjects')
+        .where('active','==',true).limit(100).get()
+        .then(snapshot=>{
+          judicialSubjectsCache=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}))
+            .sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ar'));
+          judicialSubjectsLoaded=true;
+          judicialAnswersCacheUid=user.uid;
+          return judicialSubjectsCache;
+        }).catch(error=>{judicialSubjectsPromise=null;throw error;});
+      await judicialSubjectsPromise;
+    }
+    if(!subjectId)return [];
+    if(judicialAnswersCache.has(subjectId))return judicialAnswersCache.get(subjectId);
+    if(!judicialAnswerPromises.has(subjectId)){
+      const promise=(async()=>{
+        const collection=db.collection('judicialInstituteAnswers');
+        const pageSize=100,records=[];
+        let lastDocument=null;
+        while(true){
+          let query=collection.where('published','==',true).where('subjectId','==',subjectId)
+            .orderBy(firebase.firestore.FieldPath.documentId()).limit(pageSize);
+          if(lastDocument)query=query.startAfter(lastDocument);
+          const snapshot=await query.get();
+          if(snapshot.empty)break;
+          snapshot.docs.forEach(doc=>records.push({id:doc.id,...doc.data()}));
+          lastDocument=snapshot.docs[snapshot.docs.length-1];
+          if(snapshot.size<pageSize)break;
+        }
+        return records;
+      })().then(records=>{judicialAnswersCache.set(subjectId,records);return records;})
+        .catch(error=>{judicialAnswerPromises.delete(subjectId);throw error;});
+      judicialAnswerPromises.set(subjectId,promise);
+    }
+    return judicialAnswerPromises.get(subjectId);
   }
   async function renderJudicialAccessGate(){
     const el=root(),user=window.publicAuth?.user,db=window.publicAuth?.firestore;
@@ -241,27 +257,28 @@
     }catch(error){console.error('Judicial institute access check failed:',error);el.innerHTML=shell(emptyState('تعذر التحقق من صلاحية الوصول','حاول تحديث الصفحة أو إعادة فتح القسم.'));}
   }
   function renderAnswers(){
-    const rows=judicialAnswersCache||[],subjects=judicialSubjectsCache||[];
+    const subjects=judicialSubjectsCache||[];
     const selected=state.answerSubject||'all',query=String(state.query||'').trim().toLocaleLowerCase('ar');
-    const subjectRows=item=>rows.filter(row=>row.subjectId===item.id||(!row.subjectId&&row.subject===item.name));
     if(selected==='all'){
       const cards=subjects.map((item,index)=>{
-        const count=subjectRows(item).length;
+        const cached=judicialAnswersCache.get(item.id);
+        const count=cached?cached.length:null;
         const matches=!query||String(item.name||'').toLocaleLowerCase('ar').includes(query);
         if(!matches)return '';
         return '<button type="button" class="ji-answer-subject-card" data-ji-action="answer-subject" data-subject="'+esc(item.id)+'">'+
           '<span class="ji-answer-subject-icon"><i class="fas fa-scale-balanced" aria-hidden="true"></i></span>'+
           '<span class="ji-answer-subject-copy"><strong>'+esc(item.name||'مادة قانونية')+'</strong><small>تصفح الأسئلة النظرية والوقائع العملية والحلول</small></span>'+
-          '<span class="ji-answer-subject-count">'+count+' سؤال</span><i class="fas fa-chevron-left ji-answer-subject-arrow" aria-hidden="true"></i></button>';
+          '<span class="ji-answer-subject-count">'+(count===null?'فتح المادة':count+' سؤال')+'</span><i class="fas fa-chevron-left ji-answer-subject-arrow" aria-hidden="true"></i></button>';
       }).join('');
-      const total=rows.length;
+      const total=subjects.length;
       return shell('<section class="ji-breadcrumb"><button type="button" data-ji-action="home">المعهد القضائي</button><i class="fas fa-chevron-left"></i><span>أسئلة وأجوبة المعهد القضائي</span></section>'+
-        '<section class="ji-panel ji-answer-library"><div class="ji-answer-library-heading"><div><span class="ji-kicker">موسوعة مستقلة</span><h2>الأسئلة والحلول</h2><p>اختر المادة القانونية للدخول إلى أسئلتها وإجاباتها.</p></div><div class="ji-answer-total"><strong>'+total+'</strong><span>سؤال وجواب منشور</span></div></div>'+
+        '<section class="ji-panel ji-answer-library"><div class="ji-answer-library-heading"><div><span class="ji-kicker">موسوعة مستقلة</span><h2>الأسئلة والحلول</h2><p>اختر المادة القانونية للدخول إلى أسئلتها وإجاباتها.</p></div><div class="ji-answer-total"><strong>'+total+'</strong><span>مادة قانونية متاحة</span></div></div>'+
         '<label class="ji-search ji-answer-subject-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" data-ji-answer-search placeholder="ابحث عن مادة قانونية..." value="'+esc(state.query)+'"></label>'+
         '<div class="ji-answer-subject-list">'+(cards||emptyState('لا توجد مواد مطابقة','جرّب البحث باسم مادة أخرى.'))+'</div></section>');
     }
     const current=subjects.find(item=>item.id===selected);
-    const filtered=rows.filter(row=>(row.subjectId===selected||(!row.subjectId&&current&&row.subject===current.name))&&[row.subjectId,current?.name,row.subject,row.question,row.answer,row.source].filter(Boolean).join(' ').toLocaleLowerCase('ar').includes(query));
+    const rows=judicialAnswersCache.get(selected)||[];
+    const filtered=rows.filter(row=>[row.subjectId,current?.name,row.subject,row.question,row.answer,row.source].filter(Boolean).join(' ').toLocaleLowerCase('ar').includes(query));
     return shell('<section class="ji-breadcrumb"><button type="button" data-ji-action="home">المعهد القضائي</button><i class="fas fa-chevron-left"></i><button type="button" data-ji-action="answer-subjects">المواد القانونية</button><i class="fas fa-chevron-left"></i><span>'+esc(current?.name||'المادة القانونية')+'</span></section>'+
       '<section class="ji-panel ji-answer-library"><div class="ji-question-toolbar"><div><span class="ji-kicker">موسوعة مستقلة</span><h2>'+esc(current?.name||'الأسئلة والحلول')+'</h2><span class="ji-count">'+filtered.length+' سؤال وجواب</span></div><label class="ji-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" data-ji-answer-search placeholder="ابحث في الأسئلة والإجابات..." value="'+esc(state.query)+'"></label></div>'+
       (filtered.length?'<div class="ji-question-list">'+filtered.map(row=>{return '<article class="ji-question-card ji-answer-library-card"><div class="ji-question-meta"><span>'+esc(current?.name||row.subject||'مادة غير محددة')+'</span><span>'+esc(row.type==='practical'?'واقعة عملية':row.type==='topic'?'موضوع قانوني':'سؤال نظري')+'</span></div><h3>'+esc(row.question)+'</h3><details class="ji-answer" open><summary><i class="fas fa-lightbulb" aria-hidden="true"></i> الإجابة والحل</summary><div class="ji-answer-content">'+esc(row.answer).replace(/\n/g,'<br>')+'</div></details>'+(row.source?'<div class="ji-question-source">'+esc(row.source)+'</div>':'')+'</article>';}).join('')+'</div>':emptyState('لا توجد أسئلة منشورة لهذه المادة','ستظهر الأسئلة هنا فور نشرها من لوحة الإدارة.'))+'</section>');
@@ -321,8 +338,8 @@
       if(action==='subjects')return pushLevel('subjects',{year:state.year,subjectId:null});
       if(action==='home')return pushLevel('home',{year:null,subjectId:null});
       if(action==='answer-subjects'){state.answerSubject='all';state.query='';return pushLevel('answers',{answerSubject:'all'});}
-      if(action==='answer-subject'){state.answerSubject=button.dataset.subject;state.query='';return pushLevel('answers',{answerSubject:state.answerSubject});}
-      if(action==='answers'){state.answerSubject='all';state.query='';const user=window.publicAuth?.user,db=window.publicAuth?.firestore;if(!user)return notice('تسجيل الدخول مطلوب','سجّل الدخول أولاً لتقديم طلب الوصول.');if(!db)return notice('الخدمة غير متاحة','تعذر الاتصال بخدمة الحسابات.');if(accessGranted&&accessCacheUid===user.uid&&judicialAnswersCache&&judicialAnswersCacheUid===user.uid)return pushLevel('answers',{year:null,subjectId:null});button.disabled=true;button.setAttribute('aria-busy','true');el.innerHTML=shell('<div class="ji-loading"><span class="ji-spinner"></span><p>جارٍ التحقق من صلاحية الوصول...</p></div>');hasJudicialAccess(db,user).then(granted=>{if(!granted)return renderJudicialAccessGate();return loadJudicialAnswers().then(()=>pushLevel('answers',{year:null,subjectId:null}));}).catch(error=>{console.error('Judicial institute access check failed:',error);el.innerHTML=shell(emptyState('تعذر التحقق من صلاحية الوصول','تحقق من الاتصال ثم أعد المحاولة.'));}).finally(()=>{button.disabled=false;button.removeAttribute('aria-busy');});return;}
+      if(action==='answer-subject'){const id=button.dataset.subject;button.disabled=true;button.setAttribute('aria-busy','true');loadJudicialAnswers(id).then(()=>{state.answerSubject=id;state.query='';pushLevel('answers',{answerSubject:id});}).catch(error=>{console.error('تعذر تحميل أسئلة المادة:',error);notice('تعذر تحميل الأسئلة','تحقق من الاتصال وصلاحيات الوصول ثم أعد المحاولة.');}).finally(()=>{button.disabled=false;button.removeAttribute('aria-busy');});return;}
+      if(action==='answers'){state.answerSubject='all';state.query='';const user=window.publicAuth?.user,db=window.publicAuth?.firestore;if(!user)return notice('تسجيل الدخول مطلوب','سجّل الدخول أولاً لتقديم طلب الوصول.');if(!db)return notice('الخدمة غير متاحة','تعذر الاتصال بخدمة الحسابات.');if(accessGranted&&accessCacheUid===user.uid&&judicialSubjectsLoaded&&judicialAnswersCacheUid===user.uid)return pushLevel('answers',{year:null,subjectId:null});button.disabled=true;button.setAttribute('aria-busy','true');el.innerHTML=shell('<div class="ji-loading"><span class="ji-spinner"></span><p>جارٍ التحقق من صلاحية الوصول...</p></div>');hasJudicialAccess(db,user).then(granted=>{if(!granted)return renderJudicialAccessGate();return loadJudicialAnswers().then(()=>pushLevel('answers',{year:null,subjectId:null}));}).catch(error=>{console.error('Judicial institute access check failed:',error);el.innerHTML=shell(emptyState('تعذر التحقق من صلاحية الوصول','تحقق من الاتصال ثم أعد المحاولة.'));}).finally(()=>{button.disabled=false;button.removeAttribute('aria-busy');});return;}
       if(action==='saved'){button.disabled=true;loadSavedQuestions().then(()=>pushLevel('saved',{year:null,subjectId:null})).catch(error=>{console.error('تعذر استرجاع الأسئلة المحفوظة:',error);notice('تعذر استرجاع المحفوظات','تعذر تحميل بعض ملفات الأرشيف.');pushLevel('saved',{year:null,subjectId:null});}).finally(()=>{button.disabled=false;});return;}
       if(action==='year')return pushLevel('subjects',{year:Number(button.dataset.year),subjectId:null});
       if(action==='subject'){const id=button.dataset.subject,year=state.year;button.disabled=true;button.setAttribute('aria-busy','true');loadYearSubject(year,id).then(()=>pushLevel('questions',{year,subjectId:id})).catch(error=>{console.error('تعذر تحميل ملف أسئلة المادة:',error);notice('تعذر تحميل الأسئلة','تحقق من ملف المادة ثم أعد المحاولة.');button.disabled=false;button.removeAttribute('aria-busy');});return;}
@@ -356,8 +373,13 @@
     }
   }
   async function restoreHistoryState(historyState){
-    try{await loadData();state={...state,level:historyState.judicialLevel||'years',year:historyState.year==null?null:Number(historyState.year),subjectId:historyState.subjectId||null,answerSubject:historyState.answerSubject||'all',query:'',fromYear:state.fromYear||2005,toYear:state.toYear||2026};render();}
-    catch(error){console.error('تعذر استعادة أرشيف المعهد القضائي:',error);}
+    try{
+      await loadData();
+      const level=historyState.judicialLevel||'years',answerSubject=historyState.answerSubject||'all';
+      if(level==='answers')await loadJudicialAnswers(answerSubject==='all'?null:answerSubject);
+      state={...state,level,year:historyState.year==null?null:Number(historyState.year),subjectId:historyState.subjectId||null,answerSubject,query:'',fromYear:state.fromYear||2005,toYear:state.toYear||2026};
+      render();
+    }catch(error){console.error('تعذر استعادة أرشيف المعهد القضائي:',error);}
   }
   window.judicialInstitute={open:open,restoreHistoryState:restoreHistoryState};
 })();

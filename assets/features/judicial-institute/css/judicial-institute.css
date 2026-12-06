@@ -159,3 +159,16 @@
  .ji-answer-total span{width:auto;font-size:var(--mizan-font-size-xs)}
 }
 @media(prefers-reduced-motion:reduce){.ji-answer-subject-card{transition:none}}
+
+
+/* حالة تدقيق نص السؤال في أرشيف المعهد القضائي */
+.ji-verification-status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--mizan-space-1) var(--mizan-space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--mizan-radius-pill);
+  font-size: var(--mizan-font-size-xs);
+  line-height: 1.4;
+  opacity: .85;
+}
