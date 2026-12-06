@@ -39,13 +39,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثانياً: قانون المرافعات (الدورة 50 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -71,13 +67,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثانياً: قانون المرافعات المدنية (الدورة 51 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]
