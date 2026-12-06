@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "subjectId": "juvenile-law",
+  "subjectName": "قانون رعاية الأحداث",
+  "questions": [
+    {
+      "uid": "JI-2026-JUVENILE-LAW-001",
+      "id": 1,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "من هم الأشخاص الذين يسري عليهم قانون رعاية الأحداث؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-JUVENILE-LAW-002",
+      "id": 2,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "متى يعتبر الصغير أو الحدث مشرداً؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-JUVENILE-LAW-003",
+      "id": 3,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هو تأثير تبدل عمر الحدث المحكوم على مكان إيداعه؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-JUVENILE-LAW-004",
+      "id": 4,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ممن يتألف مكتب الخدمات المدرسية النفسية والاجتماعية، وما هي اختصاصاته؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    }
+  ]
+}
