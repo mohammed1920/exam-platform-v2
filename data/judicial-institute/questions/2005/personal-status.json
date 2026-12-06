@@ -35,13 +35,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "بعض ألفاظ الفرع الأول تحتاج مطابقة مع أصل أوضح بسبب العلامة المائية، ولا سيما عبارات: (للسكن)، (وما هي مدتها)، (حين تمتعها)."
+        "answerVerified": false
       }
     }
   ]
