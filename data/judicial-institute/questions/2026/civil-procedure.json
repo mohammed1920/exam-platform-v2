@@ -8,9 +8,13 @@
       "uid": "JI-2026-CIVIL-PROCEDURE-001",
       "id": 1,
       "type": "essay",
-      "track": "judges",
-      "text": "تكلم عن أحكام الحجز الاحتياطي بعد صدور الحكم.",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "تكلم عن أحكام الحجز الاحتياطي بعد صدور الحكم."
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -18,16 +22,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون المرافعات المدنية (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-PROCEDURE-002",
       "id": 2,
       "type": "essay",
-      "track": "judges",
-      "text": "ما شروط دعوى اعتراض الغير؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما شروط دعوى اعتراض الغير؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -35,16 +43,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون المرافعات المدنية (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-PROCEDURE-003",
       "id": 3,
       "type": "essay",
-      "track": "judges",
-      "text": "ما شروط المدعى عليه والاستثناءات عليه؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما شروط المدعى عليه والاستثناءات عليه؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -52,16 +64,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون المرافعات المدنية (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-PROCEDURE-004",
       "id": 4,
       "type": "essay",
-      "track": "judges",
-      "text": "تكلم عن إبطال قرار المحكمين من قبل المحكمة.",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "تكلم عن إبطال قرار المحكمين من قبل المحكمة."
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -69,16 +85,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون المرافعات المدنية (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-PROCEDURE-005",
       "id": 5,
       "type": "essay",
-      "track": "judges",
-      "text": "لا يستفاد من الطعن إلا من طعنه؟ ما هي الاستثناءات على هذا المبدأ؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "لا يستفاد من الطعن إلا من طعنه؟ ما هي الاستثناءات على هذا المبدأ؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -86,16 +106,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون المرافعات المدنية (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-PROCEDURE-006",
       "id": 6,
       "type": "essay",
-      "track": "judges",
-      "text": "ما هي القرارات الإعدادية التي استثناها المشرع في التمييز قبل القرار النهائي للدعوى؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما هي القرارات الإعدادية التي استثناها المشرع في التمييز قبل القرار النهائي للدعوى؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -103,34 +127,33 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون المرافعات المدنية (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-PROCEDURE-007",
       "id": 7,
       "type": "essay",
-      "track": "public-prosecution",
       "text": "تكلم عن كل مما يأتي بإيجاز غير مخل:",
       "parts": [
         {
-          "label": "1",
+          "label": "1 - ادعاء عام",
           "text": "تأثير طرق الطعن على تنفيذ الأحكام."
         },
         {
-          "label": "2",
+          "label": "2 - ادعاء عام",
           "text": "المقصود بالنفاذ المعجل وحالاته."
         },
         {
-          "label": "3",
+          "label": "3 - ادعاء عام",
           "text": "الدفع بعدم اختصاص المحكمة، أنواعه وإجراءاته."
         },
         {
-          "label": "4",
+          "label": "4 - ادعاء عام",
           "text": "الحالات التي لا يجوز للقاضي معها نظر الدعوى، والأثر المترتب على مخالفته لذلك."
         },
         {
-          "label": "5",
+          "label": "5 - ادعاء عام",
           "text": "الاختصاص المكاني لمحكمة الأحوال الشخصية."
         }
       ],
@@ -141,7 +164,7 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "قانون المرافعات المدنية (دورة ادعاء عام)."
       }
     }
   ]
