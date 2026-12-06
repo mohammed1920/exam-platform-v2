@@ -118,7 +118,7 @@
       if(q.source.page)sourceParts.push('الصفحة '+esc(q.source.page));
       if(sourceParts.length)source='<div class="ji-question-source">'+sourceParts.join(' · ')+'</div>';
     }else if(q.source)source='<div class="ji-question-source">'+esc(q.source)+'</div>';
-    return '<article class="ji-question-card"><div class="ji-question-meta"><span>السؤال '+esc(number)+'</span><span>'+esc(q.year||state.year||'')+'</span><span>'+esc(questionTypeLabel(q.type))+'</span>+'</div>'+(String(text).trim()?'<h3>'+esc(text)+'</h3>':'')+parts +options+source+
+    return '<article class="ji-question-card"><div class="ji-question-meta"><span>السؤال '+esc(number)+'</span><span>'+esc(q.year||state.year||'')+'</span><span>'+esc(questionTypeLabel(q.type))+'</span></div>'+(String(text).trim()?'<h3>'+esc(text)+'</h3>':'')+parts +options+source+
       '<div class="ji-question-bottom"><span class="ji-answer-pending"><i class="fas fa-book-open" aria-hidden="true"></i> بنك القبول: أسئلة دون إجابات</span>'+
       '<button type="button" class="ji-save-question '+(saved?'is-saved':'')+'" data-ji-action="save" data-uid="'+esc(uid)+'" '+(uid?'':'disabled')+'><i class="fas fa-bookmark" aria-hidden="true"></i>'+(saved?'إزالة من المحفوظات':'حفظ السؤال')+'</button></div></article>';
   }
