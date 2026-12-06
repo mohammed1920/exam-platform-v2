@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 05:29:33",
+  "generated_at": "2026-12-06 13:07:18",
   "items": [
     {
       "question_id": 611,
@@ -240,6 +240,46 @@
       "book_id": "law__ofreal_rights",
       "chapter": 1,
       "question_uid": "q_236ecff780b7a03760c5"
+    },
+    {
+      "question_id": 42,
+      "field": "option_0",
+      "flagged_word": "بسحب",
+      "original": "منقول بسحب المآل",
+      "corrected": "منقول بحسب المآل",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_8d1d7c234793d0b4a80a"
+    },
+    {
+      "question_id": 42,
+      "field": "option_4",
+      "flagged_word": "ال",
+      "original": "ال يعد عقار بالتخصيص",
+      "corrected": "لا يعد عقار بالتخصيص",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_8d1d7c234793d0b4a80a"
+    },
+    {
+      "question_id": 47,
+      "field": "option_2",
+      "flagged_word": "االجانب",
+      "original": "ملكية االجانب",
+      "corrected": "ملكية الاجانب",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_fe8c7813d17cf8ca46ec"
+    },
+    {
+      "question_id": 48,
+      "field": "question",
+      "flagged_word": "األشياء",
+      "original": "تسمى األشياء المثلية بـ",
+      "corrected": "تسمى الأشياء المثلية بـ",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_9c1991eddf95d7cb6ebb"
     }
   ],
   "reports": {
