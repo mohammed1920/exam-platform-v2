@@ -108,7 +108,6 @@
   }
   function questionCard(q,index){
     const uid=String(q.uid||q.id||''), saved=uid&&savedIds().includes(uid), number=q.id==null?index+1:q.id;
-    const verificationBadge=q.verification?.textVerified===false?'<span class="ji-verification-status" title="لم يتم تدقيق نص السؤال بعد">بحاجة إلى تدقيق</span>':'';
     const text=q.text||q.question||'';
     const options=Array.isArray(q.options)&&q.options.length?'<ol class="ji-options">'+q.options.map(o=>'<li>'+esc(typeof o==='string'?o:o.text||'')+'</li>').join('')+'</ol>':'';
     const parts=Array.isArray(q.parts)&&q.parts.length?'<div class="ji-question-parts">'+q.parts.map(p=>'<div class="ji-question-part"><strong>'+esc(p.label||'')+'</strong><p>'+esc(p.text||'')+'</p></div>').join('')+'</div>':'';
@@ -119,7 +118,7 @@
       if(q.source.page)sourceParts.push('الصفحة '+esc(q.source.page));
       if(sourceParts.length)source='<div class="ji-question-source">'+sourceParts.join(' · ')+'</div>';
     }else if(q.source)source='<div class="ji-question-source">'+esc(q.source)+'</div>';
-    return '<article class="ji-question-card"><div class="ji-question-meta"><span>السؤال '+esc(number)+'</span><span>'+esc(q.year||state.year||'')+'</span><span>'+esc(questionTypeLabel(q.type))+'</span>'+verificationBadge+'</div>'+(String(text).trim()?'<h3>'+esc(text)+'</h3>':'')+parts +options+source+
+    return '<article class="ji-question-card"><div class="ji-question-meta"><span>السؤال '+esc(number)+'</span><span>'+esc(q.year||state.year||'')+'</span><span>'+esc(questionTypeLabel(q.type))+'</span>+'</div>'+(String(text).trim()?'<h3>'+esc(text)+'</h3>':'')+parts +options+source+
       '<div class="ji-question-bottom"><span class="ji-answer-pending"><i class="fas fa-book-open" aria-hidden="true"></i> بنك القبول: أسئلة دون إجابات</span>'+
       '<button type="button" class="ji-save-question '+(saved?'is-saved':'')+'" data-ji-action="save" data-uid="'+esc(uid)+'" '+(uid?'':'disabled')+'><i class="fas fa-bookmark" aria-hidden="true"></i>'+(saved?'إزالة من المحفوظات':'حفظ السؤال')+'</button></div></article>';
   }
