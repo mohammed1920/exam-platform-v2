@@ -55,13 +55,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "خامساً: قانون أصول المحاكمات الجزائية (الدورة 50 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -87,13 +83,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "خامساً: قانون أصول المحاكمات الجزائية (الدورة 51 - دورة الادعاء العام). في الورقة الأصلية الفقرات أ وب وت تحت السؤال 1."
+        "answerVerified": false
       }
     }
   ]
