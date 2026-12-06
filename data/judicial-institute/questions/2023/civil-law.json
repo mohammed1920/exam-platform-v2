@@ -35,13 +35,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "اولا: القانون المدني (الدورة 47 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -75,13 +71,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "اولا: القانون المدني (الدورة 48 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -107,13 +99,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "اولا: القانون المدني - السؤال الاول (الدورة 49 - دورة الادعاء العام). كلمة (الدهن) في الفقرة 3 نُقلت كما بدت وقد تكون (الرهن)."
+        "answerVerified": false
       }
     }
   ]
