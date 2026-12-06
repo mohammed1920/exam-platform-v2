@@ -14,13 +14,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": ""
+        "answerVerified": false
       }
     }
   ]
