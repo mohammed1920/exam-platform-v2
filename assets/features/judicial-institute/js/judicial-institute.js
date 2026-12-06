@@ -112,7 +112,6 @@
       const sourceParts=[];
       if(q.source.file)sourceParts.push('الملف: '+esc(q.source.file));
       if(q.source.page)sourceParts.push('الصفحة '+esc(q.source.page));
-      if(q.source.questionNumber)sourceParts.push('رقم السؤال الأصلي '+esc(q.source.questionNumber));
       if(sourceParts.length)source='<div class="ji-question-source">'+sourceParts.join(' · ')+'</div>';
     }else if(q.source)source='<div class="ji-question-source">'+esc(q.source)+'</div>';    const answerText=hasAnswer&&typeof answer==='number'&&Array.isArray(q.options)?(q.options[answer]===undefined?String(answer):typeof q.options[answer]==='string'?q.options[answer]:q.options[answer].text):answer;
     return '<article class="ji-question-card"><div class="ji-question-meta"><span>السؤال '+esc(number)+'</span><span>'+esc(q.year||state.year||'')+'</span><span>'+esc(q.type||'سؤال')+'</span></div>'+(String(text).trim()?'<h3>'+esc(text)+'</h3>':'')+parts +options+source+
