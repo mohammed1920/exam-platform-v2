@@ -47,13 +47,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 3
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "السؤال الثالث وفق ترقيم الورقة الأصلية."
+        "answerVerified": false
       }
     }
   ]

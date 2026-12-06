@@ -55,13 +55,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثالثا: قانون المرافعات المدنية (الدورة 45)."
+        "answerVerified": false
       }
     },
     {
@@ -103,13 +100,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثانيا: قانون المرافعات المدنية (الدورة 46 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]

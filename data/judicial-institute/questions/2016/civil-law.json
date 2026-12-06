@@ -27,13 +27,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "السؤال الأول وفق ترقيم الورقة الأصلية. كلمة (منطبقاً) في الفقرة ثالثا غير واضحة وقد تكون (مطلاً)."
+        "answerVerified": false
       }
     }
   ]

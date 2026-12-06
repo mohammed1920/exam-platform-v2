@@ -55,13 +55,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "رابعا: قانون العقوبات (الدورة 45)."
+        "answerVerified": false
       }
     },
     {
@@ -95,13 +92,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "رابعا: قانون العقوبات (الدورة 46 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]

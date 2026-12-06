@@ -35,13 +35,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "س1 تحت (ثالثا - قانون المرافعات المدنية: عشر درجات) ضمن القسم المدني."
+        "answerVerified": false
       }
     },
     {
@@ -54,13 +51,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 2
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "س2 تحت (ثالثا - قانون المرافعات المدنية: عشر درجات). موضوعه يتقاطع مع الأحوال الشخصية، وصُنّف ضمن المرافعات المدنية بحسب عنوان الورقة."
+        "answerVerified": false
       }
     }
   ]

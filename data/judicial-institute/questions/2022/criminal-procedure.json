@@ -55,13 +55,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "خامسا: قانون اصول المحاكمات الجزائية (الدورة 45). نص الفقرة 1 يمتد على صفحتين."
+        "answerVerified": false
       }
     },
     {
@@ -95,13 +92,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثالثا: قانون اصول المحاكمات الجزائية (الدورة 46 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]

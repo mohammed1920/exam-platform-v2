@@ -27,13 +27,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "السؤال الأول - الفرع الثالث (الفقرات 1 و2 و3) وفق ترقيم الورقة الأصلية. الفقرة 1 تتقاطع مع المرافعات المدنية (الاختصاص)، وتصنيف الفرع كله ضمن الأحوال الشخصية اجتهاد في التصنيف."
+        "answerVerified": false
       }
     },
     {
@@ -63,13 +60,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 2
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "السؤال الثاني وفق ترقيم الورقة الأصلية (أولاً: القسم المدني)."
+        "answerVerified": false
       }
     }
   ]

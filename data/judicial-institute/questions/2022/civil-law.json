@@ -55,13 +55,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "اولا: القانون المدني (الدورة 45). كلمة (المساس) في الفقرة 7 غير واضحة بسبب العلامة المائية."
+        "answerVerified": false
       }
     },
     {
@@ -87,13 +84,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "اولا: القانون المدني (الدورة 46 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]

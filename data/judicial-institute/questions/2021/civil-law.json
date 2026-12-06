@@ -55,13 +55,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "اولا: القانون المدني (الدورة 44): 20 درجة لكل فرع درجتان."
+        "answerVerified": false
       }
     }
   ]

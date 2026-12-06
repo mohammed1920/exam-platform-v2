@@ -14,13 +14,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 2
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ضمن (القسم الاول - المدني، الفرع الثاني)."
+        "answerVerified": false
       }
     },
     {
@@ -33,13 +30,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 5
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ضمن (القسم الاول - المدني، الفرع الخامس)."
+        "answerVerified": false
       }
     }
   ]

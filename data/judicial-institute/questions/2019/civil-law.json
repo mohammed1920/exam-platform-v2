@@ -27,13 +27,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "اولاً: القانون المدني - س1 (الدورة 42). تغطي العلامة المائية أرقام العقد (17/35) والكتاب (3100) والمبالغ، وقد تحتاج مطابقة مع أصل أوضح. الفقرات أ وب وت هي (المطالب) كما وردت في الورقة."
+        "answerVerified": false
       }
     },
     {
@@ -55,13 +52,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 2
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "اولاً: القانون المدني - س2 (الدورة 42). الفقرتان أ وب هما (المطالب) كما وردت في الورقة."
+        "answerVerified": false
       }
     },
     {
@@ -95,13 +89,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 3
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "اولاً: القانون المدني - س3 (الدورة 42). موضوعه تنازع القوانين، وصُنّف ضمن القانون المدني بحسب عنوان الورقة."
+        "answerVerified": false
       }
     }
   ]

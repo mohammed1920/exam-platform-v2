@@ -23,13 +23,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 4
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "السؤال الرابع وفق ترقيم الورقة الأصلية. الفرع الأول يتقاطع مع قانون الأحداث (ادعاء أحد المتهمين انه بعمر 13 سنة) والفرع الثاني يتقاطع مع الادعاء العام؛ التصنيف ضمن أصول المحاكمات الجزائية اجتهاد في التصنيف."
+        "answerVerified": false
       }
     }
   ]

@@ -19,13 +19,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "السؤال الأول - الفرع الثاني وفق ترقيم الورقة الأصلية (القسم الجنائي). تاريخ (31/6/1989) نُقل كما ورد في الأصل."
+        "answerVerified": false
       }
     },
     {
@@ -59,13 +56,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 2
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "السؤال الثاني - الفروع الأول والثاني والثالث وفق ترقيم الورقة الأصلية (القسم الجنائي). كلمة (استشارك) في الفرع الأول نُقلت كما وردت. الفرع الثالث-1 يتقاطع مع قانون العقوبات، وتصنيفه ضمن أصول المحاكمات الجزائية اجتهاد في التصنيف."
+        "answerVerified": false
       }
     }
   ]

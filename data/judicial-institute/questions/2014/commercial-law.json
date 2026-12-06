@@ -14,13 +14,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "س1 تحت (ثانيا - التشريعات التجارية: عشر درجات). مادة خارج المواد السبع المعتمدة."
+        "answerVerified": false
       }
     },
     {
@@ -33,13 +30,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 2
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "س2 تحت (ثانيا - التشريعات التجارية: عشر درجات). مادة خارج المواد السبع المعتمدة."
+        "answerVerified": false
       }
     }
   ]

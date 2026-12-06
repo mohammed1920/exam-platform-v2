@@ -23,13 +23,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 5
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "س5 (عشر درجات) تحت القسم الجزائي."
+        "answerVerified": false
       }
     }
   ]

@@ -14,13 +14,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 3
-      },
+      "source": {},
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "رابعا: القانون الجنائي (عقوبات واصول محاكمات) - الفقرة 3 (الدورة 41). عبارة (بندقية جي سي) غير واضحة بسبب العلامة المائية."
+        "answerVerified": false
       }
     },
     {
@@ -33,13 +30,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 4
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "رابعا: القانون الجنائي (عقوبات واصول محاكمات) - الفقرة 4 (الدورة 41). تتقاطع مع قانون العقوبات، وتصنيفها ضمن أصول المحاكمات الجزائية اجتهاد في التصنيف."
+        "answerVerified": false
       }
     },
     {
@@ -52,13 +46,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 5
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "رابعا: القانون الجنائي (عقوبات واصول محاكمات) - الفقرة 5 (الدورة 41)."
+        "answerVerified": false
       }
     }
   ]

@@ -55,13 +55,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثانيا: قانون الاحوال الشخصية (الدورة 45). عبارة (شروط صحة هذه الشروط) في الفقرة 8 نُقلت كما وردت."
+        "answerVerified": false
       }
     },
     {
@@ -83,13 +80,10 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
+      "source": {},
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "خامسا: قانون الاحوال الشخصية (الدورة 46 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]
