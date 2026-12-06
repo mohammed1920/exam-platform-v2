@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "subjectId": "personal-status",
+  "subjectName": "قانون الأحوال الشخصية",
+  "questions": [
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-001",
+      "id": 1,
+      "type": "essay",
+      "track": "judges",
+      "text": "تكلم عن تحول العقد في المدونة.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-002",
+      "id": 2,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما شروط بقاء المحضون الصغير مع أمه رغم زواجها؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-003",
+      "id": 3,
+      "type": "essay",
+      "track": "judges",
+      "text": "تكلم عن التفرّق من قبل الزوجة إذا كان الزوج خارج العراق.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-004",
+      "id": 4,
+      "type": "essay",
+      "track": "judges",
+      "text": "هل يجوز للزوجين أن يسكنوا مع زوجته؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-005",
+      "id": 5,
+      "type": "essay",
+      "track": "judges",
+      "text": "تكلم عن الزواج بالإكراه وما آثاره؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-006",
+      "id": 6,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي حالات التفريق التي حدد القانون وسائل معينة لإثباتها؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-007",
+      "id": 7,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي شروط زواج المريض عقلياً؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-008",
+      "id": 8,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "لا تعد الزوجة ناشزاً في حالات معينة، اذكرها.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-009",
+      "id": 9,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هو الحكم القانوني في حالة اختفاء الزوج وتركه زوجته بلا نفقة؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-PERSONAL-STATUS-010",
+      "id": 10,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي شروط صحة الوصية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    }
+  ]
+}
