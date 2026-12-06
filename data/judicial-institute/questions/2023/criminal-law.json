@@ -51,13 +51,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "رابعا: قانون العقوبات (الدورة 47 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -99,13 +95,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "رابعا: قانون العقوبات (الدورة 48 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -171,13 +163,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "ثانياً: قانون العقوبات (الدورة 49 - دورة الادعاء العام). كلمة (الغرق) في 1-ج ونص 4-أ (يعد في حكم السرقة.......) نُقلا كما وردا في الأصل."
+        "answerVerified": false
       }
     }
   ]
