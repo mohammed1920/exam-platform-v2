@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 13:19:04",
+  "generated_at": "2026-12-06 13:26:02",
   "items": [
     {
       "question_id": 611,
@@ -410,6 +410,56 @@
       "book_id": "law__ofreal_rights",
       "chapter": 1,
       "question_uid": "q_ebabd651d7da1da72770"
+    },
+    {
+      "question_id": 78,
+      "field": "option_0",
+      "flagged_word": "لالبد",
+      "original": "ان تدوم الملكية لالبد",
+      "corrected": "ان تدوم الملكية للابد",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_2ffdde65a4f53eb6617f"
+    },
+    {
+      "question_id": 78,
+      "field": "option_3",
+      "flagged_word": "ال",
+      "original": "ال يبقى الحق وان كان محله باقيا",
+      "corrected": "لا يبقى الحق وان كان محله باقيا",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_2ffdde65a4f53eb6617f"
+    },
+    {
+      "question_id": 79,
+      "field": "question",
+      "flagged_word": "ال",
+      "original": "ان الملكية ال تسقط بالتقادم ولا تزول بعدم الاستعمال النها",
+      "corrected": "ان الملكية لا تسقط بالتقادم ولا تزول بعدم الاستعمال النها",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_dbd466bbb2d6c547014c"
+    },
+    {
+      "question_id": 79,
+      "field": "question",
+      "flagged_word": "النها",
+      "original": "ان الملكية ال تسقط بالتقادم ولا تزول بعدم الاستعمال النها",
+      "corrected": "ان الملكية ال تسقط بالتقادم ولا تزول بعدم الاستعمال لانها",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_dbd466bbb2d6c547014c"
+    },
+    {
+      "question_id": 80,
+      "field": "option_1",
+      "flagged_word": "ال",
+      "original": "ال يسقط بالتقادم",
+      "corrected": "لا يسقط بالتقادم",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_403536f59239cf2da42f"
     }
   ],
   "reports": {
