@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 13:07:50",
+  "generated_at": "2026-12-06 13:15:06",
   "items": [
     {
       "question_id": 611,
@@ -340,6 +340,46 @@
       "book_id": "law__ofreal_rights",
       "chapter": 1,
       "question_uid": "q_1a4d9675a0a5bc481581"
+    },
+    {
+      "question_id": 60,
+      "field": "question",
+      "flagged_word": "ألنه ال",
+      "original": "الاستهلاك المادي هو استهلاك ..... ألنه ال يتحقق إلا بهلاك مادة الشيء .",
+      "corrected": "الاستهلاك المادي هو استهلاك ..... لأنه لا يتحقق إلا بهلاك مادة الشيء .",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_ea8d5e5d214cbb1f8ae9"
+    },
+    {
+      "question_id": 60,
+      "field": "option_4",
+      "flagged_word": "ال",
+      "original": "ال احد مما ذكر",
+      "corrected": "لا احد مما ذكر",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_ea8d5e5d214cbb1f8ae9"
+    },
+    {
+      "question_id": 61,
+      "field": "question",
+      "flagged_word": "األشياء",
+      "original": ".......تعتبر من األشياء غير القابلة للاستهلاك",
+      "corrected": ".......تعتبر من الأشياء غير القابلة للاستهلاك",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_a81c0169a96def5f7824"
+    },
+    {
+      "question_id": 62,
+      "field": "question",
+      "flagged_word": "األشياء",
+      "original": "........... من األشياء غير القابلة للاستهلاك",
+      "corrected": "........... من الأشياء غير القابلة للاستهلاك",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_f7649034b5985b15cbd9"
     }
   ],
   "reports": {
