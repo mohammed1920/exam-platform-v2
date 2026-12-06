@@ -39,13 +39,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "كلمة (الاسئلة) في الفقرة 1 غير واضحة بسبب العلامة المائية وقد تكون (الامثلة)."
+        "answerVerified": false
       }
     }
   ]
