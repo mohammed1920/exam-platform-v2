@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "subjectId": "criminal-procedure",
+  "subjectName": "أصول المحاكمات الجزائية",
+  "questions": [
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-001",
+      "id": 1,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما إجراءات تنفيذ حكم الإعدام؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-002",
+      "id": 2,
+      "type": "essay",
+      "track": "judges",
+      "text": "متى يحق لأي شخص القبض على المتهم بدون أمر قبض؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-003",
+      "id": 3,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما الحكم إذا تبين للمحكمة من تقرير اللجنة الطبية وجود عاهة بعقله...؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": "النص يتضمن نقاط حذف كما ورد في الملف المرفق، ويحتاج مراجعة نسخة الامتحان الأصلية."
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-004",
+      "id": 4,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما حكم قيام دولة تطلب من العراق القيام بالاستماع إلى شاهد؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-005",
+      "id": 5,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما أثر وفاة المحكوم عليه في الدعوى الجزائية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-006",
+      "id": 6,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما الحكم إذا حكم على زوجين بعقوبة سالبة للحرية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-007",
+      "id": 7,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما إجراءات تنفيذ عقوبة سالبة للحرية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-008",
+      "id": 8,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما إجراءات الحجز الاحتياطي قبل تقديم الشكوى؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-009",
+      "id": 9,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما إجراءات عرض العفو على المتهم؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-010",
+      "id": 10,
+      "type": "essay",
+      "track": "judges",
+      "text": "متى يكون المسؤول في مركز الشرطة سلطة تحقيق؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-011",
+      "id": 11,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "وضح الفرق بين:",
+      "parts": [
+        {
+          "label": "أ",
+          "text": "التمييز والتدخل التمييزي في الأحكام والقرارات."
+        },
+        {
+          "label": "ب",
+          "text": "الطعن التمييزي المقدم من الادعاء العام والمتهم، والمقدم من المشتكي والمدعي المدني والمسؤول مدنياً."
+        }
+      ],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-012",
+      "id": 12,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "متى تقرر المحكمة الجزائية:",
+      "parts": [
+        {
+          "label": "أ",
+          "text": "رفض الشكوى."
+        },
+        {
+          "label": "ب",
+          "text": "الإفراج عن المتهم قبل توجيه التهمة."
+        },
+        {
+          "label": "ج",
+          "text": "توجيه تهمة للمتهم."
+        },
+        {
+          "label": "د",
+          "text": "أثر اعتراف المتهم بالتهمة الموجهة إليه على إجراءات المحكمة."
+        }
+      ],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-013",
+      "id": 13,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "",
+      "parts": [
+        {
+          "label": "أ",
+          "text": "متى يفصل قاضي التحقيق في الجرائم من دون إحالتها على المحكمة المختصة؟"
+        },
+        {
+          "label": "ب",
+          "text": "متى يحصل التفتيش من دون أمر صادر من محكمة مختصة؟"
+        },
+        {
+          "label": "ج",
+          "text": "يجوز للقاضي الذي يصدر أمر القبض أن يدون فيه وجوب إطلاق سراح المقبوض عليه في حالات معينة، اذكرها."
+        }
+      ],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-014",
+      "id": 14,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي الآثار المترتبة على اعتبار الحكم الغيابي بمنزلة الحكم الوجاهي؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-PROCEDURE-015",
+      "id": 15,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي القرارات التي لا يجوز معها الاستمرار بالإجراءات ضد المتهم وتلك التي يجوز معها الاستمرار بالإجراءات ضده؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    }
+  ]
+}
