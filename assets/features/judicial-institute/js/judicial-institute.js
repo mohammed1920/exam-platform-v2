@@ -109,7 +109,7 @@
   function questionCard(q,index){
     const uid=String(q.uid||q.id||''), saved=uid&&savedIds().includes(uid), number=q.id==null?index+1:q.id;
     const verificationBadge=q.verification?.textVerified===false?'<span class="ji-verification-status" title="لم يتم تدقيق نص السؤال بعد">بحاجة إلى تدقيق</span>':'';
-    const text=q.text||q.question||'', answer=q.answer, hasAnswer=answer!==undefined&&answer!==null&&String(answer).trim()!=='';
+    const text=q.text||q.question||'';
     const options=Array.isArray(q.options)&&q.options.length?'<ol class="ji-options">'+q.options.map(o=>'<li>'+esc(typeof o==='string'?o:o.text||'')+'</li>').join('')+'</ol>':'';
     const parts=Array.isArray(q.parts)&&q.parts.length?'<div class="ji-question-parts">'+q.parts.map(p=>'<div class="ji-question-part"><strong>'+esc(p.label||'')+'</strong><p>'+esc(p.text||'')+'</p></div>').join('')+'</div>':'';
     let source='';
@@ -210,8 +210,7 @@
         const pageSize=100,records=[];
         let lastDocument=null;
         while(true){
-          let query=collection.where('published','==',true).where('subjectId','==',subjectId)
-            .orderBy(firebase.firestore.FieldPath.documentId()).limit(pageSize);
+          let query=collection.where('published','==',true).where('subjectId','==',subjectId).limit(pageSize);
           if(lastDocument)query=query.startAfter(lastDocument);
           const snapshot=await query.get();
           if(snapshot.empty)break;
