@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "subjectId": "criminal-law",
+  "subjectName": "قانون العقوبات",
+  "questions": [
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-001",
+      "id": 1,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما الغرامة والغرامة النسبية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-002",
+      "id": 2,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما عقوبة عدم تنفيذ التدابير الاحترازية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-003",
+      "id": 3,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما حالات فرض تدبير مراقبة الشرطة؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-004",
+      "id": 4,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما سبق الإصرار وكيفية تحققه؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-005",
+      "id": 5,
+      "type": "essay",
+      "track": "judges",
+      "text": "متى يحق للمحكمة فرض عقوبة التدابير؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-006",
+      "id": 6,
+      "type": "essay",
+      "track": "judges",
+      "text": "متى يحق للمحكوم عليه طلب من المحكمة الإعفاء أو تخفيف عقوبة التدابير؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-007",
+      "id": 7,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما حكم تناول المواد المسكرة وما أثرها على الحكم؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-008",
+      "id": 8,
+      "type": "essay",
+      "track": "judges",
+      "text": "متى لا يطبق القانون في الماضي؟ وما هي الاستثناءات؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-009",
+      "id": 9,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما حكم ارتكاب جريمة عن طريق وسائل العلانية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-010",
+      "id": 10,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "تكون الجريمة عمدية إذا توفر القصد الجرمي لدى الفاعل وتعد عمدية كذلك في حالتين، اذكرهما.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-011",
+      "id": 11,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "حق الدفاع الشرعي عن المال لا يبيح القتل عمداً، إلا إذا أريد به دفع أمور معينة، اذكرها.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-012",
+      "id": 12,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "متى يعفى من العقوبات المقررة قانوناً مرتكب جريمة الاتفاق الجنائي؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-013",
+      "id": 13,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "لا يعتد بالحكم الأجنبي في تطبيق أحكام العود إلا في حالات معينة، ما هي هذه الحالات، وما هي العقوبات التي تحكم بها المحكمة في حالة العود.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-014",
+      "id": 14,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي وسائل العلانية التي نص عليها قانون العقوبات؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-015",
+      "id": 15,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هو الحكم الذي أورده قانون العقوبات بخصوص عدم الجهل بالقانون؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-016",
+      "id": 16,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي آثار توافر ظروف أو أعذار على المساهمين في ارتكاب الجريمة؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-017",
+      "id": 17,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "ما هي وسائل إثبات سن المسؤولية الجزائية؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-018",
+      "id": 18,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "في حالة عدم دفع الغرامة من المحكوم بها، ما هو الحكم الذي تصدره المحكمة؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CRIMINAL-LAW-019",
+      "id": 19,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "وضح المقصود بالحجز في مأوى علاجي؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    }
+  ]
+}
