@@ -89,8 +89,8 @@ jobs:
             assert.deepStrictEqual(actual, expected, `JSON round-trip mismatch: ${path}`);
           }
 
-          if (totals.notes !== 155 || totals.questionNumber !== 155) {
-            throw new Error(`Unexpected removal totals: verification.notes=${totals.notes}, source.questionNumber=${totals.questionNumber}. Expected 155 of each; stopping before commit.`);
+          if (totals.notes !== 159 || totals.questionNumber !== 159) {
+            throw new Error(`Unexpected removal totals: verification.notes=${totals.notes}, source.questionNumber=${totals.questionNumber}. Expected 159 of each; stopping before commit.`);
           }
 
           for (const path of files) {
