@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 13:15:06",
+  "generated_at": "2026-12-06 13:19:04",
   "items": [
     {
       "question_id": 611,
@@ -380,6 +380,36 @@
       "book_id": "law__ofreal_rights",
       "chapter": 1,
       "question_uid": "q_f7649034b5985b15cbd9"
+    },
+    {
+      "question_id": 65,
+      "field": "option_2",
+      "flagged_word": "اإلعارة",
+      "original": "عقد الإيجار وعقد اإلعارة",
+      "corrected": "عقد الإيجار وعقد الإعارة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_3a3eca242f9257d78425"
+    },
+    {
+      "question_id": 66,
+      "field": "question",
+      "flagged_word": "األشياء",
+      "original": "من الحقوق التي ال ترد إلا على األشياء غير القابلة للاستهلاك",
+      "corrected": "من الحقوق التي ال ترد إلا على الأشياء غير القابلة للاستهلاك",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_ebabd651d7da1da72770"
+    },
+    {
+      "question_id": 66,
+      "field": "option_0",
+      "flagged_word": "اإلعارة",
+      "original": "حق التصرف وحق اإلعارة",
+      "corrected": "حق التصرف وحق الإعارة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_ebabd651d7da1da72770"
     }
   ],
   "reports": {
