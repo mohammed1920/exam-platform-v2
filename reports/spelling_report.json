@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 13:07:18",
+  "generated_at": "2026-12-06 13:07:50",
   "items": [
     {
       "question_id": 611,
@@ -280,6 +280,66 @@
       "book_id": "law__ofreal_rights",
       "chapter": 1,
       "question_uid": "q_9c1991eddf95d7cb6ebb"
+    },
+    {
+      "question_id": 49,
+      "field": "question",
+      "flagged_word": "األشياء",
+      "original": "تكون األشياء القيمية معينة بـ",
+      "corrected": "تكون الأشياء القيمية معينة بـ",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_17dda497f90373c2c7b2"
+    },
+    {
+      "question_id": 51,
+      "field": "question",
+      "flagged_word": "األشياء",
+      "original": "تظهر أهمية التمييز بين األشياء المثلية والقيمية من حيث",
+      "corrected": "تظهر أهمية التمييز بين الأشياء المثلية والقيمية من حيث",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_f77cad7041f1f2d2ec0f"
+    },
+    {
+      "question_id": 51,
+      "field": "option_1",
+      "flagged_word": "االنعقاد",
+      "original": "االنعقاد",
+      "corrected": "النعقاد",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_f77cad7041f1f2d2ec0f"
+    },
+    {
+      "question_id": 52,
+      "field": "question",
+      "flagged_word": "األموال",
+      "original": "تمتاز األموال العامة بأنها",
+      "corrected": "تمتاز الأموال العامة بأنها",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_edb3c86636aa9f88745f"
+    },
+    {
+      "question_id": 53,
+      "field": "question",
+      "flagged_word": "األموال",
+      "original": "ليس من صفات األموال العامة المخصصة ألغراض النفع العام بالفعل او بمقتضى القانون",
+      "corrected": "ليس من صفات الأموال العامة المخصصة ألغراض النفع العام بالفعل او بمقتضى القانون",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_1a4d9675a0a5bc481581"
+    },
+    {
+      "question_id": 53,
+      "field": "question",
+      "flagged_word": "ألغراض",
+      "original": "ليس من صفات األموال العامة المخصصة ألغراض النفع العام بالفعل او بمقتضى القانون",
+      "corrected": "ليس من صفات األموال العامة المخصصة الأغراض النفع العام بالفعل او بمقتضى القانون",
+      "book_id": "law__ofreal_rights",
+      "chapter": 1,
+      "question_uid": "q_1a4d9675a0a5bc481581"
     }
   ],
   "reports": {
