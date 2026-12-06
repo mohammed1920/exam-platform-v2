@@ -31,13 +31,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": false,
-        "answerVerified": false,
-        "notes": "العلامة المائية تحجب بعض الكلمات في الفرعين (أ) و(ب) وقد تحتاج مطابقة مع أصل أوضح: كلمة (العقد) في (أ)، وعبارة (اذا طلب الحكم بالزامه بتتبع معارضته) في (ب)."
+        "answerVerified": false
       }
     }
   ]
