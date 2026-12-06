@@ -776,6 +776,46 @@
           "questionCount": 1
         }
       ]
+    },
+    {
+      "year": 2026,
+      "subjects": [
+        {
+          "subjectId": "civil-law",
+          "path": "questions/2026/civil-law.json",
+          "questionCount": 16
+        },
+        {
+          "subjectId": "civil-procedure",
+          "path": "questions/2026/civil-procedure.json",
+          "questionCount": 7
+        },
+        {
+          "subjectId": "personal-status",
+          "path": "questions/2026/personal-status.json",
+          "questionCount": 10
+        },
+        {
+          "subjectId": "criminal-law",
+          "path": "questions/2026/criminal-law.json",
+          "questionCount": 19
+        },
+        {
+          "subjectId": "criminal-procedure",
+          "path": "questions/2026/criminal-procedure.json",
+          "questionCount": 15
+        },
+        {
+          "subjectId": "public-prosecution",
+          "path": "questions/2026/public-prosecution.json",
+          "questionCount": 2
+        },
+        {
+          "subjectId": "juvenile-law",
+          "path": "questions/2026/juvenile-law.json",
+          "questionCount": 4
+        }
+      ]
     }
   ]
 }
