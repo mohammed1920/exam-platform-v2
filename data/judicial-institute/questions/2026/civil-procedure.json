@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "subjectId": "civil-procedure",
+  "subjectName": "المرافعات المدنية",
+  "questions": [
+    {
+      "uid": "JI-2026-CIVIL-PROCEDURE-001",
+      "id": 1,
+      "type": "essay",
+      "track": "judges",
+      "text": "تكلم عن أحكام الحجز الاحتياطي بعد صدور الحكم.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CIVIL-PROCEDURE-002",
+      "id": 2,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما شروط دعوى اعتراض الغير؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CIVIL-PROCEDURE-003",
+      "id": 3,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما شروط المدعى عليه والاستثناءات عليه؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CIVIL-PROCEDURE-004",
+      "id": 4,
+      "type": "essay",
+      "track": "judges",
+      "text": "تكلم عن إبطال قرار المحكمين من قبل المحكمة.",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CIVIL-PROCEDURE-005",
+      "id": 5,
+      "type": "essay",
+      "track": "judges",
+      "text": "لا يستفاد من الطعن إلا من طعنه؟ ما هي الاستثناءات على هذا المبدأ؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CIVIL-PROCEDURE-006",
+      "id": 6,
+      "type": "essay",
+      "track": "judges",
+      "text": "ما هي القرارات الإعدادية التي استثناها المشرع في التمييز قبل القرار النهائي للدعوى؟",
+      "parts": [],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    },
+    {
+      "uid": "JI-2026-CIVIL-PROCEDURE-007",
+      "id": 7,
+      "type": "essay",
+      "track": "public-prosecution",
+      "text": "تكلم عن كل مما يأتي بإيجاز غير مخل:",
+      "parts": [
+        {
+          "label": "1",
+          "text": "تأثير طرق الطعن على تنفيذ الأحكام."
+        },
+        {
+          "label": "2",
+          "text": "المقصود بالنفاذ المعجل وحالاته."
+        },
+        {
+          "label": "3",
+          "text": "الدفع بعدم اختصاص المحكمة، أنواعه وإجراءاته."
+        },
+        {
+          "label": "4",
+          "text": "الحالات التي لا يجوز للقاضي معها نظر الدعوى، والأثر المترتب على مخالفته لذلك."
+        },
+        {
+          "label": "5",
+          "text": "الاختصاص المكاني لمحكمة الأحوال الشخصية."
+        }
+      ],
+      "options": [],
+      "answer": "",
+      "explanation": "",
+      "legalReferences": [],
+      "verification": {
+        "textVerified": false,
+        "answerVerified": false,
+        "notes": ""
+      }
+    }
+  ]
+}
