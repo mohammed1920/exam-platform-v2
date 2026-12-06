@@ -35,13 +35,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثالثا: قانون الاحوال الشخصية (الدورة 47 - دورة القضاة)."
+        "answerVerified": false
       }
     },
     {
@@ -75,13 +71,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "ثانيا: قانون الاحوال الشخصية (الدورة 48 - دورة القضاة). رقم القانون (88) نُقل كما ورد في الورقة."
+        "answerVerified": false
       }
     },
     {
@@ -103,13 +95,9 @@
       "answer": "",
       "explanation": "",
       "legalReferences": [],
-      "source": {
-        "questionNumber": 1
-      },
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": "خامساً: قانون الاحوال الشخصية (الدورة 49 - دورة الادعاء العام)."
+        "answerVerified": false
       }
     }
   ]
