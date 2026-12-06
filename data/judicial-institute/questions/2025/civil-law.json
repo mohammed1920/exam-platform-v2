@@ -37,8 +37,7 @@
       "legalReferences": [],
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": ""
+        "answerVerified": false
       }
     },
     {
@@ -74,8 +73,7 @@
       "legalReferences": [],
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": ""
+        "answerVerified": false
       }
     },
     {
@@ -90,8 +88,7 @@
       "legalReferences": [],
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": ""
+        "answerVerified": false
       }
     },
     {
@@ -106,8 +103,7 @@
       "legalReferences": [],
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": ""
+        "answerVerified": false
       }
     },
     {
@@ -122,8 +118,7 @@
       "legalReferences": [],
       "verification": {
         "textVerified": true,
-        "answerVerified": false,
-        "notes": ""
+        "answerVerified": false
       }
     }
   ]
