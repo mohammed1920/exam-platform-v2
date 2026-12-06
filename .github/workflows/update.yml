@@ -45,7 +45,7 @@ jobs:
           node scripts/validate-static-project.mjs
           python3 validate_project.py
 
-      - name: Build public site only
+      - name: Build public site and publish static legal data
         run: |
           bash scripts/build-pages-bundle.sh dist
 
