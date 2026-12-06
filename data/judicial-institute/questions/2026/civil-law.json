@@ -8,9 +8,13 @@
       "uid": "JI-2026-CIVIL-LAW-001",
       "id": 1,
       "type": "essay",
-      "track": "judges",
-      "text": "ما حكم تصرف الغاصب بالمال المغصوب؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما حكم تصرف الغاصب بالمال المغصوب؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -18,16 +22,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-002",
       "id": 2,
       "type": "essay",
-      "track": "judges",
-      "text": "ما حكم المدفوع له سيئ النية؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما حكم المدفوع له سيئ النية؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -35,16 +43,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-003",
       "id": 3,
       "type": "essay",
-      "track": "judges",
-      "text": "ما حكم التعاقد لمصلحة الغير؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما حكم التعاقد لمصلحة الغير؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -52,16 +64,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-004",
       "id": 4,
       "type": "essay",
-      "track": "judges",
-      "text": "ما حكم استغلال طيش المتعاقد؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما حكم استغلال طيش المتعاقد؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -69,16 +85,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-005",
       "id": 5,
       "type": "essay",
-      "track": "judges",
-      "text": "ما حكم انهدام البناء ومسؤوليته؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما حكم انهدام البناء ومسؤوليته؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -86,16 +106,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-006",
       "id": 6,
       "type": "essay",
-      "track": "judges",
-      "text": "ما سلطة المحكمة في تقدير التعويض؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما سلطة المحكمة في تقدير التعويض؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -103,16 +127,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-007",
       "id": 7,
       "type": "essay",
-      "track": "judges",
-      "text": "تكلم عن صورية العقد؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "تكلم عن صورية العقد؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -120,16 +148,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-008",
       "id": 8,
       "type": "essay",
-      "track": "judges",
-      "text": "ما حكم استحالة التنفيذ إذا كان المال عيناً؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما حكم استحالة التنفيذ إذا كان المال عيناً؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -137,16 +169,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-009",
       "id": 9,
       "type": "essay",
-      "track": "judges",
-      "text": "ما حكم هلاك المبيع المعقود عليه في المعاوضات؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما حكم هلاك المبيع المعقود عليه في المعاوضات؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -154,16 +190,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-010",
       "id": 10,
       "type": "essay",
-      "track": "judges",
-      "text": "ما أثر العقد؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - قضاة",
+          "text": "ما أثر العقد؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -171,16 +211,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة قضاة)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-011",
       "id": 11,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "متى يقاضى الأجنبي أمام المحاكم العراقية؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "متى يقاضى الأجنبي أمام المحاكم العراقية؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -188,30 +232,29 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-012",
       "id": 12,
       "type": "essay",
-      "track": "public-prosecution",
       "text": "ما هو القانون الواجب التطبيق في الأحوال الآتية:",
       "parts": [
         {
-          "label": "أ",
+          "label": "أ - ادعاء عام",
           "text": "تكييف العلاقات."
         },
         {
-          "label": "ب",
+          "label": "ب - ادعاء عام",
           "text": "الأهلية."
         },
         {
-          "label": "ج",
+          "label": "ج - ادعاء عام",
           "text": "قضايا الميراث."
         },
         {
-          "label": "د",
+          "label": "د - ادعاء عام",
           "text": "الأشخاص الذين لا تعرف لهم جنسية أو متعددو الجنسية."
         }
       ],
@@ -222,16 +265,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-013",
       "id": 13,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "وضح أثر العقوبة الجزائية على التعويض المدني والمسؤولية المدنية، وكيف تقدر المحكمة التعويض المستحق في نطاق هذه المسؤولية.",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "وضح أثر العقوبة الجزائية على التعويض المدني والمسؤولية المدنية، وكيف تقدر المحكمة التعويض المستحق في نطاق هذه المسؤولية."
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -239,16 +286,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-014",
       "id": 14,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "كيف عالج القانون المدني العراقي مسؤولية الصغير في تعويض الضرر الذي يحدثه بالغير؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "كيف عالج القانون المدني العراقي مسؤولية الصغير في تعويض الضرر الذي يحدثه بالغير؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -256,16 +307,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-015",
       "id": 15,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "المدفوع دون وجه حق وقضاء دين الغير من صور الكسب دون سبب، ما هي الصور الأخرى التي حددها القانون؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "المدفوع دون وجه حق وقضاء دين الغير من صور الكسب دون سبب، ما هي الصور الأخرى التي حددها القانون؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -273,16 +328,20 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة ادعاء عام)."
       }
     },
     {
       "uid": "JI-2026-CIVIL-LAW-016",
       "id": 16,
       "type": "essay",
-      "track": "public-prosecution",
-      "text": "ما هو حكم القانون في حالة تعدد المسؤولين عن العمل غير المشروع؟",
-      "parts": [],
+      "text": "",
+      "parts": [
+        {
+          "label": "1 - ادعاء عام",
+          "text": "ما هو حكم القانون في حالة تعدد المسؤولين عن العمل غير المشروع؟"
+        }
+      ],
       "options": [],
       "answer": "",
       "explanation": "",
@@ -290,7 +349,7 @@
       "verification": {
         "textVerified": false,
         "answerVerified": false,
-        "notes": ""
+        "notes": "القانون المدني (دورة ادعاء عام)."
       }
     }
   ]
