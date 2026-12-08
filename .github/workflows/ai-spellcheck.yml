@@ -8,7 +8,7 @@ on:
       - 'requirements.txt'
       - '.github/workflows/ai-spellcheck.yml'
   schedule:
-    # فحص متدرج كل 3 ساعات بتوقيت UTC؛ كل تشغيل يعالج 20 سؤالاً.
+    # فحص متدرج كل 3 ساعات بتوقيت UTC؛ حجم الدفعة الافتراضي 8 أسئلة.
     - cron: '0 */3 * * *'
   workflow_dispatch:
     inputs:
