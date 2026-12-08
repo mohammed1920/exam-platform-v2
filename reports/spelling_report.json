@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 07:38:02",
+  "generated_at": "2026-12-08 21:06:37",
   "items": [
     {
       "question_id": 910,
@@ -100,6 +100,16 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_c8421a3ac36be6742500"
+    },
+    {
+      "question_id": 917,
+      "field": "option_2",
+      "flagged_word": "ال",
+      "original": "ال يصح أن يكون رهن حيازي",
+      "corrected": "لا يصح أن يكون رهن حيازي",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_c1c0e68e77b1af3b8a87"
     }
   ],
   "reports": {
