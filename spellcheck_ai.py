@@ -2,7 +2,9 @@ import argparse
 import datetime
 import json
 import os
+import random
 import tempfile
+import time
 
 from google import genai
 from groq import Groq
@@ -19,43 +21,94 @@ REPORT_FILE = os.path.join("reports", "spelling_report.json")
 BATCH_SIZE = max(1, int(os.getenv("SPELLCHECK_BATCH_SIZE", "8")))
 
 
+def _is_retryable_error(exc):
+    """Return whether a provider failure is likely to recover on retry."""
+    message = str(exc).lower()
+    permanent_markers = (
+        "unauthorized", "invalid api key", "permission denied",
+        "model not found", "not found", "bad request", "400",
+        "401", "403", "404",
+    )
+    if any(marker in message for marker in permanent_markers):
+        return False
+    transient_markers = (
+        "429", "503", "502", "500", "504", "unavailable",
+        "resource_exhausted", "rate limit", "timeout", "timed out",
+        "temporarily", "connection", "overloaded", "internal",
+    )
+    return any(marker in message for marker in transient_markers)
+
+
+def _retry_provider(provider_name, operation, attempts=3):
+    """Retry transient provider failures with bounded exponential backoff."""
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            content = operation()
+            if isinstance(content, str) and content.strip():
+                return content
+            last_error = RuntimeError("استجابة فارغة من الخدمة")
+        except Exception as exc:
+            last_error = exc
+            if not _is_retryable_error(exc):
+                print(f"⚠️ خطأ غير قابل لإعادة المحاولة من {provider_name}: {exc}", flush=True)
+                break
+
+        if attempt + 1 < attempts:
+            delay = min(2 ** (attempt + 1), 12) + random.uniform(0, 0.75)
+            print(
+                f"⏳ {provider_name}: المحاولة {attempt + 1} لم تنجح؛ "
+                f"إعادة المحاولة بعد {delay:.1f} ثانية.",
+                flush=True,
+            )
+            time.sleep(delay)
+
+    raise RuntimeError(f"{provider_name}: {last_error}") from last_error
+
+
 def analyze_with_ai(prompt):
-    """Try Gemini first, then Groq. Never report success without a response."""
+    """Try providers sequentially; retry transient and empty responses safely."""
     failures = []
 
     if GEMINI_KEY:
         try:
-            client = genai.Client(api_key=GEMINI_KEY)
-            response = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt,
-            )
-            if response and response.text and response.text.strip():
-                print(f"✅ تمت الاستجابة من Gemini ({GEMINI_MODEL}).", flush=True)
-                return response.text
-            failures.append(f"Gemini ({GEMINI_MODEL}): استجابة فارغة")
+            def call_gemini():
+                client = genai.Client(api_key=GEMINI_KEY)
+                response = client.models.generate_content(
+                    model=GEMINI_MODEL,
+                    contents=prompt,
+                    config={"http_options": {"timeout": 45000}},
+                )
+                return response.text if response else None
+
+            result = _retry_provider(f"Gemini ({GEMINI_MODEL})", call_gemini)
+            print(f"✅ تمت الاستجابة من Gemini ({GEMINI_MODEL}).", flush=True)
+            return result
         except Exception as exc:
-            failures.append(f"Gemini ({GEMINI_MODEL}): {exc}")
-            print(f"⚠️ تعذر استخدام Gemini: {exc}. سيتم التحويل إلى Groq...", flush=True)
+            failures.append(str(exc))
+            print(f"⚠️ تعذر استخدام Gemini بعد المحاولات المتاحة: {exc}. سيتم التحويل إلى Groq.", flush=True)
     else:
         failures.append("GEMINI_API_KEY غير مضبوط")
 
     if GROQ_KEY:
         try:
-            client = Groq(api_key=GROQ_KEY)
-            completion = client.chat.completions.create(
-                model=GROQ_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.1,
-            )
-            content = completion.choices[0].message.content
-            if content and content.strip():
-                print(f"✅ تمت الاستجابة من Groq ({GROQ_MODEL}).", flush=True)
-                return content
-            failures.append(f"Groq ({GROQ_MODEL}): استجابة فارغة")
+            def call_groq():
+                client = Groq(api_key=GROQ_KEY, timeout=45.0, max_retries=0)
+                completion = client.chat.completions.create(
+                    model=GROQ_MODEL,
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.1,
+                )
+                if not completion.choices:
+                    return None
+                return completion.choices[0].message.content
+
+            result = _retry_provider(f"Groq ({GROQ_MODEL})", call_groq)
+            print(f"✅ تمت الاستجابة من Groq ({GROQ_MODEL}).", flush=True)
+            return result
         except Exception as exc:
-            failures.append(f"Groq ({GROQ_MODEL}): {exc}")
-            print(f"❌ تعذر استخدام Groq: {exc}", flush=True)
+            failures.append(str(exc))
+            print(f"❌ تعذر استخدام Groq بعد المحاولات المتاحة: {exc}", flush=True)
     else:
         failures.append("GROQ_API_KEY غير مضبوط")
 
