@@ -8,14 +8,14 @@ on:
       - 'requirements.txt'
       - '.github/workflows/ai-spellcheck.yml'
   schedule:
-    # فحص متدرج كل 3 ساعات بتوقيت UTC؛ حجم الدفعة الافتراضي 8 أسئلة.
+    # فحص متدرج كل 3 ساعات بتوقيت UTC؛ حجم الدفعة الافتراضي 5 أسئلة.
     - cron: '0 */3 * * *'
   workflow_dispatch:
     inputs:
       batch_size:
         description: 'عدد الأسئلة في التشغيل الواحد'
         required: false
-        default: '8'
+        default: '5'
         type: string
 
 concurrency:
@@ -62,7 +62,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-          SPELLCHECK_BATCH_SIZE: ${{ github.event.inputs.batch_size || '8' }}
+          SPELLCHECK_BATCH_SIZE: ${{ github.event.inputs.batch_size || '5' }}
         run: |
           set -euo pipefail
           python3 spellcheck_ai.py --repo-root . --batch-size "$SPELLCHECK_BATCH_SIZE"
