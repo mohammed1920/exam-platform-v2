@@ -73,11 +73,13 @@ def analyze_with_ai(prompt):
     if GEMINI_KEY:
         try:
             def call_gemini():
-                client = genai.Client(api_key=GEMINI_KEY)
+                client = genai.Client(
+                    api_key=GEMINI_KEY,
+                    http_options={"timeout": 45000},
+                )
                 response = client.models.generate_content(
                     model=GEMINI_MODEL,
                     contents=prompt,
-                    config={"http_options": {"timeout": 45000}},
                 )
                 return response.text if response else None
 
