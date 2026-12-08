@@ -1,6 +1,107 @@
 {
-  "generated_at": "2026-12-08 07:33:02",
-  "items": [],
+  "generated_at": "2026-12-08 07:38:02",
+  "items": [
+    {
+      "question_id": 910,
+      "field": "question",
+      "flagged_word": "األشياء",
+      "original": "تنتقل حيازة األشياء المادية الموجودة في يد الراهن رهنا حيازيا الى المرتهن بـ",
+      "corrected": "تنتقل حيازة الأشياء المادية الموجودة في يد الراهن رهنا حيازيا الى المرتهن بـ",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_652e9a9a9af17cc9505f"
+    },
+    {
+      "question_id": 911,
+      "field": "question",
+      "flagged_word": "المر ه ون",
+      "original": "تنتقل حيازة العقار المر ه ون رهنا حيازيا الى المرتهن بـ",
+      "corrected": "تنتقل حيازة العقار المرهون رهنا حيازيا الى المرتهن بـ",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_2a682c9bdb0da00cef32"
+    },
+    {
+      "question_id": 911,
+      "field": "option_2",
+      "flagged_word": "سند الع",
+      "original": "تسليم سند الع",
+      "corrected": "تسليم سند العقار",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_2a682c9bdb0da00cef32"
+    },
+    {
+      "question_id": 911,
+      "field": "option_3",
+      "flagged_word": "ار ق",
+      "original": "ار ق",
+      "corrected": "العقار",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_2a682c9bdb0da00cef32"
+    },
+    {
+      "question_id": 911,
+      "field": "option_4",
+      "flagged_word": "بينالمرهون",
+      "original": "التخلية بينالمرهون والمرتهن",
+      "corrected": "التخلية بين المرهون والمرتهن",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_2a682c9bdb0da00cef32"
+    },
+    {
+      "question_id": 913,
+      "field": "question",
+      "flagged_word": "الي",
+      "original": "اذا عاد المرهون الى المرتهن الي سبب كان فأنه للمرتهن",
+      "corrected": "اذا عاد المرهون الى المرتهن الذي سبب كان فأنه للمرتهن",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_0b543b952dd17ef75a8b"
+    },
+    {
+      "question_id": 913,
+      "field": "option_1",
+      "flagged_word": "ال يحق",
+      "original": "ال يحق له استرداد المرهون",
+      "corrected": "لا يحق له استرداد المرهون",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_0b543b952dd17ef75a8b"
+    },
+    {
+      "question_id": 913,
+      "field": "option_2",
+      "flagged_word": "الذي",
+      "original": "استرداد المرهون خاليا من الحقوق الذي ترتبت عليه في المدة قبل استرداده",
+      "corrected": "استرداد المرهون خاليا من الحقوق التي ترتبت عليه في المدة قبل استرداده",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_0b543b952dd17ef75a8b"
+    },
+    {
+      "question_id": 913,
+      "field": "option_3",
+      "flagged_word": "الذي",
+      "original": "استرداد المرهون مع احترام الحقوق الذي ترتبت عليه في المدة قبل استرداده",
+      "corrected": "استرداد المرهون مع احترام الحقوق التي ترتبت عليه في المدة قبل استرداده",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_0b543b952dd17ef75a8b"
+    },
+    {
+      "question_id": 914,
+      "field": "question",
+      "flagged_word": "الع د ل",
+      "original": "لقد استثنى القانون من قاعدة انتقال الحيازة إلى المرتهن أو الع د ل حالة",
+      "corrected": "لقد استثنى القانون من قاعدة انتقال الحيازة إلى المرتهن أو العدل حالة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_c8421a3ac36be6742500"
+    }
+  ],
   "reports": {
     "law_general_penalties": {
       "chapter_3.json": [
