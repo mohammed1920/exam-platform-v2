@@ -34,7 +34,7 @@ def _is_retryable_error(exc):
     transient_markers = (
         "429", "503", "502", "500", "504", "unavailable",
         "resource_exhausted", "rate limit", "timeout", "timed out",
-        "temporarily", "connection", "overloaded", "internal",
+        "temporarily", "connection", "overloaded", "internal", "استجابة فارغة",
     )
     return any(marker in message for marker in transient_markers)
 
