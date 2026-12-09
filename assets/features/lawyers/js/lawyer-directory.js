@@ -393,48 +393,72 @@
     return profilesRequest;
   }
 
+  let activeLawyerId = null;
+  function safeLawyerImageUrl(value) {
+    const raw=String(value||'').trim(); if(!raw)return '';
+    try { const url=new URL(raw,window.location.href); return url.protocol==='https:'||url.origin===window.location.origin?url.href:''; } catch(_){return '';}
+  }
+  function lawyerInitials(name) {
+    return String(name||'م').trim().split(/\s+/).filter(Boolean).slice(0,2).map(word=>Array.from(word)[0]||'').join('')||'م';
+  }
+  function renderLawyerCard(profile,index,offset) {
+    const imageUrl=safeLawyerImageUrl(profile.logoUrl), initials=esc(lawyerInitials(profile.name));
+    const location=[profile.governorate,profile.district].filter(Boolean).join(' — ');
+    const specializations=Array.isArray(profile.specializations)?profile.specializations:[];
+    const active=offset===0;
+    return '<article class="lawyer-card '+(active?'is-active':'is-side')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" aria-label="بطاقة '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
+      '<div class="lawyer-card-photo">'+(imageUrl?'<img src="'+esc(imageUrl)+'" alt="صورة أو شعار '+esc(profile.name)+'" loading="'+(active?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">':'')+
+      '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div><span class="lawyer-card-photo-badge"><i class="fas fa-scale-balanced"></i> ميزان</span></div>'+
+      '<div class="lawyer-card-content"><div class="lawyer-card-role">دليل المحامين العراقيين</div><h3>'+esc(profile.name||'المحامي')+'</h3><div class="lawyer-card-meta">'+
+      (location?'<p class="lawyer-card-location"><i class="fas fa-location-dot"></i>'+esc(location)+'</p>':'')+
+      (profile.office?'<p class="lawyer-card-office"><i class="fas fa-building"></i>'+esc(profile.office)+'</p>':'')+
+      (profile.address?'<p class="lawyer-card-address"><i class="fas fa-map-pin"></i>'+esc(profile.address)+'</p>':'')+'</div>'+
+      (specializations.length?'<div class="lawyer-tags lawyer-card-specialty" aria-label="الاختصاصات">'+specializations.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+
+      '<div class="lawyer-card-actions'+(profile.phone?'':' has-no-phone')+'"><a class="lawyer-details-link" href="#" data-lawyer-action="details"><i class="fas fa-folder-open"></i><span>عرض الملف</span></a>'+
+      (profile.phone?'<a class="lawyer-card-call" href="tel:'+esc(profile.phone)+'" data-lawyer-call aria-label="اتصال"><i class="fas fa-phone"></i></a>':'')+
+      (profile.phone&&toWhatsAppNumber(profile.phone)?'<a class="lawyer-card-whatsapp" href="https://wa.me/'+esc(toWhatsAppNumber(profile.phone))+'" target="_blank" rel="noopener noreferrer" data-lawyer-whatsapp aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>':'')+
+      '</div></div></article>';
+  }
   function renderProfiles() {
-    const list = document.getElementById('lawyers-list');
-    if (!list) return;
-    const q = String(document.getElementById('lawyers-search-input')?.value || '').trim().toLowerCase();
-    const rows = profiles.filter(p => {
-      const text = [p.name,p.governorate,p.district,p.office,p.address,(p.specializations||[]).join(' ')].join(' ').toLowerCase();
-      return !q || text.includes(q);
+    const list=document.getElementById('lawyers-list'); if(!list)return;
+    const q=String(document.getElementById('lawyers-search-input')?.value||'').trim().toLowerCase();
+    const rows=profiles.filter(p=>[p.name,p.governorate,p.district,p.office,p.address,(p.specializations||[]).join(' ')].join(' ').toLowerCase().includes(q));
+    if(!rows.length){activeLawyerId=null;list.innerHTML='<div class="lawyers-empty"><i class="fas fa-user-tie"></i><strong>لا توجد نتائج حالياً</strong><span>سيظهر المحامون بعد اعتماد ملفاتهم من الإدارة.</span></div>';return;}
+    let activeIndex=rows.findIndex(p=>p.id===activeLawyerId);if(activeIndex<0)activeIndex=0;activeLawyerId=rows[activeIndex].id;
+    const seen=new Set(),cards=[];
+    [-2,-1,0,1,2].forEach(offset=>{const index=(activeIndex+offset+rows.length)%rows.length;if(seen.has(rows[index].id))return;seen.add(rows[index].id);cards.push(renderLawyerCard(rows[index],index,offset));});
+    list.innerHTML='<div class="lawyer-carousel-viewport" aria-label="استعراض المحامين"><div class="lawyer-carousel-stage">'+cards.join('')+'</div></div>'+
+      '<div class="lawyer-carousel-controls"><button type="button" class="lawyer-carousel-arrow" data-lawyer-prev aria-label="السابق"><i class="fas fa-chevron-right"></i></button>'+
+      '<span class="lawyer-carousel-position" aria-live="polite">'+String(activeIndex+1).padStart(2,'0')+' <span>/</span> '+String(rows.length).padStart(2,'0')+'</span>'+
+      '<button type="button" class="lawyer-carousel-arrow" data-lawyer-next aria-label="التالي"><i class="fas fa-chevron-left"></i></button></div>'+
+      '<p class="lawyer-carousel-hint">اسحب البطاقات أو استخدم الأسهم لاستعراض المحامين</p>';
+    const stage=list.querySelector('.lawyer-carousel-stage'),mobile=window.matchMedia('(max-width: 700px)').matches,shift=stage.clientWidth*(mobile ? .52 : .255);
+    stage.querySelectorAll('[data-lawyer-card]').forEach(card=>{
+      const offset=Number(card.dataset.offset)||0,distance=Math.abs(offset),img=card.querySelector('.lawyer-card-photo img');
+      if(img)img.addEventListener('error',()=>{img.hidden=true;const fallback=card.querySelector('.lawyer-card-photo-fallback');if(fallback)fallback.hidden=false;},{once:true});
+      card.style.zIndex=String(10-distance);card.style.opacity=mobile&&distance>1?'0':distance===0?'1':distance===1?'.82':'.48';
+      card.style.visibility=mobile&&distance>1?'hidden':'visible';
+      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*65)+'px) rotateY('+(offset*-11)+'deg) scale('+(1-distance*.105)+')';
+      if(distance)card.querySelectorAll('.lawyer-card-actions a').forEach(link=>link.tabIndex=-1);
     });
-    if (!rows.length) {
-      list.innerHTML = '<div class="lawyers-empty"><i class="fas fa-user-tie"></i><strong>لا توجد نتائج حالياً</strong><span>سيظهر المحامون بعد اعتماد ملفاتهم من الإدارة.</span></div>';
-      return;
-    }
-    list.innerHTML = rows.map(p => `
-      <article class="lawyer-card" tabindex="0" role="button" data-lawyer-details="${esc(p.id)}" aria-label="عرض تفاصيل ${esc(p.name)}">
-        <div class="lawyer-card-icon" aria-hidden="true"><i class="fas fa-scale-balanced"></i></div>
-        <div class="lawyer-card-main">
-          <h3>${esc(p.name)}</h3>
-          <div class="lawyer-card-meta">
-            <p class="lawyer-card-location"><i class="fas fa-location-dot"></i> ${esc([p.governorate,p.district].filter(Boolean).join(' — ') || 'الموقع غير متوفر')}</p>
-            ${p.office ? '<p class="lawyer-card-office"><i class="fas fa-building"></i> '+esc(p.office)+'</p>' : ''}
-            ${p.address ? '<p class="lawyer-card-address"><i class="fas fa-map-pin"></i> '+esc(p.address)+'</p>' : ''}
-          </div>
-        </div>
-        ${(p.specializations||[]).length ? '<div class="lawyer-tags lawyer-card-specialty" aria-label="الاختصاصات">'+p.specializations.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>' : ''}
-        <div class="lawyer-card-actions${p.phone ? '' : ' has-no-phone'}">
-          <a class="lawyer-details-link" href="#" data-lawyer-action="details" aria-label="عرض ملف ${esc(p.name)}"><i class="fas fa-folder-open" aria-hidden="true"></i><span>عرض الملف</span></a>
-          ${p.phone ? '<a class="lawyer-card-call" href="tel:'+esc(p.phone)+'" data-lawyer-call aria-label="الاتصال بالمحامي" title="اتصال"><i class="fas fa-phone" aria-hidden="true"></i></a>' : ''}
-          ${p.phone && toWhatsAppNumber(p.phone) ? '<a class="lawyer-card-whatsapp" href="https://wa.me/'+esc(toWhatsAppNumber(p.phone))+'" target="_blank" rel="noopener noreferrer" data-lawyer-whatsapp aria-label="مراسلة المحامي عبر واتساب" title="واتساب"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>' : ''}
-        </div>
-      </article>`).join('');
-    list.querySelectorAll('[data-lawyer-details]').forEach(card => {
-      card.addEventListener('click', event => {
-        if (event.target.closest('a[data-lawyer-call], a[data-lawyer-whatsapp], a[data-lawyer-action="details"]')) { if (event.target.closest('a[data-lawyer-action="details"]')) event.preventDefault(); else return; }
-        openLawyerDetails(profiles.find(p => p.id === card.dataset.lawyerDetails));
-      });
-      card.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openLawyerDetails(profiles.find(p => p.id === card.dataset.lawyerDetails));
-        }
-      });
-    });
+    list.onclick=event=>{
+      const prev=event.target.closest('[data-lawyer-prev]'),next=event.target.closest('[data-lawyer-next]');
+      if(prev||next){const current=rows.findIndex(p=>p.id===activeLawyerId);activeLawyerId=rows[(current+(next?1:rows.length-1))%rows.length].id;renderProfiles();return;}
+      if(event.target.closest('a[data-lawyer-call],a[data-lawyer-whatsapp]'))return;
+      const card=event.target.closest('[data-lawyer-card]');if(!card)return;
+      const selected=rows[Number(card.dataset.profileIndex)];if(!selected)return;
+      if(selected.id!==activeLawyerId){activeLawyerId=selected.id;renderProfiles();return;}
+      if(event.target.closest('a[data-lawyer-action="details"]'))event.preventDefault();
+      openLawyerDetails(selected);
+    };
+    list.onkeydown=event=>{
+      if(event.target.closest('input,textarea,select,button,a'))return;
+      if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const current=rows.findIndex(p=>p.id===activeLawyerId);activeLawyerId=rows[(current+(event.key==='ArrowLeft'?1:rows.length-1))%rows.length].id;renderProfiles();}
+      else if(event.key==='Enter'||event.key===' '){const card=event.target.closest('[data-lawyer-card]');if(card&&Number(card.dataset.profileIndex)===activeIndex){event.preventDefault();openLawyerDetails(rows[activeIndex]);}}
+    };
+    let sx=0,sy=0,swiping=false;
+    list.ontouchstart=event=>{if(event.touches.length!==1)return;sx=event.touches[0].clientX;sy=event.touches[0].clientY;swiping=true;};
+    list.ontouchend=event=>{if(!swiping||!event.changedTouches.length)return;swiping=false;const dx=event.changedTouches[0].clientX-sx,dy=event.changedTouches[0].clientY-sy;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;const current=rows.findIndex(p=>p.id===activeLawyerId);activeLawyerId=rows[(current+(dx<0?1:rows.length-1))%rows.length].id;renderProfiles();};
   }
 
   function renderLawyerProfile(profile) {
@@ -443,9 +467,11 @@
     if (!content) return false;
     const location = [profile.governorate, profile.district].filter(Boolean).join(' — ');
     const specializations = Array.isArray(profile.specializations) ? profile.specializations : [];
+    const profileImage = safeLawyerImageUrl(profile.logoUrl);
+    const profilePhoto = profileImage ? '<img src="' + esc(profileImage) + '" alt="صورة أو شعار ' + esc(profile.name || 'المحامي') + '" loading="eager" decoding="async" referrerpolicy="no-referrer">' : '<span aria-hidden="true">' + esc(lawyerInitials(profile.name)) + '</span>';
     content.innerHTML = `
       <div class="lawyer-details-head">
-        <div class="lawyer-details-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="lawyer-details-photo">${profilePhoto}</div>
         <div><span>ملف المحامي</span><h2 id="lawyer-details-title">${esc(profile.name || 'المحامي')}</h2></div>
       </div>
       <div class="lawyer-details-grid">
