@@ -101,6 +101,11 @@
         .catch(() => showNotice('العرائض والطلبات', 'تعذر تحميل القسم. تحقق من الاتصال ثم أعد المحاولة.'));
       return;
     }
+    if (action === 'favorites') {
+      runWithLoading('جارٍ تحميل المفضلة...', () => loadPetitions().then(api => api?.openFavorites?.()))
+        .catch(() => showNotice('المفضلة', 'تعذر تحميل المفضلة. تحقق من الاتصال ثم أعد المحاولة.'));
+      return;
+    }
   }
 
   window.MizanHomeActions = { run };
@@ -201,7 +206,7 @@
         return;
       }
       const script = document.createElement('script');
-      script.src = 'assets/features/petitions/js/petitions.js?v=3.4';
+      script.src = 'assets/features/petitions/js/petitions.js?v=3.5';
       script.dataset.petitionsLoader = '1';
       script.onload = () => resolve(window.petitions);
       script.onerror = () => reject(new Error('تعذر تحميل قسم العرائض والطلبات'));
