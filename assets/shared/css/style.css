@@ -302,6 +302,9 @@ header p{
 footer{
   text-align:center;
 }
+@media(max-width:600px){
+  footer{padding-bottom:var(--mizan-section-content-bottom-safe);}
+}
 .footer-bottom{
   border-top:1px solid var(--border);
   padding-top:20px;
