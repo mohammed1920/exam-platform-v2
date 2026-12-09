@@ -4,6 +4,13 @@
   const state={templates:[],template:null,branded:false,templatesLoaded:false,categories:[],categoriesLoaded:false,categoryTemplates:{},petitionIndex:[],petitionIndexLoaded:false,petitionIndexPromise:null,categoryId:null,mode:'read',editedBody:'',savedBody:'',editedLetterhead:'',savedLetterhead:'',editorSavedHtml:''};
   window.petitions = window.petitions || {};
   const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+  const FAVORITES_STORAGE_KEY='mizan-petition-favorites';
+  function readFavorites(){try{const raw=localStorage.getItem(FAVORITES_STORAGE_KEY);if(!raw)return [];const value=JSON.parse(raw);const ids=Array.isArray(value)?value:(value&&value.version===1&&Array.isArray(value.ids)?value.ids:[]);return [...new Set(ids.filter(id=>typeof id==='string'&&id.trim()))];}catch(error){console.warn('Mizan favorites read failed:',error);return [];}}
+  function writeFavorites(ids){try{localStorage.setItem(FAVORITES_STORAGE_KEY,JSON.stringify({version:1,ids:[...new Set(ids)]}));return true;}catch(error){console.warn('Mizan favorites save failed:',error);return false;}}
+  function isFavorite(uid){return readFavorites().includes(String(uid));}
+  function favoriteButtonHtml(uid){const active=isFavorite(uid);return '<button type="button" class="petition-favorite-toggle'+(active?' is-active':'')+'" data-petition-favorite="'+esc(uid)+'" aria-label="'+(active?'إزالة من المفضلة':'إضافة إلى المفضلة')+'" aria-pressed="'+active+'" title="'+(active?'إزالة من المفضلة':'إضافة إلى المفضلة')+'"><i class="'+(active?'fas':'far')+' fa-star" aria-hidden="true"></i></button>';}
+  function toggleFavorite(uid){const id=String(uid||'');if(!id)return null;const ids=readFavorites();const next=ids.includes(id)?ids.filter(value=>value!==id):[...ids,id];if(!writeFavorites(next)){window.alert('تعذر حفظ المفضلة على هذا الجهاز. تحقق من إعدادات المتصفح.');return null;}return next.includes(id);}
+  function bindFavoriteButtons(root,onChange){root?.querySelectorAll('[data-petition-favorite]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const active=toggleFavorite(button.dataset.petitionFavorite);if(active===null)return;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'إزالة من المفضلة':'إضافة إلى المفضلة');button.title=active?'إزالة من المفضلة':'إضافة إلى المفضلة';button.innerHTML='<i class="'+(active?'fas':'far')+' fa-star" aria-hidden="true"></i>';onChange?.(button.dataset.petitionFavorite,active);}));}
   const dataCache=new Map();
   function dataUrl(path){const base=location.pathname.includes('/exam-platform-v2')?'/exam-platform-v2':'';return base+'/'+path;}
   async function fetchJson(path){if(dataCache.has(path))return dataCache.get(path);const pending=fetch(dataUrl(path),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('تعذر تحميل '+path);return r.json();});dataCache.set(path,pending);try{return await pending;}catch(e){dataCache.delete(path);throw e;}}
@@ -121,6 +128,23 @@
       await loadPetitionIndex();
       renderCategories();
     }catch(e){console.error('Petitions access check failed:',e);renderLoadError('تعذر التحقق من صلاحية الوصول أو تحميل الأقسام. حاول مرة أخرى.');}
+  }
+  async function openFavorites(pushHistory=true){
+    if(pushHistory)window.app.navigateTo('petitions',{parentView:'home',petitionLevel:'favorites'});
+    state.template=null;state.categoryId=null;renderHome();
+    const auth=window.publicAuth;if(!auth?.user){auth?.requireAuth?.(()=>openFavorites(false));return;}
+    try{await auth.whenFirestoreReady?.();const [access]=await Promise.all([loadPetitionAccess(),loadCategories()]);if(!access.enabled){renderAccessGate(access);return;}await loadPetitionIndex();renderFavorites();}
+    catch(error){console.error('Petition favorites access check failed:',error);renderLoadError('تعذر التحقق من صلاحية الوصول أو تحميل المفضلة. حاول مرة أخرى.');}
+  }
+  function renderFavorites(){
+    const root=document.getElementById('petition-browse');if(!root)return;
+    const saved=readFavorites();const available=saved.map(uid=>state.petitionIndex.find(item=>String(item.uid)===uid)).filter(Boolean);
+    if(available.length!==saved.length)writeFavorites(available.map(item=>String(item.uid)));
+    const cards=available.map(item=>{const category=state.categories.find(entry=>entry.id===item.categoryId);return '<div class="petition-template-card-wrap"><button type="button" class="petition-template-card" data-favorite-template="'+esc(item.uid)+'"><div class="petition-template-icon"><i class="'+esc(item.icon||'fas fa-file-signature')+'" aria-hidden="true"></i></div><div><span>'+esc(category?.name||'نموذج قانوني')+'</span><h3>'+esc(item.name||'عريضة قانونية')+'</h3><p>'+esc(item.description||'نموذج قابل للتعبئة والتعديل')+'</p></div><b>فتح العريضة ←</b></button>'+favoriteButtonHtml(item.uid)+'</div>';}).join('');
+    root.innerHTML='<div class="petition-favorites-head"><button type="button" class="back-btn" id="petition-favorites-back"><i class="fas fa-arrow-right"></i> العودة إلى العرائض</button><div><span class="petition-favorites-eyebrow"><i class="fas fa-star" aria-hidden="true"></i> مكتبتك القانونية</span><h2>المفضلة</h2><p>النماذج التي حفظتها على هذا الجهاز.</p></div><span class="petition-favorites-count">'+available.length.toLocaleString('ar-IQ')+' عريضة</span></div><div class="petition-template-grid petition-favorites-grid">'+(cards||'<div class="petition-empty petition-favorites-empty"><i class="far fa-star" aria-hidden="true"></i><strong>لا توجد عرائض محفوظة حتى الآن</strong><span>أضف العرائض التي تحتاجها إلى المفضلة لتصل إليها بسرعة.</span></div>')+'</div>';
+    root.querySelector('#petition-favorites-back')?.addEventListener('click',()=>open());
+    root.querySelectorAll('[data-favorite-template]').forEach(button=>button.addEventListener('click',()=>{const item=state.petitionIndex.find(entry=>String(entry.uid)===button.dataset.favoriteTemplate);if(!item)return;state.categoryId=item.categoryId;state.templates=state.petitionIndex.filter(entry=>entry.categoryId===item.categoryId);state.categoryTemplates[item.categoryId]=state.templates;start(item.uid);}));
+    bindFavoriteButtons(root,renderFavorites);
   }
   function renderHome(){
     const root=document.getElementById('petitions-section');if(!root)return;
@@ -300,8 +324,9 @@
     const grid=document.getElementById('petition-template-grid');if(!grid)return;const q=String(query||'').trim().toLowerCase();
     const filtered=items.filter(t=>!q||[t.name,t.category,t.description].join(' ').toLowerCase().includes(q));
     const count=document.getElementById('petition-count');if(count)count.textContent=filtered.length+' نموذج';
-    grid.innerHTML=filtered.length?filtered.map(t=>'<button class="petition-template-card" data-template="'+esc(t.uid)+'"><div class="petition-template-icon"><i class="'+esc(t.icon||'fas fa-file-signature')+'"></i></div><div><span>'+esc(category.name)+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.description||'نموذج قابل للتعبئة والتعديل')+'</p></div><b>إنشاء العريضة ←</b></button>').join(''):'<div class="petition-empty">لا توجد نماذج مطابقة حالياً.</div>';
+    grid.innerHTML=filtered.length?filtered.map(t=>'<div class="petition-template-card-wrap"><button type="button" class="petition-template-card" data-template="'+esc(t.uid)+'"><div class="petition-template-icon"><i class="'+esc(t.icon||'fas fa-file-signature')+'"></i></div><div><span>'+esc(category.name)+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.description||'نموذج قابل للتعبئة والتعديل')+'</p></div><b>فتح العريضة ←</b></button>'+favoriteButtonHtml(t.uid)+'</div>').join(''):'<div class="petition-empty">لا توجد نماذج مطابقة حالياً.</div>';
     grid.querySelectorAll('[data-template]').forEach(btn=>btn.onclick=()=>start(btn.dataset.template));
+    bindFavoriteButtons(grid,()=>drawTemplateCards(query,category,items));
   }
   async function start(uid,pushHistory=true){
     const categoryId=state.categoryId;
@@ -444,12 +469,13 @@
     if(!root||!t)return;
     root.innerHTML='<div class="petitions-shell petition-document-shell"><button class="back-btn" id="petition-document-back"><i class="fas fa-arrow-right"></i> النماذج</button>'+documentHeader()+brandingToggleHtml()+
       '<div class="petition-live-preview petition-document-preview" aria-label="معاينة العريضة بحجم A4"><iframe class="petition-a4-preview-frame" title="معاينة العريضة بحجم A4" tabindex="0"></iframe></div>'+
-      '<div class="petition-document-actions"><button type="button" class="petition-primary" id="petition-edit"><i class="fas fa-pen-to-square"></i> تعديل العريضة</button></div></div>';
+      '<div class="petition-document-actions">'+favoriteButtonHtml(t.uid)+'<button type="button" class="petition-primary" id="petition-edit"><i class="fas fa-pen-to-square"></i> تعديل العريضة</button></div></div>';
     const documentPreview=root.querySelector('.petition-document-preview');
     const documentFrame=documentPreview?.querySelector('.petition-a4-preview-frame');
     if(documentFrame&&documentPreview)fitPetitionPreview(documentFrame,documentPreview,true);
     document.getElementById('petition-document-back').onclick=()=>navigateBack('category');
     document.getElementById('petition-brand-toggle').onclick=()=>{state.branded=!state.branded;renderDocument();};
+    bindFavoriteButtons(root);
     document.getElementById('petition-edit').onclick=()=>{state.mode='edit';renderEditor();};
   }
   function petitionEditorPagesHtml(bodyHtml,headerHtml){
@@ -1192,6 +1218,7 @@
       await auth.whenFirestoreReady?.();
       const [access]=await Promise.all([loadPetitionAccess(),loadCategories()]);
       if(!access.enabled){renderHome();renderAccessGate(access);return;}
+      if(level==='favorites'){await openFavorites(false);return;}
       if(level==='legal-tables'){state.template=null;state.categoryId=null;renderHome();renderLegalTables();return;}
       if(level==='legal-table-editor'&&historyState.legalTableId){const table=readLegalTables().find(item=>item.id===historyState.legalTableId);if(table){state.template=null;state.categoryId=null;renderHome();openLegalTableEditor(null,table.id,false);return;}state.template=null;state.categoryId=null;renderHome();renderLegalTables();return;}
       if(level==='document'&&historyState.categoryId&&historyState.templateUid){
@@ -1255,5 +1282,5 @@
     else openCategory(categoryId,false);
     return true;
   }
-  Object.assign(window.petitions,{open,openLegalTables,renderHome,loadTemplates,loadCategories,restoreHistoryState,handleEditorHistoryBack,getCurrentDocumentCategory,backToCategoryFromDocument,loadSearchIndex:loadPetitionIndex});
+  Object.assign(window.petitions,{open,openFavorites,openLegalTables,renderHome,loadTemplates,loadCategories,restoreHistoryState,handleEditorHistoryBack,getCurrentDocumentCategory,backToCategoryFromDocument,loadSearchIndex:loadPetitionIndex});
 })();
