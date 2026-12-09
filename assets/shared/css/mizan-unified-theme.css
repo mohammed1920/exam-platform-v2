@@ -1147,7 +1147,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .home-category-card[dat
 }
 /* Footer + information pages: semantic colors come from the central palette. */
 html body footer{
-  background:var(--mizan-footer-bg);
   color:var(--mizan-footer-text);
   border-color:var(--mizan-footer-border);
 }
