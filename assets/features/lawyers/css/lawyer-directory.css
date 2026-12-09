@@ -159,17 +159,17 @@
 .lawyer-carousel-position{min-width:76px;color:var(--mizan-heading);font-size:var(--mizan-font-size-xs);font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 .lawyer-carousel-position span{padding:0 5px;color:var(--mizan-muted)}
 .lawyer-carousel-hint{margin:0;color:var(--mizan-muted);font-size:var(--mizan-font-size-micro);text-align:center}
-.lawyer-skeleton-card{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:var(--mizan-space-3);min-width:0;padding:var(--mizan-space-4);border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-card);background:var(--mizan-gradient-lawyer-card);box-shadow:var(--mizan-shadow-card-rest)}
+.lawyer-skeleton-card{display:grid;grid-template-columns:1fr;align-items:start;gap:var(--mizan-space-3);width:min(310px,76%);min-height:410px;margin:12px auto;padding:var(--mizan-space-4);border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-card);background:var(--mizan-gradient-lawyer-card);box-shadow:var(--mizan-shadow-card-rest)}
 .lawyer-skeleton-icon,.lawyer-skeleton-line,.lawyer-skeleton-action{display:block;background:linear-gradient(100deg,var(--mizan-border) 20%,var(--mizan-surface) 45%,var(--mizan-border) 70%);background-size:220% 100%;animation:lawyer-skeleton-shimmer 1.35s ease-in-out infinite}
-.lawyer-skeleton-icon{grid-column:1;grid-row:1;width:64px;height:64px;border:1px solid var(--mizan-gold-tint-border);border-radius:var(--mizan-radius-xl);background-color:var(--mizan-gold-tint)}
-.lawyer-skeleton-main{grid-column:2;grid-row:1;display:flex;min-width:0;flex-direction:column;gap:var(--mizan-space-3);padding-top:4px}
+.lawyer-skeleton-icon{grid-column:1/-1;grid-row:1;width:100%;height:175px;border:1px solid var(--mizan-gold-tint-border);border-radius:var(--mizan-radius-xl);background-color:var(--mizan-gold-tint)}
+.lawyer-skeleton-main{grid-column:1/-1;grid-row:2;display:flex;min-width:0;flex-direction:column;gap:var(--mizan-space-3);padding-top:4px}
 .lawyer-skeleton-line{height:12px;border-radius:6px}
 .lawyer-skeleton-line.title{width:58%;height:20px}
 .lawyer-skeleton-line.medium{width:82%}
 .lawyer-skeleton-line.short{width:54%}
 .lawyer-skeleton-actions{grid-column:1/-1;display:flex;gap:var(--mizan-space-2);margin-top:var(--mizan-space-1)}
 .lawyer-skeleton-action{width:94px;height:34px;border-radius:var(--mizan-radius-md)}
-.lawyer-retry-btn{margin-top:var(--mizan-space-3);padding:var(--mizan-space-2) var(--mizan-space-4);border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-md);background:var(--mizan-primary-500);color:var(--mizan-white);font:inherit;font-weight:700;cursor:pointer}
+.lawyers-retry-btn{margin-top:var(--mizan-space-3);padding:var(--mizan-space-2) var(--mizan-space-4);border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-md);background:var(--mizan-primary-500);color:var(--mizan-white);font:inherit;font-weight:700;cursor:pointer}
 .lawyers-empty{display:grid;justify-items:center;gap:var(--mizan-gap-micro);padding:42px var(--mizan-space-inset-roomy);border:1px dashed color-mix(in srgb,var(--mizan-white) 10%,transparent);border-radius:var(--mizan-radius-lg);color:var(--mizan-muted-blue);text-align:center}
 .lawyers-empty i{font-size:var(--mizan-font-size-3xl);color:var(--mizan-accent-text)}
 .lawyers-empty strong{color:var(--mizan-text-dark)}
