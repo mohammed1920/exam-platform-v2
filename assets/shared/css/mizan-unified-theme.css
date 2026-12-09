@@ -371,13 +371,11 @@ html body header .btn-primary{
 .home-feature-strip>div,
 .contact-box,
 .exam-dashboard-tabs,
-.lawyers-toolbar,
 .lawyers-apply-panel,
 .lawyer-card,
 .lawyer-details-dialog,
 .lawyer-my-application,
 .petition-builder-head,
-.petition-tools,
 .petition-template-card,
 .petition-form-panel,
 .petition-preview-panel,
@@ -476,10 +474,9 @@ html body header .btn-primary{
   background:var(--mizan-btn-primary-bg-hover);
 }
 /* Forms/search */
-input:not(#search-input):not(.book-card input):not(.petition-tools input),
+input:not(#search-input):not(.book-card input):not(.petition-tools input):not(.lawyers-search input):not(.ji-search input):not(.procedures-search-field input),
 select:not(.book-card select),
 textarea:not(.book-card textarea),
-.lawyers-search,
 .lawyer-form input,
 .lawyer-form select,
 .lawyer-form textarea,
