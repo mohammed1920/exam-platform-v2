@@ -1794,21 +1794,21 @@ html body :is(
   .home-category-card:not([data-home-action="books"]) strong,
   .ji-entry-copy strong,.ji-year-card strong,.ji-subject-copy strong,.ji-question-card h3,
   .laws-card-copy strong,.laws-choice-card strong,.law-preamble h2,.law-article-heading>span,
-  .procedures-category-title,.procedures-category-card h4,.procedures-detail-card>h3,
-  .petition-category-copy strong,.petition-template-card h3,.petition-panel-title,
+  .procedures-detail-card>h3,
+  .petition-template-card h3,.petition-panel-title,
   .lawyer-card h3,.mizan-article-card h3,.mizan-profile-section h3
 ){color:var(--mizan-heading)}
 html body :is(
   .home-category-card:not([data-home-action="books"]) small,
   .ji-entry-copy small,.ji-year-card small,.ji-subject-copy small,.ji-subject-count,
-  .laws-card-copy small,.laws-choice-card small,.procedures-category-description,
-  .petition-category-copy small,.petition-template-card p,.lawyer-card p,
+  .laws-card-copy small,.laws-choice-card small,
+  .petition-template-card p,.lawyer-card p,
   .mizan-article-card>p,.mizan-article-author small,.mizan-profile-section p
 ){color:var(--mizan-muted)}
 html body :is(
   .home-category-card:not([data-home-action="books"]) i,
   .ji-entry-icon,.ji-year-icon,.ji-subject-number,.laws-card-icon,.laws-choice-card>span,
-  .procedures-category-icon,.petition-category-icon,.lawyer-card-icon,
+  .lawyer-card-icon,
   .mizan-article-author>i
 ){
   background:var(--mizan-accent-tile-bg);
@@ -1817,8 +1817,8 @@ html body :is(
 }
 html body .ji-question-card{border-inline-end-color:var(--mizan-primary-500)}
 html body :is(.ji-entry-card:hover,.ji-bank-card:hover,.ji-year-card:hover,.ji-subject-card:hover,
-  .laws-card:hover,.procedures-category-card:hover,.procedures-title-item:hover,
-  .petition-category-card:hover,.petition-template-card:hover,.lawyer-card:hover){
+  .laws-card:hover,.procedures-title-item:hover,
+  .petition-template-card:hover,.lawyer-card:hover){
   border-color:var(--mizan-primary-500);
   box-shadow:var(--mizan-shadow-card-raised);
 }
@@ -1831,7 +1831,7 @@ html body :is(.laws-card,.laws-choice-card){
   border-radius:var(--mizan-radius-card);
   box-shadow:var(--mizan-shadow-card-rest);
 }
-html body :is(.procedures-category-card,.procedures-title-item,.procedures-step-card){
+html body :is(.procedures-title-item,.procedures-step-card){
   background:var(--mizan-gradient-intro-procedures);
   color:var(--mizan-text);
   border-color:var(--mizan-border);
@@ -1845,7 +1845,7 @@ html body .lawyer-card{
   border-radius:var(--mizan-radius-card);
   box-shadow:var(--mizan-shadow-card-rest);
 }
-html body :is(.petition-category-card,.petition-template-card,.petition-access-card){
+html body :is(.petition-template-card,.petition-access-card){
   background:var(--mizan-gradient-intro-petitions);
   color:var(--mizan-text);
   border-color:var(--mizan-border);
@@ -1866,12 +1866,12 @@ html body :is(.ji-intro,.ji-bank-card,.ji-entry-card,.ji-year-card,.ji-subject-c
   border-radius:var(--mizan-radius-card);
   box-shadow:var(--mizan-shadow-card-rest);
 }
-.laws-card,.laws-choice-card,.procedures-category-card,.procedures-title-item,.procedures-step-card,.petition-category-card,.petition-template-card,.petition-access-card,.ji-bank-card,.ji-entry-card,.ji-year-card,.ji-subject-card,.lawyer-card,.mizan-article-card{border-color:color-mix(in srgb,var(--mizan-accent-text) 32%,var(--mizan-border));box-shadow:var(--mizan-shadow-card-rest);transition:transform var(--mizan-duration-medium) var(--mizan-ease-out),box-shadow var(--mizan-duration-medium) var(--mizan-ease-out),border-color var(--mizan-duration-medium) ease}
-.laws-card:hover,.laws-choice-card:hover,.procedures-category-card:hover,.procedures-title-item:hover,.procedures-step-card:hover,.petition-category-card:hover,.petition-template-card:hover,.petition-access-card:hover,.ji-bank-card:hover,.ji-entry-card:hover,.ji-year-card:hover,.ji-subject-card:hover,.lawyer-card:hover,.mizan-article-card:hover{border-color:var(--mizan-accent-text);box-shadow:var(--mizan-shadow-card-featured);transform:translateY(-3px)}
+.laws-card,.laws-choice-card,.procedures-title-item,.procedures-step-card,.petition-template-card,.petition-access-card,.ji-bank-card,.ji-entry-card,.ji-year-card,.ji-subject-card,.lawyer-card,.mizan-article-card{border-color:color-mix(in srgb,var(--mizan-accent-text) 32%,var(--mizan-border));box-shadow:var(--mizan-shadow-card-rest);transition:transform var(--mizan-duration-medium) var(--mizan-ease-out),box-shadow var(--mizan-duration-medium) var(--mizan-ease-out),border-color var(--mizan-duration-medium) ease}
+.laws-card:hover,.laws-choice-card:hover,.procedures-title-item:hover,.procedures-step-card:hover,.petition-template-card:hover,.petition-access-card:hover,.ji-bank-card:hover,.ji-entry-card:hover,.ji-year-card:hover,.ji-subject-card:hover,.lawyer-card:hover,.mizan-article-card:hover{border-color:var(--mizan-accent-text);box-shadow:var(--mizan-shadow-card-featured);transform:translateY(-3px)}
 html:is([data-theme="light"],[data-admin-theme="light"]) .home-feature-strip>div{background:var(--mizan-gradient-home-featured-light)}
 @media(prefers-reduced-motion:reduce){
-  .laws-card,.laws-choice-card,.procedures-category-card,.petition-category-card,.ji-bank-card,.ji-entry-card,.ji-year-card,.ji-subject-card,.lawyer-card,.mizan-article-card{transition:none}
-  .laws-card:hover,.laws-choice-card:hover,.procedures-category-card:hover,.petition-category-card:hover,.ji-bank-card:hover,.ji-entry-card:hover,.ji-year-card:hover,.ji-subject-card:hover,.lawyer-card:hover,.mizan-article-card:hover{transform:none}
+  .laws-card,.laws-choice-card,.ji-bank-card,.ji-entry-card,.ji-year-card,.ji-subject-card,.lawyer-card,.mizan-article-card{transition:none}
+  .laws-card:hover,.laws-choice-card:hover,.ji-bank-card:hover,.ji-entry-card:hover,.ji-year-card:hover,.ji-subject-card:hover,.lawyer-card:hover,.mizan-article-card:hover{transform:none}
 }
 
 
