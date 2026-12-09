@@ -34,7 +34,7 @@
     section.innerHTML = `
       <header class="lawyers-hero" aria-labelledby="lawyers-heading">
         <h2 id="lawyers-heading">دليل المحامين</h2>
-        <p>محامون موثقون في مختلف المحافظات</p>
+        <p>محامون في مختلف المحافظات</p>
       </header>
       <div class="lawyers-toolbar">
         <div class="lawyers-search"><i class="fas fa-search" aria-hidden="true"></i><input id="lawyers-search-input" type="search" placeholder="ابحث باسم المحامي أو الاختصاص أو المحافظة..." aria-label="البحث في دليل المحامين"></div>
@@ -502,7 +502,7 @@
     const active=offset===0;
     return '<article class="lawyer-card '+(active?'is-active':'is-side')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="اختيار '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
       '<div class="lawyer-card-photo">'+(imageUrl?'<img src="'+esc(imageUrl)+'" alt="صورة المحامي '+esc(profile.name)+'" loading="'+(active?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">':'')+
-      '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div><span class="lawyer-card-photo-badge"><i class="fas fa-circle-check" aria-hidden="true"></i> موثّق</span></div>'+
+      '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div></div>'+
       '<div class="lawyer-card-content"><h3>'+esc(profile.name||'المحامي')+'</h3></div></article>';
   }
   function renderSelectedLawyerInfo(profile) {
@@ -542,7 +542,7 @@
       '<span class="lawyer-carousel-position" aria-live="polite">'+String(activeIndex+1).padStart(2,'0')+' <span>/</span> '+String(rows.length).padStart(2,'0')+'</span>'+
       '<button type="button" class="lawyer-carousel-arrow" data-lawyer-next aria-label="المحامي التالي"><i class="fas fa-chevron-left" aria-hidden="true"></i></button></div>'+
       '<p class="lawyer-carousel-hint">اسحب البطاقات أو استخدم الأسهم لاستعراض المحامين</p>'+renderSelectedLawyerInfo(selected)+
-      '<p class="lawyer-directory-note">شارة التوثيق تعني أن الملف نُشر بعد مراجعة الإدارة واعتماده.</p>';
+      '';
     const stage=list.querySelector('.lawyer-carousel-stage'),mobile=window.matchMedia('(max-width: 700px)').matches,shift=stage.clientWidth*(mobile ? 0.30 : 0.27);
     lastLawyerCarouselWidth=list.clientWidth||lastLawyerCarouselWidth;
     stage.querySelectorAll('[data-lawyer-card]').forEach(card=>{
