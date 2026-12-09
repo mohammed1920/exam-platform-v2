@@ -31,7 +31,7 @@ button.mizan-section-card:hover{
   box-shadow:var(--mizan-section-card-highlight),var(--mizan-shadow-card-raised);
 }
 button.mizan-section-card:focus-visible{
-  outline:var(--mizan-focus-ring-width) solid var(--mizan-focus-ring);
+  outline:var(--mizan-focus-ring-width) solid var(--mizan-section-card-accent-blue);
   outline-offset:var(--mizan-focus-ring-offset);
 }
 .mizan-section-card__icon{
@@ -222,7 +222,9 @@ button.mizan-section-card:focus-visible{
 }
 .mizan-catalog-search input::placeholder{color:var(--mizan-section-card-text-muted)}
 .mizan-catalog-search:focus-within{
-  border-color:var(--mizan-field-focus);
+  border-color:var(--mizan-section-card-accent-blue);
+  outline:var(--mizan-focus-ring-width) solid var(--mizan-section-card-accent-blue);
+  outline-offset:var(--mizan-focus-ring-offset);
   box-shadow:var(--mizan-shadow-focus-field);
 }
 .mizan-subject-list{
@@ -375,7 +377,7 @@ button.mizan-section-card:focus-visible{
 .mizan-subject-row:focus-visible,
 .mizan-year-chip:focus-visible,
 .mizan-range-select select:focus-visible{
-  outline:var(--mizan-focus-ring-width) solid var(--mizan-field-focus);
+  outline:var(--mizan-focus-ring-width) solid var(--mizan-section-card-accent-blue);
   outline-offset:var(--mizan-focus-ring-offset);
 }
 @media(max-width:600px){
