@@ -185,11 +185,11 @@
           </button>
           <button type="button" class="firebase-admin-content-action" data-petitions-panel="add" aria-pressed="false">
             <span class="firebase-admin-content-action-icon"><i class="fas fa-file-circle-plus" aria-hidden="true"></i></span>
-            <span class="firebase-admin-content-action-copy"><strong>إضافة عريضة</strong><small>إنشاء نموذج جديد أو تعديل نموذج</small></span>
+            <span class="firebase-admin-content-action-copy"><strong>إضافة نموذج</strong><small>إنشاء نموذج جديد أو تعديل نموذج</small></span>
           </button>
           <button type="button" class="firebase-admin-content-action" data-petitions-panel="library" aria-pressed="false">
             <span class="firebase-admin-content-action-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></span>
-            <span class="firebase-admin-content-action-copy"><strong>نماذج العرائض</strong><small>التصنيفات والنماذج المنشورة والمسودات</small></span>
+            <span class="firebase-admin-content-action-copy"><strong>النماذج القانونية</strong><small>التصنيفات والنماذج المنشورة والمسودات</small></span>
             <span class="firebase-admin-content-action-count" id="fa-petitions-total-count">0</span>
           </button>
         </div>
@@ -203,30 +203,30 @@
         </section>
         <section class="firebase-admin-petitions-panel" id="fa-petitions-panel-add" hidden>
           <div class="firebase-admin-card lawyer-admin-card procedures-admin-management">
-            <div class="firebase-admin-card-head"><h3 id="fa-petition-form-title">إضافة عريضة جديدة</h3><span>تخزين النصوص في Firestore</span></div>
+            <div class="firebase-admin-card-head"><h3 id="fa-petition-form-title">إضافة نموذج جديد</h3><span>تخزين النصوص في Firestore</span></div>
             <form id="fa-petition-form" class="procedures-admin-form">
               <input type="hidden" name="id">
-              <label>عنوان العريضة *<input name="title" required maxlength="180"></label>
-              <label>التصنيف *<select name="category" required><option value="">اختر التصنيف</option><option value="family">عرائض أحوال شخصية</option><option value="civil">عرائض البداءة (الدعاوى المدنية)</option><option value="criminal">عرائض جزائية وتحقيق</option><option value="administrative">عرائض إدارية</option></select></label>
+              <label>عنوان النموذج *<input name="title" required maxlength="180"></label>
+              <label>التصنيف *<select name="category" required><option value="">اختر التصنيف</option><option value="family">عرائض أحوال شخصية</option><option value="civil">عرائض البداءة (الدعاوى المدنية)</option><option value="criminal">عرائض جزائية وتحقيق</option><option value="administrative">عرائض إدارية</option><option value="agency">الوكالات</option><option value="correspondence-contracts">المكاتبات والعقود</option><option value="acknowledgments-undertakings">الإقرارات والتعهدات</option></select></label>
               <label>وصف مختصر<input name="description" maxlength="1000"></label>
               <label>الأيقونة (اختياري)<input name="icon" maxlength="100" value="fas fa-file-signature"></label>
-              <label>نص العريضة *<textarea name="body" rows="12" required maxlength="50000"></textarea></label>
+              <label>نص النموذج *<textarea name="body" rows="12" required maxlength="50000"></textarea></label>
               <label><input type="checkbox" name="published" checked> نشر العريضة وإظهار عنوانها للمصرّح لهم</label>
-              <div class="lawyer-admin-actions"><button class="approve" type="submit">حفظ العريضة</button><button type="button" id="fa-petition-reset">جديد / إلغاء التعديل</button></div>
+              <div class="lawyer-admin-actions"><button class="approve" type="submit">حفظ النموذج</button><button type="button" id="fa-petition-reset">جديد / إلغاء التعديل</button></div>
               <p class="lawyer-admin-note">النص الكامل محفوظ في Firestore، وتظهر العناوين فقط في مكتبة النماذج.</p>
             </form>
           </div>
         </section>
         <section class="firebase-admin-petitions-panel" id="fa-petitions-panel-library" hidden>
           <div class="firebase-admin-card lawyer-admin-card">
-            <div class="firebase-admin-card-head"><h3>مكتبة نماذج العرائض</h3><span id="fa-petitions-library-summary">التصنيفات الأربعة</span></div>
+            <div class="firebase-admin-card-head"><h3>مكتبة النماذج القانونية</h3><span id="fa-petitions-library-summary">التصنيفات القانونية</span></div>
             <div id="fa-petitions-categories" class="firebase-admin-content-categories"><p class="firebase-admin-list-state">اختر المكتبة لتحميل النماذج.</p></div>
             <div id="fa-petitions-category-view" class="firebase-admin-content-category-view" hidden>
               <button type="button" class="firebase-admin-content-back" data-petitions-categories><i class="fas fa-arrow-right" aria-hidden="true"></i> جميع التصنيفات</button>
               <div class="firebase-admin-content-category-heading"><h4 id="fa-petitions-category-title"></h4><span id="fa-petitions-category-total"></span></div>
               <div class="firebase-admin-content-status-tabs" role="tablist" aria-label="حالة النماذج">
-                <button type="button" class="is-active" data-petition-status="published" role="tab" aria-selected="true">العرائض المنشورة <span id="fa-petitions-published-count">0</span></button>
-                <button type="button" data-petition-status="unpublished" role="tab" aria-selected="false">العرائض غير المنشورة <span id="fa-petitions-unpublished-count">0</span></button>
+                <button type="button" class="is-active" data-petition-status="published" role="tab" aria-selected="true">النماذج المنشورة <span id="fa-petitions-published-count">0</span></button>
+                <button type="button" data-petition-status="unpublished" role="tab" aria-selected="false">النماذج غير المنشورة <span id="fa-petitions-unpublished-count">0</span></button>
               </div>
               <div id="fa-petitions-category-items" class="firebase-admin-content-items"><p class="firebase-admin-list-state">لا توجد نماذج في هذا القسم.</p></div>
             </div>
@@ -953,7 +953,10 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     family:{title:'أحوال شخصية',icon:'fa-users'},
     civil:{title:'مدنية',icon:'fa-landmark'},
     criminal:{title:'جزائية وتحقيق',icon:'fa-scale-balanced'},
-    administrative:{title:'إدارية',icon:'fa-building-columns'}
+    administrative:{title:'إدارية',icon:'fa-building-columns'},
+    agency:{title:'الوكالات',icon:'fa-stamp'},
+    'correspondence-contracts':{title:'المكاتبات والعقود',icon:'fa-file-signature'},
+    'acknowledgments-undertakings':{title:'الإقرارات والتعهدات',icon:'fa-file-circle-check'}
   };
   function setPetitionPanel(panel){
     if(!['access','add','library'].includes(panel))return;
@@ -1016,7 +1019,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     form.elements.icon.value=item.icon||'fas fa-file-signature';
     form.elements.body.value=item.body||'';
     form.elements.published.checked=item.published===true;
-    if(els.petitionFormTitle)els.petitionFormTitle.textContent='تعديل العريضة';
+    if(els.petitionFormTitle)els.petitionFormTitle.textContent='تعديل النموذج';
     setPetitionPanel('add');
     form.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -1052,23 +1055,23 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const synced=await syncPublicPetitionIndexItem({...item,published:nextPublished});
       activePetitionCategory=item.categoryId;activePetitionStatus=nextPublished?'published':'unpublished';
       await loadPetitions();setPetitionPanel('library');
-      setStatus(synced?'تم تحديث حالة العريضة والفهرس العام.':'تم تحديث الحالة لكن تعذر تحديث الفهرس العام.',!synced);
-    }catch(error){console.error(error);setStatus('تعذر تحديث حالة العريضة.',true);}
+      setStatus(synced?'تم تحديث حالة النموذج والفهرس العام.':'تم تحديث الحالة لكن تعذر تحديث الفهرس العام.',!synced);
+    }catch(error){console.error(error);setStatus('تعذر تحديث حالة النموذج.',true);}
   }
   async function deletePetition(id){
     const item=petitionItems.find(entry=>entry.id===id);
-    if(!item||!confirm('حذف هذه العريضة نهائياً؟'))return;
+    if(!item||!confirm('حذف هذا النموذج نهائياً؟'))return;
     try{
       await window.publicAuth.firestore.collection('petitionDocuments').doc(item.id).delete();
       const synced=await syncPublicPetitionIndexItem(item,true);
       resetPetition();activePetitionCategory=item.categoryId;activePetitionStatus=item.published===true?'published':'unpublished';
       await loadPetitions();setPetitionPanel('library');
-      setStatus(synced?'تم حذف العريضة وتحديث الفهرس.':'تم حذف العريضة لكن تعذر تحديث الفهرس.',!synced);
-    }catch(error){console.error(error);setStatus('تعذر حذف العريضة.',true);}
+      setStatus(synced?'تم حذف النموذج وتحديث الفهرس.':'تم حذف النموذج لكن تعذر تحديث الفهرس.',!synced);
+    }catch(error){console.error(error);setStatus('تعذر حذف النموذج.',true);}
   }
   async function syncPublicPetitionIndexItem(item,remove=false){
     const db=window.publicAuth?.firestore;if(!isAdmin||!db)return false;
-    const names={family:'عرائض أحوال شخصية',civil:'عرائض البداءة (الدعاوى المدنية)',criminal:'عرائض جزائية وتحقيق',administrative:'عرائض إدارية'};
+    const names={family:'عرائض أحوال شخصية',civil:'عرائض البداءة (الدعاوى المدنية)',criminal:'عرائض جزائية وتحقيق',administrative:'عرائض إدارية',agency:'الوكالات','correspondence-contracts':'المكاتبات والعقود','acknowledgments-undertakings':'الإقرارات والتعهدات'};
     const ref=db.collection('publicIndexes').doc('petitions'),snapshot=await ref.get(),current=snapshot.exists&&Array.isArray(snapshot.data()?.items)?snapshot.data().items:[];
     const next=current.filter(entry=>entry.uid!==item.id);
     if(!remove&&item.published===true&&item.title&&names[item.categoryId]){
@@ -1080,7 +1083,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   }
   async function loadPetitions(){
     if(!isAdmin||!window.publicAuth?.firestore||!els.petitionsCategories)return false;
-    els.petitionsCategories.innerHTML='<p class="firebase-admin-list-state">جارٍ تحميل نماذج العرائض...</p>';
+    els.petitionsCategories.innerHTML='<p class="firebase-admin-list-state">جارٍ تحميل النماذج القانونية...</p>';
     try{
       const db=window.publicAuth.firestore,categories=Object.keys(petitionCategories);
       const entries=await Promise.all(categories.map(async categoryId=>{
@@ -1095,7 +1098,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       return true;
     }catch(error){
       console.error('Petitions counts load failed:',error);
-      els.petitionsCategories.innerHTML='<p class="firebase-admin-list-state">تعذر تحميل نماذج العرائض. تحقق من قواعد Firestore المنشورة.</p>';
+      els.petitionsCategories.innerHTML='<p class="firebase-admin-list-state">تعذر تحميل النماذج القانونية. تحقق من قواعد Firestore المنشورة.</p>';
       if(els.petitionsCategoryItems)els.petitionsCategoryItems.innerHTML='<p class="firebase-admin-list-state">تعذر تحميل النماذج.</p>';
       return false;
     }
@@ -1103,10 +1106,10 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   async function savePetition(event){
     event.preventDefault();if(!isAdmin||!window.publicAuth?.firestore||!window.publicAuth?.user)return;
     const form=els.petitionForm,id=String(form.elements.id.value||'').trim(),categoryId=String(form.elements.category.value||'').trim();
-    if(!Object.prototype.hasOwnProperty.call(petitionCategories,categoryId)){setStatus('اختر تصنيف العريضة الصحيح.',true);return;}
+    if(!Object.prototype.hasOwnProperty.call(petitionCategories,categoryId)){setStatus('اختر تصنيف النموذج الصحيح.',true);return;}
     const data={title:String(form.elements.title.value||'').trim().slice(0,180),categoryId,description:String(form.elements.description.value||'').trim().slice(0,1000),icon:String(form.elements.icon.value||'fas fa-file-signature').trim().slice(0,100),body:String(form.elements.body.value||'').trim().slice(0,50000),published:Boolean(form.elements.published.checked)};
-    if(data.title.length<3||data.body.length<10){setStatus('عنوان العريضة والنص الكامل مطلوبان.',true);return;}
-    setStatus('جارٍ حفظ العريضة في Firestore...',false);
+    if(data.title.length<3||data.body.length<10){setStatus('عنوان النموذج والنص الكامل مطلوبان.',true);return;}
+    setStatus('جارٍ حفظ النموذج في Firestore...',false);
     try{
       const db=window.publicAuth.firestore,stamp=firebase.firestore.FieldValue.serverTimestamp();let savedId=id;
       if(id)await db.collection('petitionDocuments').doc(id).update({...data,updatedAt:stamp});
@@ -1114,8 +1117,8 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const synced=await syncPublicPetitionIndexItem({...data,id:savedId});
       resetPetition();activePetitionCategory=categoryId;activePetitionStatus=data.published?'published':'unpublished';
       await loadPetitions();setPetitionPanel('library');
-      setStatus(synced?'تم حفظ العريضة وتحديث الفهرس العام.':'تم حفظ العريضة لكن تعذر تحديث الفهرس العام.',!synced);
-    }catch(error){console.error('Petition save failed:',error);setStatus('تعذر حفظ العريضة في Firestore. '+String(error.message||''),true);}
+      setStatus(synced?'تم حفظ النموذج وتحديث الفهرس العام.':'تم حفظ النموذج لكن تعذر تحديث الفهرس العام.',!synced);
+    }catch(error){console.error('Petition save failed:',error);setStatus('تعذر حفظ النموذج في Firestore. '+String(error.message||''),true);}
   }
 
   let activePetitionAccessView='pending';
