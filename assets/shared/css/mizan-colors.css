@@ -978,7 +978,7 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]){
   --mizan-procedures-workflow-fg:#e2e8f0;
 }
 
-/* Procedure-category and section-only-search tokens. */
+/* Procedure section-only-search tokens. */
 :root{
   --mizan-procedures-card-fg:var(--mizan-heading-dark);
   --mizan-procedures-card-muted:var(--mizan-ice);
