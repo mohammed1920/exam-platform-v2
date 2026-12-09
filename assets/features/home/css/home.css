@@ -34,14 +34,14 @@ main.container{
   padding:0;
   overflow:visible;
   background:transparent;
-  color:var(--mizan-white);
+  color:var(--mizan-home-hero-fg);
   text-align:center;
 }
 .home-hero-eyebrow{
   display:inline-flex;
   align-items:center;
   gap:var(--mizan-space-2);
-  color:var(--mizan-warning-200);
+  color:var(--mizan-home-hero-accent);
   font-size:var(--mizan-font-size-xs);
   font-weight:800;
 }
@@ -49,7 +49,7 @@ main.container{
 .home-hero h2{
   max-width:760px;
   margin:var(--mizan-space-3) 0;
-  color:var(--mizan-white);
+  color:var(--mizan-home-hero-fg);
   font-family:"IBM Plex Sans Arabic",sans-serif;
   font-size:var(--mizan-home-hero-title-size);
   font-weight:700;
@@ -64,7 +64,7 @@ main.container{
 .home-hero p{
   max-width:650px;
   margin:0;
-  color:var(--mizan-ice);
+  color:var(--mizan-home-hero-muted);
   font-size:var(--mizan-font-size-sm);
   line-height:var(--mizan-line-height-relaxed);
 }
@@ -77,7 +77,7 @@ main.container{
   width:100%;
   max-width:100%;
   margin:0 0 var(--mizan-space-2);
-  color:var(--mizan-warning-200);
+  color:var(--mizan-home-hero-accent);
   font-size:clamp(10px,2.8vw,19px);
   font-weight:800;
   line-height:1.5;
@@ -89,7 +89,7 @@ main.container{
   white-space:nowrap;
 }
 .home-hero-tagline>.home-hero-tagline-separator{
-  color:var(--mizan-warning-200);
+  color:var(--mizan-home-hero-accent);
   font-size:.9em;
 }
 .home-hero-actions{
@@ -124,11 +124,11 @@ main.container{
   border-color:var(--mizan-btn-primary-border-hover);
 }
 .home-hero-actions .home-hero-secondary{
-  background:var(--mizan-glass-white-025);
-  color:var(--mizan-white);
-  border-color:var(--mizan-glass-white-080);
+  background:var(--mizan-home-hero-secondary-bg);
+  color:var(--mizan-home-hero-secondary-fg);
+  border-color:var(--mizan-home-hero-secondary-border);
 }
-.home-hero-actions .home-hero-secondary:hover{background:var(--mizan-glass-white-050)}
+.home-hero-actions .home-hero-secondary:hover{background:var(--mizan-home-hero-secondary-hover)}
 @media(max-width:1000px){
   .home-hero{min-height:0}
   .home-hero-copy{padding:0}
