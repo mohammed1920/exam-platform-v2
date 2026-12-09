@@ -643,6 +643,49 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   }
 
   let judicialAnswerItems=[],judicialSubjectItems=[];
+  function normalizeJudicialSubjectName(value){
+    return String(value||'').normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/\\s+/g,' ').trim().toLocaleLowerCase('ar');
+  }
+  async function mergeDuplicateJudicialSubjects(db,items){
+    const groups=new Map();
+    items.forEach(item=>{
+      const key=normalizeJudicialSubjectName(item.name);
+      if(!key)return;
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(item);
+    });
+    let merged=0;
+    const errors=[];
+    for(const group of groups.values()){
+      if(group.length<2)continue;
+      group.sort((a,b)=>{
+        const active=Number(b.active!==false)-Number(a.active!==false);
+        if(active)return active;
+        const aTime=Number(a.createdAt?.toMillis?.()||0),bTime=Number(b.createdAt?.toMillis?.()||0);
+        return aTime-bTime||String(a.id).localeCompare(String(b.id));
+      });
+      const canonical=group[0];
+      for(const duplicate of group.slice(1)){
+        try{
+          const answers=await db.collection('judicialInstituteAnswers').where('subjectId','==',duplicate.id).get();
+          for(let index=0;index<answers.docs.length;index+=450){
+            const batch=db.batch();
+            answers.docs.slice(index,index+450).forEach(doc=>batch.update(doc.ref,{
+              subjectId:canonical.id,
+              updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+            }));
+            await batch.commit();
+          }
+          await db.collection('judicialInstituteSubjects').doc(duplicate.id).delete();
+          merged++;
+        }catch(error){
+          errors.push({id:duplicate.id,error});
+          console.error('تعذر دمج المادة القضائية المكررة:',duplicate.id,error);
+        }
+      }
+    }
+    return {merged,errors};
+  }
   function renderJudicialImportSubjectOptions(){
     const select=els.judicialImportSubject;if(!select)return;
     const current=select.value;
@@ -661,13 +704,28 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   }
   async function loadJudicialSubjects(){
     if(!isAdmin||!window.publicAuth?.firestore)return;
-    try{const snap=await window.publicAuth.firestore.collection('judicialInstituteSubjects').orderBy('name').limit(100).get();judicialSubjectItems=snap.docs.map(doc=>({id:doc.id,...doc.data()}));renderJudicialSubjects();renderJudicialImportSubjectOptions();renderJudicialAnswersSubjectFilter();renderJudicialAnswers();}
-    catch(error){console.error('Judicial subjects load failed:',error);if(els.judicialSubjectsList)els.judicialSubjectsList.innerHTML='<p class="firebase-admin-list-state">تعذر تحميل المواد. تحقق من صلاحيات Firestore.</p>';}
+    try{
+      const db=window.publicAuth.firestore;
+      let snap=await db.collection('judicialInstituteSubjects').orderBy('name').limit(100).get();
+      let items=snap.docs.map(doc=>({id:doc.id,...doc.data()}));
+      const migration=await mergeDuplicateJudicialSubjects(db,items);
+      if(migration.merged){
+        snap=await db.collection('judicialInstituteSubjects').orderBy('name').limit(100).get();
+        items=snap.docs.map(doc=>({id:doc.id,...doc.data()}));
+        setStatus('تم توحيد '+migration.merged+' مادة مكررة ونقل جميع الأسئلة المرتبطة بها إلى السجل الأساسي.');
+      }
+      if(migration.errors.length)setStatus('تعذر دمج بعض المواد المكررة. راجع سجل الأخطاء قبل إعادة المحاولة.',true);
+      judicialSubjectItems=items;
+      renderJudicialSubjects();renderJudicialImportSubjectOptions();renderJudicialAnswersSubjectFilter();renderJudicialAnswers();
+    }catch(error){
+      console.error('Judicial subjects load failed:',error);
+      if(els.judicialSubjectsList)els.judicialSubjectsList.innerHTML='<p class="firebase-admin-list-state">تعذر تحميل المواد. تحقق من صلاحيات Firestore.</p>';
+    }
   }
   async function saveJudicialSubject(event){
     event.preventDefault();const form=els.judicialSubjectForm,name=form?.elements.name.value.trim(),db=window.publicAuth?.firestore;
     if(!isAdmin||!name||!db)return;
-    if(judicialSubjectItems.some(item=>item.name.toLocaleLowerCase('ar')===name.toLocaleLowerCase('ar'))){setStatus('هذه المادة مضافة مسبقاً.',true);return;}
+    if(judicialSubjectItems.some(item=>normalizeJudicialSubjectName(item.name)===normalizeJudicialSubjectName(name))){setStatus('هذه المادة مضافة مسبقاً.',true);return;}
     try{await db.collection('judicialInstituteSubjects').add({name,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:window.publicAuth.user.uid});form.reset();await loadJudicialSubjects();setStatus('تمت إضافة المادة. يمكنك الآن اختيارها عند إضافة الأسئلة.');}
     catch(error){console.error('Judicial subject save failed:',error);setStatus('تعذرت إضافة المادة. تحقق من صلاحيات Firestore.',true);}
   }
@@ -675,7 +733,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     const item=judicialSubjectItems.find(row=>row.id===id);if(!item)return;
     const name=prompt('اسم المادة القانونية:',item.name);if(name===null)return;
     const value=name.trim();if(!value){setStatus('اسم المادة مطلوب.',true);return;}
-    if(judicialSubjectItems.some(row=>row.id!==id&&row.name.toLocaleLowerCase('ar')===value.toLocaleLowerCase('ar'))){setStatus('توجد مادة أخرى بالاسم نفسه.',true);return;}
+    if(judicialSubjectItems.some(row=>row.id!==id&&normalizeJudicialSubjectName(row.name)===normalizeJudicialSubjectName(value))){setStatus('توجد مادة أخرى بالاسم نفسه.',true);return;}
     try{await window.publicAuth.firestore.collection('judicialInstituteSubjects').doc(id).update({name:value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadJudicialSubjects();await loadJudicialAnswers();setStatus('تم تحديث اسم المادة.');}
     catch(error){console.error(error);setStatus('تعذر تعديل المادة.',true);}
   }
