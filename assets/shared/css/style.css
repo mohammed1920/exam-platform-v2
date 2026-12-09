@@ -42,25 +42,53 @@ header p{
   margin-right:auto;
 }
 .search-wrapper{
-  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:46px;
+  padding:0 16px;
+  border:1px solid var(--search-border);
+  border-radius:23px;
+  background:var(--search-bg);
+  transition:border-color var(--mizan-duration-fast) ease,box-shadow var(--mizan-duration-fast) ease;
+}
+.search-wrapper:focus-within{
+  border-color:var(--search-border-focus);
+  box-shadow:var(--search-focus-halo);
 }
 .search-wrapper i{
-  position:absolute;
-  right:15px;
-  top:50%;
-  transform:translateY(-50%);
-  color:var(--text-secondary);
+  display:block;
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  color:var(--search-icon);
+  font-size:20px;
+  line-height:20px;
+  text-align:center;
 }
 #search-input{
+  flex:1 1 auto;
   width:100%;
-  padding:12px 45px 12px 15px;
-  border:1px solid var(--border);
-  border-radius:50px;
-  font-size:0.95rem;
-  transition:all 0.3s ease;
+  min-width:0;
+  height:100%;
+  padding:0;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  color:var(--search-text);
+  font-size:14px;
+  box-shadow:none;
+  transition:none;
+}
+#search-input::placeholder{
+  color:var(--search-placeholder);
+  opacity:1;
 }
 #search-input:focus{
-  outline:none;
+  outline:0;
+  border:0;
+  box-shadow:none;
 }
 .back-btn{
   background:none;
