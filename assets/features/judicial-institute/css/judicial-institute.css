@@ -105,7 +105,7 @@
  .ji-question-toolbar{align-items:stretch;flex-direction:column}.ji-search{width:100%}.ji-question-card{padding:var(--mizan-space-3)}.ji-question-card h3{font-size:var(--mizan-font-size-sm)}
  .ji-footer{flex-direction:column}
 }
-@media(prefers-reduced-motion:reduce){.ji-year-card,.ji-subject-card,.ji-back,.ji-saved-toggle{transition:none}.ji-spinner{animation:none}}
+@media(prefers-reduced-motion:reduce){.ji-subject-card,.ji-back,.ji-saved-toggle{transition:none}.ji-spinner{animation:none}}
 
 
 /* Judicial Q&A library — all visual roles use the central Mizan theme. */
