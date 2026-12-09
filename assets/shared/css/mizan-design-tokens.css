@@ -286,9 +286,10 @@
   --mizan-font-weight-extrabold:800;
   --mizan-font-weight-black:900;
   --mizan-radius-card:var(--mizan-radius-lg);
+  --mizan-radius-icon:var(--mizan-radius-13);
   --mizan-radius-card-featured:var(--mizan-radius-xl);
   --mizan-radius-control:var(--mizan-radius-compact);
-  --mizan-radius-field:var(--mizan-radius-md);
+  --mizan-radius-field:var(--mizan-radius-compact);
   --mizan-radius-dialog:var(--mizan-radius-2xl);
   --mizan-content-width-wide:1440px;
   --mizan-content-padding-mobile:10px;
@@ -526,10 +527,11 @@
   --mizan-section-card-border-width:1px;
   --mizan-section-card-badge-padding:var(--mizan-space-1) var(--mizan-space-2-5);
   --mizan-section-card-radius:var(--mizan-radius-lg);
-  --mizan-section-card-icon-radius:var(--mizan-radius-compact);
+  --mizan-section-card-icon-radius:var(--mizan-radius-icon);
   --mizan-section-card-min-height:168px;
   --mizan-section-card-wide-min-height:84px;
   --mizan-section-card-icon-size:40px;
+  --mizan-judicial-subject-icon-size:44px;
   --mizan-section-card-title-size:var(--mizan-font-size-md);
   --mizan-section-card-description-size:var(--mizan-font-size-compact);
   --mizan-section-card-badge-size:var(--mizan-font-size-xs);
