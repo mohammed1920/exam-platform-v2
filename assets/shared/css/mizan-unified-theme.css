@@ -2156,3 +2156,11 @@ html body .lawyers-search input:focus{
   outline:0;
   box-shadow:none;
 }
+
+html body :is(.ji-search,.lawyers-search)>i{
+  position:static;
+  inset:auto;
+  transform:none;
+  z-index:auto;
+  flex:0 0 20px;
+}
