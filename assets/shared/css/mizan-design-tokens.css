@@ -537,6 +537,7 @@
   --mizan-judicial-entry-count-size:28px;
   --mizan-judicial-stat-min-width:110px;
   --mizan-judicial-search-max-width:330px;
+  --mizan-judicial-empty-state-max-width:540px;
   --mizan-judicial-entry-card-min-height-mobile:180px;
   --mizan-section-card-title-size:var(--mizan-font-size-md);
   --mizan-section-card-description-size:var(--mizan-font-size-compact);
