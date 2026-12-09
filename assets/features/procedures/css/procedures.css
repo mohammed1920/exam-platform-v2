@@ -86,11 +86,11 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .procedures-workf
 .procedures-category-title{font-size:var(--mizan-font-size-md);font-weight:800;line-height:1.6}
 .procedures-category-description{flex:1;color:var(--mizan-muted);font-size:var(--mizan-font-size-sm);line-height:1.75}
 .procedures-category-count{display:flex;align-items:center;gap:8px;color:var(--mizan-accent-text);font-weight:800}
-.procedures-search-panel{margin-top:var(--mizan-space-4);padding:var(--mizan-space-4);border:1px solid var(--mizan-procedures-search-border);border-radius:var(--mizan-radius-xl);background:var(--mizan-procedures-search-bg)}
+.procedures-search-panel{margin-top:var(--mizan-space-4);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .procedures-search-panel>label{display:flex;align-items:center;gap:10px;margin-bottom:var(--mizan-space-3);color:var(--mizan-procedures-search-fg);font-weight:800;line-height:1.6}
 .procedures-search-panel>label i{color:var(--mizan-procedures-search-action)}
-.procedures-search-field{display:flex;align-items:center;gap:8px;min-height:48px;padding-inline:12px;border:1px solid var(--mizan-procedures-search-input-border);border-radius:var(--mizan-radius-md);background:var(--mizan-procedures-search-input-bg)}
-.procedures-search-field:focus-within{border-color:var(--mizan-procedures-search-action);box-shadow:var(--mizan-shadow-focus-primary)}
+.procedures-search-field{display:flex;align-items:center;gap:8px;min-width:0}
+
 .procedures-search-field input{width:100%;min-width:0;padding:11px 2px;border:0;outline:0;background:transparent;color:var(--mizan-procedures-search-fg);font:inherit}
 .procedures-search-field input::placeholder{color:var(--mizan-procedures-search-muted);opacity:1}
 .procedures-search-field button{width:32px;height:32px;border:0;border-radius:9px;background:var(--mizan-procedures-search-clear-bg);color:var(--mizan-procedures-search-action);cursor:pointer}
