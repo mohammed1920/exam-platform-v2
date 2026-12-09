@@ -240,7 +240,7 @@
     if(!document.getElementById('platform-menu-trigger')){
       const b=document.createElement('button');
       b.id='platform-menu-trigger';
-      b.className='platform-menu-trigger';
+      b.className='platform-menu-trigger mizan-header-action';
       b.type='button';
       b.title='قائمة المنصة';
       b.setAttribute('aria-label','فتح القائمة الجانبية');
