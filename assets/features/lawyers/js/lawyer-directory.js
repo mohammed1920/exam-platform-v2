@@ -335,13 +335,17 @@
         const applicationId = form.dataset.applicationId;
         const profileId = form.dataset.profileId;
         if (!applicationId || !profileId) throw new Error('بيانات ملف المحامي غير مكتملة.');
-        const selectedImage = document.getElementById('lawyer-profile-image')?.files?.[0];
-        if (selectedImage) { const uploadedImage = await uploadLawyerProfileImage(selectedImage); data.logoUrl = uploadedImage.url; if (uploadedImage.fileId) data.logoFileId = uploadedImage.fileId; }
         const existing = await db.collection('lawyerEditRequests').where('applicantUid','==',user.uid).get();
         const hasPending = existing.docs.some(d => String(d.data().status || '').toLowerCase() === 'pending');
         if (hasPending) {
           setFormStatus('لديك تعديل قيد المراجعة بالفعل. انتظر قرار الإدارة قبل إرسال تعديل جديد.', true);
           return;
+        }
+        const selectedImage = document.getElementById('lawyer-profile-image')?.files?.[0];
+        if (selectedImage) {
+          const uploadedImage = await uploadLawyerProfileImage(selectedImage);
+          data.logoUrl = uploadedImage.url;
+          if (uploadedImage.fileId) data.logoFileId = uploadedImage.fileId;
         }
         await db.collection('lawyerEditRequests').add({
           applicantUid: user.uid,
