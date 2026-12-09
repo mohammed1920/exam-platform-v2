@@ -511,6 +511,10 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --search-focus-halo:0 0 0 3px rgba(37,99,235,.15);
 }
 
+:root{
+  --mizan-shadow-control-hover:var(--mizan-shadow-card-raised);
+}
+
 /* ===== Central button elevation tokens ===== */
 :root{
   --mizan-btn-primary-shadow:0 7px 16px color-mix(in srgb,var(--mizan-btn-primary-glow) 18%,transparent);
