@@ -1377,6 +1377,21 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     }catch(e){console.error(e);setStatus('تعذر حفظ تعديلات المحامي. تحقق من الصلاحيات.',true);}
   }
 
+  async function deleteLawyerImageFromImageKit(fileId,ownerUid){
+    if(!fileId||!ownerUid)return {deleted:false,skipped:true};
+    const user=window.publicAuth?.user;
+    const token=await user?.getIdToken();
+    if(!token)throw new Error('انتهت جلسة الإدارة. سجّل الدخول مجدداً.');
+    const response=await fetch('/api/lawyer-imagekit-delete',{
+      method:'POST',
+      headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({fileId,ownerUid})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||result.deleted!==true)throw new Error(result.error||'تعذر حذف الصورة من ImageKit.');
+    return result;
+  }
+
   async function approveLawyerEditRequest(request){
     if(!request||!confirm('هل تريد اعتماد تعديلات بيانات هذا المحامي ونشرها؟'))return;
     try{
@@ -1386,8 +1401,9 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const applicationId=String(request.applicationId||'').trim();
       if(!applicationId)throw new Error('طلب التعديل لا يرتبط بطلب محامٍ صالح.');
       const applicationRef=db.collection('lawyerApplications').doc(applicationId);
-      const allowedFields=['name','governorate','district','phone','office','address','specializations','workingHours','description','logoUrl','logoFileId'];
-
+      let oldImageFileId='';
+      let newImageFileId='';
+      let imageOwnerUid='';
       await db.runTransaction(async transaction=>{
         const requestSnap=await transaction.get(requestRef);
         const profileSnap=await transaction.get(profileRef);
@@ -1419,6 +1435,9 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         }
 
         const submitted=freshRequest.data&&typeof freshRequest.data==='object'?freshRequest.data:{};
+        oldImageFileId=String(profile.logoFileId||'').trim();
+        newImageFileId=String(submitted.logoFileId||profile.logoFileId||'').trim();
+        imageOwnerUid=String(freshRequest.applicantUid||'').trim();
         const updateData={};
         const stringFields=['name','governorate','district','phone','office','address','workingHours','description','logoUrl','logoFileId'];
         stringFields.forEach(key=>{
@@ -1448,9 +1467,20 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         });
       });
 
+      let cleanupWarning=false;
+      if(oldImageFileId&&newImageFileId&&oldImageFileId!==newImageFileId){
+        try{
+          await deleteLawyerImageFromImageKit(oldImageFileId,imageOwnerUid);
+          await requestRef.update({oldImageCleanupStatus:'deleted',oldImageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});
+        }catch(cleanupError){
+          cleanupWarning=true;
+          console.error('Old lawyer image cleanup failed; it can be retried safely:',cleanupError);
+          await requestRef.update({oldImageCleanupStatus:'pending',oldImageCleanupError:String(cleanupError.message||cleanupError).slice(0,240),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(error=>console.error('Could not record old image cleanup state:',error));
+        }
+      }
       await loadLawyerManagement();
       if(window.lawyerDirectory?.load)window.lawyerDirectory.load();
-      setStatus('تم اعتماد تعديل بيانات المحامي.',false);
+      setStatus(cleanupWarning?'تم اعتماد التعديل ونشر الصورة الجديدة، لكن تعذر حذف الصورة القديمة من ImageKit. يلزم إعادة محاولة التنظيف.':'تم اعتماد التعديل ونشر الصورة الجديدة وحذف الصورة القديمة من ImageKit.',cleanupWarning);
     }catch(e){
       console.error('Lawyer edit request approval failed:',e);
       setStatus('تعذر اعتماد التعديل. تحقق من ارتباط الطلب بملف المحامي وطلبه الأصلي.',true);
@@ -1460,8 +1490,23 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   async function rejectLawyerEditRequest(request){
     if(!request||!confirm('هل تريد رفض طلب تعديل بيانات هذا المحامي؟'))return;
     try{
-      await window.publicAuth.firestore.collection('lawyerEditRequests').doc(request.id).update({status:'rejected',reviewedBy:window.publicAuth.user.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-      await loadLawyerEditRequests();setStatus('تم رفض طلب التعديل.',false);
+      const requestRef=window.publicAuth.firestore.collection('lawyerEditRequests').doc(request.id);
+      await requestRef.update({status:'rejected',reviewedBy:window.publicAuth.user.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      const submitted=request.data&&typeof request.data==='object'?request.data:{};
+      const rejectedFileId=String(submitted.logoFileId||'').trim();
+      let cleanupWarning=false;
+      if(rejectedFileId){
+        try{
+          await deleteLawyerImageFromImageKit(rejectedFileId,String(request.applicantUid||''));
+          await requestRef.update({rejectedImageCleanupStatus:'deleted',rejectedImageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});
+        }catch(cleanupError){
+          cleanupWarning=true;
+          console.error('Rejected lawyer image cleanup failed:',cleanupError);
+          await requestRef.update({rejectedImageCleanupStatus:'pending',rejectedImageCleanupError:String(cleanupError.message||cleanupError).slice(0,240)}).catch(error=>console.error('Could not record rejected image cleanup state:',error));
+        }
+      }
+      await loadLawyerEditRequests();
+      setStatus(cleanupWarning?'تم رفض التعديل، لكن تعذر حذف الصورة المرفوضة من ImageKit.':'تم رفض طلب التعديل وحذف الصورة الجديدة غير المعتمدة من ImageKit.',cleanupWarning);
     }catch(e){console.error(e);setStatus('تعذر رفض التعديل.',true);}
   }
 
