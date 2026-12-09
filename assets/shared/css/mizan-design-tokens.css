@@ -525,6 +525,8 @@
 
 /* Shared section-card geometry and type scale. */
 :root{
+  --mizan-section-card-border-width:1px;
+  --mizan-section-card-badge-padding:var(--mizan-space-1) var(--mizan-space-2-5);
   --mizan-section-card-radius:var(--mizan-radius-lg);
   --mizan-section-card-icon-radius:var(--mizan-radius-compact);
   --mizan-section-card-min-height:168px;
