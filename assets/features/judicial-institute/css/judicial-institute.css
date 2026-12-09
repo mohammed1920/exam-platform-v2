@@ -32,7 +32,7 @@
 .ji-count{color:var(--mizan-muted);font-size:var(--mizan-font-size-xs)}
 .ji-year-filters{display:flex;gap:var(--mizan-space-3);margin-bottom:var(--mizan-space-4)}
 .ji-year-filters label{display:grid;gap:6px;min-width:130px;color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);font-weight:700}
-.ji-year-filters select,.ji-search input{width:100%;min-height:42px;padding:var(--mizan-space-2) var(--mizan-space-3);border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-control);background:var(--mizan-surface);color:var(--mizan-text);font:inherit}
+.ji-year-filters select{width:100%;min-height:42px;padding:var(--mizan-space-2) var(--mizan-space-3);border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-control);background:var(--mizan-surface);color:var(--mizan-text);font:inherit}
 .ji-year-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--mizan-space-3);width:100%;min-width:0}
 .ji-year-card{position:relative;min-width:0;max-width:100%;display:grid;justify-items:start;gap:7px;min-height:132px;padding:var(--mizan-space-4);border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-xl);color:var(--mizan-text);text-align:right;cursor:pointer;transition:var(--mizan-transition-standard)}
 .ji-year-card:hover,.ji-subject-card:hover{transform:translateY(-2px);border-color:var(--mizan-primary-500);box-shadow:var(--mizan-shadow-card-raised)}
@@ -55,8 +55,6 @@
 .ji-subject-card>i{color:var(--mizan-primary-500)}
 .ji-question-toolbar{align-items:center}
 .ji-search{position:relative;display:flex;align-items:center;gap:8px;width:min(100%,330px);color:var(--mizan-muted)}
-.ji-search input{padding-inline-start:38px}
-.ji-search>i{position:absolute;right:13px;z-index:1}
 .ji-question-list{display:grid;gap:var(--mizan-space-3)}
 .ji-question-card{min-width:0;padding:var(--mizan-space-4);border:1px solid var(--mizan-border);border-inline-end:3px solid var(--mizan-primary-500);border-radius:var(--mizan-radius-xl);background:var(--mizan-card);color:var(--mizan-text);box-shadow:var(--mizan-shadow-card-rest);transition:border-color var(--mizan-duration-ui),box-shadow var(--mizan-duration-ui)}
 .ji-question-card:hover{border-color:var(--mizan-primary-400);border-inline-end-color:var(--mizan-primary-500);box-shadow:var(--mizan-shadow-card-raised)}
