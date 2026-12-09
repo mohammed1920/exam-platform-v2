@@ -532,6 +532,12 @@
   --mizan-section-card-wide-min-height:84px;
   --mizan-section-card-icon-size:40px;
   --mizan-judicial-subject-icon-size:44px;
+  --mizan-judicial-entry-icon-size:48px;
+  --mizan-judicial-entry-icon-size-mobile:42px;
+  --mizan-judicial-entry-count-size:28px;
+  --mizan-judicial-stat-min-width:110px;
+  --mizan-judicial-search-max-width:330px;
+  --mizan-judicial-entry-card-min-height-mobile:180px;
   --mizan-section-card-title-size:var(--mizan-font-size-md);
   --mizan-section-card-description-size:var(--mizan-font-size-compact);
   --mizan-section-card-badge-size:var(--mizan-font-size-xs);
