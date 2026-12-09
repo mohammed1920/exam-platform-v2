@@ -360,7 +360,7 @@
     const grid=document.getElementById('petition-template-grid');if(!grid)return;const q=String(query||'').trim().toLowerCase();
     const filtered=items.filter(t=>!q||[t.name,t.category,t.description].join(' ').toLowerCase().includes(q));
     const count=document.getElementById('petition-count');if(count)count.textContent=filtered.length+' نموذج';
-    grid.innerHTML=filtered.length?filtered.map(t=>'<div class="petition-template-card-wrap"><button type="button" class="petition-template-card" data-template="'+esc(t.uid)+'"><div class="petition-template-icon"><i class="'+esc(t.icon||'fas fa-file-signature')+'"></i></div><div><span>'+esc(category.name)+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.description||'نموذج قابل للتعبئة والتعديل')+'</p></div><b>فتح النموذج ←</b></button>'+favoriteButtonHtml(t.uid)+'</div>').join(''):'<div class="petition-empty">لا توجد نماذج مطابقة حالياً.</div>';
+    grid.innerHTML=filtered.length?filtered.map(t=>'<div class="petition-template-card-wrap"><button type="button" class="petition-template-card" data-template="'+esc(t.uid)+'"><div class="petition-template-icon"><i class="'+esc(t.icon||'fas fa-file-signature')+'"></i></div><div><span>'+esc(category.name)+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.description||'نموذج قابل للتعبئة والتعديل')+'</p></div><b>فتح النموذج ←</b></button>'+favoriteButtonHtml(t.uid)+'</div>').join(''):('<div class="petition-empty">'+(q?'لا توجد نماذج مطابقة حالياً.':'لا توجد نماذج منشورة في هذا القسم حالياً. يمكنك إضافة النماذج من لوحة الإدارة.')+'</div>');
     grid.querySelectorAll('[data-template]').forEach(btn=>btn.onclick=()=>start(btn.dataset.template));
     bindFavoriteButtons(grid,()=>drawTemplateCards(query,category,items));
   }

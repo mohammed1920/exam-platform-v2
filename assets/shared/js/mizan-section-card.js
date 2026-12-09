@@ -9,16 +9,14 @@
   function renderGrid(items) {
     const cards = (Array.isArray(items) ? items : []).map(item => {
       const count = Math.max(0, Number(item.count) || 0);
-      const disabled = item.disabled === true || count === 0;
+      const disabled = item.disabled === true;
       const wide = item.variant === 'wide';
       const classes = [
         'mizan-section-card',
         wide ? 'mizan-section-card--wide' : '',
         disabled ? 'mizan-section-card--disabled' : ''
       ].filter(Boolean).join(' ');
-      const badge = count > 0
-        ? '<b>' + count.toLocaleString('en-US') + '</b><span>' + escapeHtml(item.unit || '') + '</span>'
-        : '<span>قريبًا</span>';
+      const badge = '<b>' + count.toLocaleString('en-US') + '</b><span>' + escapeHtml(item.unit || '') + '</span>';
       const content = '<span class="mizan-section-card__icon" aria-hidden="true"><i class="' +
         escapeHtml(item.icon || 'fas fa-file-lines') + '"></i></span>' +
         '<span class="mizan-section-card__copy"><strong class="mizan-section-card__title">' +
