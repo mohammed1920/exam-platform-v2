@@ -545,7 +545,7 @@
       '';
     const stage=list.querySelector('.lawyer-carousel-stage'),mobile=window.matchMedia('(max-width: 700px)').matches;
     const stageWidth=stage.clientWidth||list.clientWidth;
-    const shift=stageWidth*(mobile?0.095:0.14);
+    const shift=stageWidth*0.095;
     lastLawyerCarouselWidth=list.clientWidth||lastLawyerCarouselWidth;
     stage.querySelectorAll('[data-lawyer-card]').forEach(card=>{
       const offset=Number(card.dataset.offset)||0,distance=Math.abs(offset),img=card.querySelector('.lawyer-card-photo img');
