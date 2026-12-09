@@ -142,15 +142,15 @@
     const root=document.getElementById('petition-browse');if(!root)return;
     const saved=readFavorites();const available=saved.map(uid=>state.petitionIndex.find(item=>String(item.uid)===uid)).filter(Boolean);
     if(available.length!==saved.length)writeFavorites(available.map(item=>String(item.uid)));
-    const cards=available.map(item=>{const category=state.categories.find(entry=>entry.id===item.categoryId);return '<div class="petition-template-card-wrap"><button type="button" class="petition-template-card" data-favorite-template="'+esc(item.uid)+'"><div class="petition-template-icon"><i class="'+esc(item.icon||'fas fa-file-signature')+'" aria-hidden="true"></i></div><div><span>'+esc(category?.name||'نموذج قانوني')+'</span><h3>'+esc(item.name||'عريضة قانونية')+'</h3><p>'+esc(item.description||'نموذج قابل للتعبئة والتعديل')+'</p></div><b>فتح النموذج ←</b></button>'+favoriteButtonHtml(item.uid)+'</div>';}).join('');
-    root.innerHTML='<div class="petition-favorites-head"><button type="button" class="back-btn" id="petition-favorites-back"><i class="fas fa-arrow-right"></i> العودة إلى الرئيسية</button><div><span class="petition-favorites-eyebrow"><i class="fas fa-star" aria-hidden="true"></i> مكتبتك القانونية</span><h2>المفضلة</h2><p>النماذج التي حفظتها على هذا الجهاز.</p></div><span class="petition-favorites-count">'+available.length.toLocaleString('ar-IQ')+' نموذج</span></div><div class="petition-template-grid petition-favorites-grid">'+(cards||'<div class="petition-empty petition-favorites-empty"><i class="far fa-star" aria-hidden="true"></i><strong>لا توجد عرائض محفوظة حتى الآن</strong><span>أضف العرائض التي تحتاجها إلى المفضلة لتصل إليها بسرعة.</span></div>')+'</div>';
+    const cards=available.map(item=>{const category=state.categories.find(entry=>entry.id===item.categoryId);return '<div class="petition-template-card-wrap"><button type="button" class="petition-template-card" data-favorite-template="'+esc(item.uid)+'"><div class="petition-template-icon"><i class="'+esc(item.icon||'fas fa-file-signature')+'" aria-hidden="true"></i></div><div><span>'+esc(category?.name||'نموذج قانوني')+'</span><h3>'+esc(item.name||'نموذج قانوني')+'</h3><p>'+esc(item.description||'نموذج قابل للتعبئة والتعديل')+'</p></div><b>فتح النموذج ←</b></button>'+favoriteButtonHtml(item.uid)+'</div>';}).join('');
+    root.innerHTML='<div class="petition-favorites-head"><button type="button" class="back-btn" id="petition-favorites-back"><i class="fas fa-arrow-right"></i> العودة إلى الرئيسية</button><div><span class="petition-favorites-eyebrow"><i class="fas fa-star" aria-hidden="true"></i> مكتبتك القانونية</span><h2>المفضلة</h2><p>النماذج التي حفظتها على هذا الجهاز.</p></div><span class="petition-favorites-count">'+available.length.toLocaleString('ar-IQ')+' نموذج</span></div><div class="petition-template-grid petition-favorites-grid">'+(cards||'<div class="petition-empty petition-favorites-empty"><i class="far fa-star" aria-hidden="true"></i><strong>لا توجد نماذج محفوظة حتى الآن</strong><span>أضف النماذج التي تحتاجها إلى المفضلة لتصل إليها بسرعة.</span></div>')+'</div>';
     root.querySelector('#petition-favorites-back')?.addEventListener('click',()=>window.app?.navigateTo('home'));
     root.querySelectorAll('[data-favorite-template]').forEach(button=>button.addEventListener('click',()=>{const item=state.petitionIndex.find(entry=>String(entry.uid)===button.dataset.favoriteTemplate);if(!item)return;state.categoryId=item.categoryId;state.templates=state.petitionIndex.filter(entry=>entry.categoryId===item.categoryId);state.categoryTemplates[item.categoryId]=state.templates;start(item.uid);}));
     bindFavoriteButtons(root,renderFavorites);
   }
   function renderHome(){
     const root=document.getElementById('petitions-section');if(!root)return;
-    root.innerHTML='<div class="petitions-shell"><div class="petitions-hero mizan-section-hero"><div class="mizan-section-hero-heading"><span class="mizan-section-hero-icon" aria-hidden="true"><i class="fas fa-file-signature"></i></span><h2>العرائض والطلبات</h2></div><p>اختر العريضة، اقرأها، ثم عدّل نصها بحرية واحفظها أو اطبعها.</p></div><div id="petition-browse"></div></div>';
+    root.innerHTML='<div class="petitions-shell"><div class="petitions-hero mizan-section-hero"><div class="mizan-section-hero-heading"><span class="mizan-section-hero-icon" aria-hidden="true"><i class="fas fa-file-signature"></i></span><h2>العرائض والطلبات</h2></div><p>اختر النموذج، اقرأه، ثم عدّل نصها بحرية واحفظها أو اطبعها.</p></div><div id="petition-browse"></div></div>';
 
   }
   function renderLoadError(message){const root=document.getElementById('petition-browse');if(root)root.innerHTML='<div class="petition-empty">'+esc(message)+' <button type="button" id="petition-retry">إعادة المحاولة</button></div>';const b=document.getElementById('petition-retry');if(b)b.onclick=()=>open();}
@@ -336,7 +336,7 @@
     if(!meta)return;
     const root=document.getElementById('petitions-section');if(!root)return;
     if(pushHistory)window.app.navigateTo('petitions',{parentView:'petitions',petitionLevel:'document',categoryId:state.categoryId,templateUid:uid});
-    root.innerHTML='<div class="petitions-shell"><button class="back-btn" id="petition-loading-back"><i class="fas fa-arrow-right"></i> العودة للنماذج</button><div class="petition-loading">جاري تحميل العريضة...</div></div>';
+    root.innerHTML='<div class="petitions-shell"><button class="back-btn" id="petition-loading-back"><i class="fas fa-arrow-right"></i> العودة للنماذج</button><div class="petition-loading">جاري تحميل النموذج...</div></div>';
     document.getElementById('petition-loading-back').onclick=()=>navigateBack('category');
     try{
       state.template=await loadDocument(uid);
@@ -351,7 +351,7 @@
       renderDocument();
     }catch(e){
       if(state.categoryId!==categoryId)return;
-      root.innerHTML='<div class="petitions-shell"><button class="back-btn" id="petition-load-fail-back">العودة للنماذج</button><div class="petition-empty">تعذر تحميل العريضة. حاول مرة أخرى.</div></div>';
+      root.innerHTML='<div class="petitions-shell"><button class="back-btn" id="petition-load-fail-back">العودة للنماذج</button><div class="petition-empty">تعذر تحميل النموذج. حاول مرة أخرى.</div></div>';
       document.getElementById('petition-load-fail-back').onclick=()=>navigateBack('category');
     }
   }
@@ -470,8 +470,8 @@
     const root=document.getElementById('petitions-section'),t=state.template;
     if(!root||!t)return;
     root.innerHTML='<div class="petitions-shell petition-document-shell"><button class="back-btn" id="petition-document-back"><i class="fas fa-arrow-right"></i> النماذج</button>'+documentHeader()+brandingToggleHtml()+
-      '<div class="petition-live-preview petition-document-preview" aria-label="معاينة العريضة بحجم A4"><iframe class="petition-a4-preview-frame" title="معاينة العريضة بحجم A4" tabindex="0"></iframe></div>'+
-      '<div class="petition-document-actions">'+favoriteButtonHtml(t.uid)+'<button type="button" class="petition-primary" id="petition-edit"><i class="fas fa-pen-to-square"></i> تعديل العريضة</button></div></div>';
+      '<div class="petition-live-preview petition-document-preview" aria-label="معاينة المستند بحجم A4"><iframe class="petition-a4-preview-frame" title="معاينة المستند بحجم A4" tabindex="0"></iframe></div>'+
+      '<div class="petition-document-actions">'+favoriteButtonHtml(t.uid)+'<button type="button" class="petition-primary" id="petition-edit"><i class="fas fa-pen-to-square"></i> تعديل المستند</button></div></div>';
     const documentPreview=root.querySelector('.petition-document-preview');
     const documentFrame=documentPreview?.querySelector('.petition-a4-preview-frame');
     if(documentFrame&&documentPreview)fitPetitionPreview(documentFrame,documentPreview,true);
@@ -488,7 +488,7 @@
     const root=document.getElementById('petitions-section'),t=state.template;
     if(!root||!t)return;
     root.innerHTML='<div class="petitions-shell petition-editor-shell"><button class="back-btn" id="petition-editor-back"><i class="fas fa-arrow-right"></i> العودة للقراءة</button>'+documentHeader()+
-      '<div class="petition-editor-branding">'+brandingToggleHtml()+'<input type="file" id="petition-logo-file" accept="image/*" hidden></div><div class="petition-editor-panel"><div class="petition-editor-toolbar" role="toolbar" aria-label="أدوات تنسيق العريضة">'+
+      '<div class="petition-editor-branding">'+brandingToggleHtml()+'<input type="file" id="petition-logo-file" accept="image/*" hidden></div><div class="petition-editor-panel"><div class="petition-editor-toolbar" role="toolbar" aria-label="أدوات تنسيق المستند">'+
       '<label class="petition-font-size-control" title="حجم الخط">حجم الخط <select id="petition-font-size" aria-label="اختيار حجم الخط"><option value="">اختر</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="20" selected>20</option><option value="22">22</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="36">36</option><option value="40">40</option><option value="48">48</option></select></label>'+
       '<span class="petition-editor-separator"></span>'+
       '<button type="button" data-indent-step="1" aria-label="إزاحة إلى اليمين" title="إزاحة إلى اليمين"><i class="fas fa-indent fa-flip-horizontal"></i></button>'+
@@ -505,9 +505,9 @@
       '<button type="button" data-command="insertOrderedList" title="قائمة مرقمة">١. قائمة</button>'+
       '<button type="button" data-command="undo" aria-label="تراجع" title="تراجع"><i class="fas fa-rotate-left"></i></button>'+
       '<button type="button" data-command="redo" aria-label="إعادة" title="إعادة"><i class="fas fa-rotate-right"></i></button>'+
-      '</div><div class="petition-editor-page-wrap" id="petition-editor-page-wrap"><div class="petition-editor-pages" id="petition-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="تحرير العريضة كاملة" dir="rtl">' + petitionEditorPagesHtml(plainTextToEditor(state.editedBody),state.branded?normalizeLetterheadHtml(state.editedLetterhead||letterheadHtml(),true):'') + '</div></div></div>'+
-      '<div class="petition-live-preview" id="petition-live-preview" aria-label="معاينة ورقة A4" hidden><iframe class="petition-a4-preview-frame" title="معاينة العريضة بحجم A4" tabindex="0"></iframe></div>'+
-      '<div class="petition-document-actions petition-editor-actions" role="group" aria-label="إجراءات العريضة"><button type="button" class="petition-secondary" id="petition-editor-cancel">إلغاء التعديلات</button><button type="button" class="petition-secondary" id="petition-editor-save">حفظ نسخة العمل</button><button type="button" class="petition-secondary" id="petition-editor-restore"><i class="fas fa-rotate-left"></i> استعادة النص الأصلي</button><button type="button" class="petition-primary" id="petition-editor-preview"><i class="fas fa-eye"></i> معاينة</button><button type="button" class="petition-primary" id="petition-editor-print"><i class="fas fa-print"></i> طباعة / حفظ PDF</button><button type="button" class="petition-secondary" id="petition-editor-word">تصدير Word</button></div></div>';
+      '</div><div class="petition-editor-page-wrap" id="petition-editor-page-wrap"><div class="petition-editor-pages" id="petition-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="تحرير المستند كاملاً" dir="rtl">' + petitionEditorPagesHtml(plainTextToEditor(state.editedBody),state.branded?normalizeLetterheadHtml(state.editedLetterhead||letterheadHtml(),true):'') + '</div></div></div>'+
+      '<div class="petition-live-preview" id="petition-live-preview" aria-label="معاينة ورقة A4" hidden><iframe class="petition-a4-preview-frame" title="معاينة المستند بحجم A4" tabindex="0"></iframe></div>'+
+      '<div class="petition-document-actions petition-editor-actions" role="group" aria-label="إجراءات المستند"><button type="button" class="petition-secondary" id="petition-editor-cancel">إلغاء التعديلات</button><button type="button" class="petition-secondary" id="petition-editor-save">حفظ نسخة العمل</button><button type="button" class="petition-secondary" id="petition-editor-restore"><i class="fas fa-rotate-left"></i> استعادة النص الأصلي</button><button type="button" class="petition-primary" id="petition-editor-preview"><i class="fas fa-eye"></i> معاينة</button><button type="button" class="petition-primary" id="petition-editor-print"><i class="fas fa-print"></i> طباعة / حفظ PDF</button><button type="button" class="petition-secondary" id="petition-editor-word">تصدير Word</button></div></div>';
     const editor=document.getElementById('petition-rich-editor');
     const editorPageWrap=document.getElementById('petition-editor-page-wrap');
     if(editor&&editorPageWrap){paginatePetitionEditor(editor);fitPetitionEditorPage(editor,editorPageWrap);}
@@ -706,7 +706,7 @@
       const hasUnsavedChanges=editor.innerHTML!==savedEditorHtml;
       syncEditorContent(editor);
       if(hasUnsavedChanges){
-        const leave=window.confirm('تنبيه: الرجوع الآن سيؤدي إلى فقدان التعديلات التي لم تحفظها كنسخة عمل. هل تريد الرجوع إلى معاينة العريضة؟');
+        const leave=window.confirm('تنبيه: الرجوع الآن سيؤدي إلى فقدان التعديلات التي لم تحفظها كنسخة عمل. هل تريد الرجوع إلى معاينة المستند؟');
         if(!leave)return;
         state.editedBody=state.savedBody??t.body;
         state.editedLetterhead=state.savedLetterhead||'';
@@ -718,7 +718,7 @@
     document.getElementById('petition-editor-cancel').onclick=()=>{state.editedBody=state.savedBody??t.body;state.editedLetterhead=state.savedLetterhead||'';renderDocument();};
     document.getElementById('petition-editor-save').onclick=()=>{if(saveDraft(editor)){savedEditorHtml=editor.innerHTML;state.editorSavedHtml=savedEditorHtml;}};
     document.getElementById('petition-editor-restore').onclick=()=>{
-      if(!window.confirm('هل تريد استعادة النص الأصلي للعريضة؟ ستُحذف نسخة العمل المحفوظة لهذا النموذج.'))return;
+      if(!window.confirm('هل تريد استعادة النص الأصلي للمستند؟ ستُحذف نسخة العمل المحفوظة لهذا النموذج.'))return;
       state.editedBody=plainTextToEditor(t.body);
       state.savedBody=state.editedBody;
       state.editedLetterhead='';
@@ -1209,7 +1209,7 @@
     const html=buildPrintHtml();if(!html)return;
     const blob=new Blob(['\ufeff',html],{type:'application/msword'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download=(state.template.name||'عريضة').replace(/[\\/:*?"<>|]/g,'_')+'.doc';a.click();
+    a.download=(state.template.name||'مستند').replace(/[\\/:*?"<>|]/g,'_')+'.doc';a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
   async function restoreHistoryState(historyState={}){
@@ -1250,7 +1250,7 @@
     const editor=document.getElementById('petition-rich-editor');
     const hasUnsavedChanges=!!editor&&editor.innerHTML!==(state.editorSavedHtml??'');
     if(hasUnsavedChanges){
-      const leave=window.confirm('تنبيه: الرجوع الآن سيؤدي إلى فقدان التعديلات التي لم تحفظها كنسخة عمل. هل تريد الخروج من محرر العريضة؟');
+      const leave=window.confirm('تنبيه: الرجوع الآن سيؤدي إلى فقدان التعديلات التي لم تحفظها كنسخة عمل. هل تريد الخروج من محرر المستند؟');
       if(!leave){
         // popstate has already moved one entry back; restore the editor entry so
         // Android's physical Back button leaves the user in the same editor.
