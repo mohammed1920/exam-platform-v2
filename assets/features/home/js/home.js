@@ -155,7 +155,7 @@
         if (!document.querySelector('link[data-lawyer-directory-css]')) {
           const css = document.createElement('link');
           css.rel = 'stylesheet';
-          css.href = 'assets/features/lawyers/css/lawyer-directory.css?v=4.4';
+          css.href = 'assets/features/lawyers/css/lawyer-directory.css?v=4.5';
           css.dataset.lawyerDirectoryCss = '1';
           document.head.appendChild(css);
         }
@@ -166,7 +166,7 @@
           return;
         }
         const script = document.createElement('script');
-        script.src = 'assets/features/lawyers/js/lawyer-directory.js?v=2.4';
+        script.src = 'assets/features/lawyers/js/lawyer-directory.js?v=2.5';
         script.dataset.lawyerDirectory = '1';
         script.onload = finish;
         script.onerror = () => reject(new Error('تعذر تحميل دليل المحامين'));
