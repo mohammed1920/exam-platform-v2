@@ -295,7 +295,7 @@
     const uploadData = await uploadResponse.json().catch(()=>({}));
     if (!uploadResponse.ok || !uploadData.url) throw new Error(uploadData.message || 'فشل رفع الصورة إلى مخزن الصور.');
     setStatus('اكتمل رفع الصورة. ستُنشر بعد موافقة الإدارة على التعديل.');
-    return String(uploadData.url);
+    return { url:String(uploadData.url), fileId:String(uploadData.fileId || '') };
   }
 
   async function submitApplication(event) {
@@ -336,7 +336,7 @@
         const profileId = form.dataset.profileId;
         if (!applicationId || !profileId) throw new Error('بيانات ملف المحامي غير مكتملة.');
         const selectedImage = document.getElementById('lawyer-profile-image')?.files?.[0];
-        if (selectedImage) data.logoUrl = await uploadLawyerProfileImage(selectedImage);
+        if (selectedImage) { const uploadedImage = await uploadLawyerProfileImage(selectedImage); data.logoUrl = uploadedImage.url; if (uploadedImage.fileId) data.logoFileId = uploadedImage.fileId; }
         const existing = await db.collection('lawyerEditRequests').where('applicantUid','==',user.uid).get();
         const hasPending = existing.docs.some(d => String(d.data().status || '').toLowerCase() === 'pending');
         if (hasPending) {
