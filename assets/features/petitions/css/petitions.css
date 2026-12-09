@@ -31,10 +31,7 @@
   align-items:center;
   gap:var(--mizan-gap-small);
   flex:1;
-  padding:11px var(--mizan-space-inset-medium);
-  border:1px solid var(--mizan-petition-search-border);
-  border-radius:var(--mizan-radius-md);
-  background:var(--mizan-petition-search-bg);
+  min-width:0;
 }
 .petition-tools label i{
   color:var(--mizan-primary-500);
