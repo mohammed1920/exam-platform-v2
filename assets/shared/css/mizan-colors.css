@@ -654,7 +654,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
 :root{
   --mizan-petition-hero-bg:var(--mizan-gradient-intro-petitions);
   --mizan-petition-template-bg:var(--mizan-card);
-  --mizan-petition-category-bg:linear-gradient(145deg,#142B49 0%,#1C3D66 58%,#24518A 100%);
   --mizan-petition-light-surface-gradient:var(--mizan-card);
 }
 
@@ -729,7 +728,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-home-hero-secondary-hover:var(--mizan-glass-white-050);
 }
 html:is([data-theme="light"],[data-admin-theme="light"]){
-  --mizan-petition-category-bg:linear-gradient(145deg,#FFFFFF 0%,#F0F6FF 58%,#E2EEFF 100%);
   --mizan-home-card-books-bg:linear-gradient(115deg,color-mix(in srgb,#DCEBFF 90%,transparent),color-mix(in srgb,#C6DCFA 88%,transparent));
   --mizan-home-card-petitions-bg:linear-gradient(115deg,color-mix(in srgb,#E6F0FF 92%,transparent),color-mix(in srgb,#D0E3FC 90%,transparent));
   --mizan-home-card-lawyers-bg:linear-gradient(115deg,color-mix(in srgb,#EAF2FF 92%,transparent),color-mix(in srgb,#D6E5FA 90%,transparent));
@@ -938,8 +936,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-procedures-success-border:var(--mizan-success-200);
   --mizan-procedures-success-fg:#065f46;
   --mizan-procedures-success-muted:var(--mizan-success-700);
-  --mizan-procedures-category-bg:#e8effd;
-  --mizan-procedures-category-fg:var(--mizan-primary-600);
   --mizan-procedures-workflow-bg:var(--mizan-bg-light);
   --mizan-procedures-workflow-fg:#334155;
   --mizan-procedures-error-border:var(--mizan-danger-500);
@@ -962,8 +958,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-procedures-success-border:var(--mizan-success-200);
   --mizan-procedures-success-fg:#065f46;
   --mizan-procedures-success-muted:var(--mizan-success-700);
-  --mizan-procedures-category-bg:#e8effd;
-  --mizan-procedures-category-fg:var(--mizan-primary-600);
   --mizan-procedures-workflow-bg:var(--mizan-bg-light);
   --mizan-procedures-workflow-fg:#334155;
 }
@@ -972,23 +966,12 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]){
   --mizan-procedures-success-border:#065f46;
   --mizan-procedures-success-fg:var(--mizan-success-200);
   --mizan-procedures-success-muted:#6ee7b7;
-  --mizan-procedures-category-bg:#1e3a8a;
-  --mizan-procedures-category-fg:#dbeafe;
   --mizan-procedures-workflow-bg:#1e293b;
   --mizan-procedures-workflow-fg:#e2e8f0;
 }
 
 /* Procedure section-only-search tokens. */
 :root{
-  --mizan-procedures-card-fg:var(--mizan-heading-dark);
-  --mizan-procedures-card-muted:var(--mizan-ice);
-  --mizan-procedures-card-action:var(--mizan-accent-text);
-  --mizan-procedures-card-border:var(--mizan-border);
-  --mizan-procedures-card-border-hover:var(--mizan-primary-500);
-  --mizan-procedures-card-civil-bg:var(--mizan-card);
-  --mizan-procedures-card-criminal-bg:var(--mizan-card);
-  --mizan-procedures-card-administrative-bg:var(--mizan-card);
-  --mizan-procedures-card-personal-bg:var(--mizan-card);
   --mizan-procedures-search-fg:var(--mizan-heading-dark);
   --mizan-procedures-search-muted:var(--mizan-muted-dark);
   --mizan-procedures-search-action:var(--mizan-primary-300);
@@ -1000,15 +983,6 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]){
   --mizan-procedures-results-card-bg:var(--mizan-surface-dark);
 }
 html:is([data-theme="light"],[data-admin-theme="light"]){
-  --mizan-procedures-card-fg:var(--mizan-heading-light);
-  --mizan-procedures-card-muted:var(--mizan-text-light);
-  --mizan-procedures-card-action:var(--mizan-accent-text);
-  --mizan-procedures-card-border:var(--mizan-border);
-  --mizan-procedures-card-border-hover:var(--mizan-primary-500);
-  --mizan-procedures-card-civil-bg:var(--mizan-card);
-  --mizan-procedures-card-criminal-bg:var(--mizan-card);
-  --mizan-procedures-card-administrative-bg:var(--mizan-card);
-  --mizan-procedures-card-personal-bg:var(--mizan-card);
   --mizan-procedures-search-fg:var(--mizan-heading-light);
   --mizan-procedures-search-muted:var(--mizan-muted-strong-light);
   --mizan-procedures-search-action:var(--mizan-primary-700);
