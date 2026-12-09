@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 21:06:37",
+  "generated_at": "2026-12-09 08:57:49",
   "items": [
     {
       "question_id": 910,
@@ -110,6 +110,26 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_c1c0e68e77b1af3b8a87"
+    },
+    {
+      "question_id": 923,
+      "field": "question",
+      "flagged_word": "ال",
+      "original": "ال يعتبر ............ من التزامات الراهن بمقتضى عقد الرهن (التسليم ركن مو التزام بالقانون العراقي )",
+      "corrected": "لا يعتبر ............ من التزامات الراهن بمقتضى عقد الرهن (التسليم ركن مو التزام بالقانون العراقي )",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_822b6e3594bb0cd04f85"
+    },
+    {
+      "question_id": 924,
+      "field": "option_2",
+      "flagged_word": "ال",
+      "original": "التزام ضعيف ال اهمية له",
+      "corrected": "التزام ضعيف لا اهمية له",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_986235d8aea863aa62f1"
     }
   ],
   "reports": {
