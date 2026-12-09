@@ -1127,3 +1127,17 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-section-card-badge-fg:var(--mizan-primary-800);
   --mizan-section-card-disabled-bg:var(--mizan-surface-light);
 }
+
+
+/* Petition editor and document-print palette. */
+:root{
+  --mizan-petition-print-navy:#172b45;
+  --mizan-petition-print-ink:#20252b;
+  --mizan-petition-print-paper:#fffdf8;
+  --mizan-petition-print-gold:#c59b4d;
+  --mizan-petition-print-watermark:rgba(197,155,77,.045);
+  --mizan-print-table-ink:#111111;
+  --mizan-print-table-paper:#ffffff;
+  --mizan-print-table-header:#e9edf2;
+  --mizan-print-table-total:#eef1f5;
+}
