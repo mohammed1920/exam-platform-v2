@@ -151,7 +151,7 @@
   --mizan-gradient-lawyer-card:linear-gradient(135deg,var(--mizan-card-dark) 0%,color-mix(in srgb,var(--mizan-primary-900) 16%,var(--mizan-card-dark)) 58%,color-mix(in srgb,var(--mizan-success-700) 34%,var(--mizan-card-dark)) 100%);
   --mizan-gradient-admin-warning-accent:linear-gradient(135deg,var(--mizan-warning-500),var(--mizan-primary-500));
   --mizan-gradient-home-card-shine:linear-gradient(135deg,var(--mizan-glass-white-035),transparent 45%);
-  --mizan-gradient-home-hero:linear-gradient(135deg,#07111F 0%,#102E58 58%,#1E40AF 100%);
+  --mizan-gradient-home-hero:radial-gradient(ellipse 92% 48% at 78% 66%,color-mix(in srgb,#1E40AF 28%,transparent) 0%,transparent 76%),radial-gradient(ellipse 76% 42% at 12% 38%,color-mix(in srgb,#17365F 34%,transparent) 0%,transparent 74%),linear-gradient(180deg,#07111F 0%,#0A1B33 38%,#0D2545 72%,#102E58 100%);
   --mizan-shadow-home-hero:0 24px 70px color-mix(in srgb,var(--mizan-primary-900) 22%,transparent);
   --mizan-home-hero-border:var(--mizan-glass-white-080);
   --mizan-gradient-home-featured:linear-gradient(145deg,var(--mizan-card-dark),var(--mizan-primary-900));
