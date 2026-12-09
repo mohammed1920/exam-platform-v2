@@ -182,9 +182,6 @@
 
 /* Petition category and template-card geometry; shared by desktop and mobile. */
 :root{
-  --mizan-petitions-category-card-min-height:154px;
-  --mizan-petitions-category-icon-size:42px;
-  --mizan-petitions-category-icon-size-mobile:40px;
   --mizan-petitions-template-icon-column:34px;
   --mizan-petitions-template-arrow-column:18px;
   --mizan-petitions-template-card-min-height:64px;
