@@ -74,8 +74,8 @@
     const header=document.querySelector('header');if(!header)return;
     const tab=existingTab||document.createElement('button');
     if(!existingTab){
-      tab.id='firebase-admin-tab';tab.type='button';tab.className='firebase-admin-tab';
-      tab.innerHTML='<i class="fas fa-crown" aria-hidden="true"></i><span>الإدارة</span>';
+      tab.id='firebase-admin-tab';tab.type='button';tab.className='firebase-admin-tab mizan-header-action mizan-header-action--premium';
+      tab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 7 5 5 4-7 4 7 5-5-2 13H5L3 7Z"></path></svg><span>الإدارة</span>';
       tab.title='لوحة إدارة Firebase';tab.setAttribute('aria-label','لوحة إدارة Firebase');
       tab.hidden=true;tab.addEventListener('click',openPanel);header.appendChild(tab);
     }
