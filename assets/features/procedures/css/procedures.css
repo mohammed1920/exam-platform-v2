@@ -1,6 +1,6 @@
 /* Dedicated styles for the Mizan legal procedures section. Uses the central theme tokens. */
 .procedures-view { width: 100%; }
-.procedures-shell { width: min(var(--mizan-content-width), 100%); margin: 0 auto; padding: var(--mizan-space-5) var(--mizan-content-padding) var(--mizan-section-content-bottom-safe); color: var(--mizan-text, var(--text-primary, var(--mizan-text-dark))); }
+.procedures-shell { width: min(var(--mizan-content-width), 100%); margin: 0 auto; padding: var(--mizan-space-5) var(--mizan-content-padding) var(--mizan-space-3); color: var(--mizan-text, var(--text-primary, var(--mizan-text-dark))); }
 .procedures-hero-meta { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; color: var(--mizan-intro-muted); font-size: var(--mizan-font-size-sm); }
 .procedures-hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
 .procedures-hero-meta i { color: var(--mizan-procedures-hero-gold); }
@@ -38,7 +38,7 @@
 .procedures-workflow-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 18px; }
 .procedures-workflow-steps span { padding: 11px 12px; border-radius: 10px; background: var(--mizan-procedures-workflow-bg); color: var(--mizan-procedures-workflow-fg); font-size: var(--mizan-font-size-sm); text-align: center; }
 @media (max-width: 680px) {
-  .procedures-shell { padding: var(--mizan-space-3) var(--mizan-content-padding-mobile) var(--mizan-section-content-bottom-safe); }
+  .procedures-shell { padding: var(--mizan-space-3) var(--mizan-content-padding-mobile) var(--mizan-space-3); }
   
   .procedures-lock-card { grid-template-columns: auto minmax(0,1fr); gap: 12px; }
   .procedures-lock-icon { width: 44px; height: 44px; border-radius: 13px; }
