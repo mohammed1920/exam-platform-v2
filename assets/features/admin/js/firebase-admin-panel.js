@@ -1332,14 +1332,20 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         if(String(freshRequest.status||'').toLowerCase()!=='pending'){
           throw new Error('تمت مراجعة هذا الطلب مسبقاً.');
         }
-        if(freshRequest.profileId!==profileRef.id||freshRequest.applicationId!==applicationRef.id){
-          throw new Error('معرّفات الطلب لا تتطابق مع السجلات المستهدفة.');
+        // Lawyer profiles are created with the same document ID as their approved application.
+        // Older approved profiles may not contain applicantUid, so validate the stable document
+        // relationship and the original application's owner, then repair missing linkage fields.
+        if(freshRequest.profileId!==profileRef.id
+          || freshRequest.applicationId!==applicationRef.id
+          || profileRef.id!==applicationRef.id){
+          throw new Error('معرّفات طلب التعديل لا تتطابق مع ملف المحامي وطلبه الأصلي.');
         }
         if(!freshRequest.applicantUid
-          || freshRequest.applicantUid!==profile.applicantUid
+          || !application.applicantUid
           || freshRequest.applicantUid!==application.applicantUid
-          || profile.applicationId!==applicationRef.id){
-          throw new Error('ملكية طلب التعديل لا تطابق ملف المحامي وطلبه.');
+          || (profile.applicantUid && profile.applicantUid!==freshRequest.applicantUid)
+          || (profile.applicationId && profile.applicationId!==applicationRef.id)){
+          throw new Error('تعذر التحقق من ملكية المحامي أو ارتباط الملف بطلبه الأصلي.');
         }
 
         const submitted=freshRequest.data&&typeof freshRequest.data==='object'?freshRequest.data:{};
