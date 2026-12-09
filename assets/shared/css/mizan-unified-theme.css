@@ -954,7 +954,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .home-category-card[dat
 .lawyer-details-section{
   color:var(--mizan-muted);
 }
-.lawyers-search input,
 .lawyer-form input,
 .lawyer-form select,
 .lawyer-form textarea{
@@ -1119,7 +1118,7 @@ html body .footer-info-section .footer-info-box{
   color:var(--mizan-accent-text);
 }
 /* Forms */
-input:not(.book-card input):not(.petition-tools input),
+input:not(.book-card input):not(.petition-tools input):not(.lawyers-search input):not(.ji-search input):not(.procedures-search-field input),
 select:not(.book-card select),
 textarea:not(.book-card textarea),
 .contact-form input,
@@ -1129,7 +1128,7 @@ textarea:not(.book-card textarea),
   color:var(--mizan-text);
   border-color:var(--mizan-border);
 }
-input:not(.book-card input):focus,
+input:not(.book-card input):not(.lawyers-search input):not(.ji-search input):not(.procedures-search-field input):focus,
 select:not(.book-card select):focus,
 textarea:not(.book-card textarea):focus{
   border-color:var(--mizan-accent-text);
@@ -1768,7 +1767,7 @@ html body :is(
   .home-feature-strip>div,
   .ji-saved-entry,.ji-panel,.ji-question-card,
   .law-preamble,.law-article,.law-contents-index,.law-closing,
-  .procedures-lock-card,.procedures-detail-card,.procedures-workflow,.procedures-search-panel,
+  .procedures-lock-card,.procedures-detail-card,.procedures-workflow,
   .petition-form-panel,.petition-preview-panel,.petition-editor-panel,.petition-live-preview,
   .lawyer-details-dialog,.lawyer-my-application,
   .mizan-my-articles-panel,.mizan-profile-section,
@@ -2116,6 +2115,8 @@ html body :is(.petition-tools label,.ji-search,.lawyers-search,.procedures-searc
   font-family:inherit;
   font-size:14px;
   box-shadow:none;
+  appearance:none;
+  -webkit-appearance:none;
 }
 html body :is(.petition-tools label,.ji-search,.lawyers-search,.procedures-search-field) input::placeholder,
 html body :is(.laws-search-row,.law-contents-search) input::placeholder,
