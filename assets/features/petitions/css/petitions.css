@@ -308,10 +308,6 @@ html[data-theme="light"] .petition-long-field textarea{
   color:var(--mizan-text);
   border-color:var(--mizan-border-light);
 }
-html[data-theme="light"] .petition-tools label{
-  background:var(--mizan-surface);
-  border-color:var(--mizan-border-light);
-}
 html[data-theme="light"] .petition-template-card{
   background:var(--mizan-card);
   color:var(--mizan-text);
