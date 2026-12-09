@@ -644,7 +644,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
 
   let judicialAnswerItems=[],judicialSubjectItems=[];
   function normalizeJudicialSubjectName(value){
-    return String(value||'').normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/\\s+/g,' ').trim().toLocaleLowerCase('ar');
+    return String(value||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase('ar');
   }
   async function mergeDuplicateJudicialSubjects(db,items){
     const groups=new Map();
