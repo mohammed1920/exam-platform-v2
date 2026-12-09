@@ -49,7 +49,6 @@
       <div class="procedures-shell">
         <section class="procedures-hero mizan-section-hero">
           <div class="mizan-section-hero-heading">
-            
             <h2>إجراءات الدعاوى والمعاملات</h2>
           </div>
           <p>دليل عملي منظم للإجراءات القضائية في العراق</p>
