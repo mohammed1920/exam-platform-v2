@@ -312,7 +312,7 @@
   let profilesLoaded = false;
   let profilesRequest = null;
 
-  function renderProfilesSkeleton(count = 3) {
+  function renderProfilesSkeleton(count = 1) {
     const list = document.getElementById('lawyers-list');
     if (!list) return;
     list.setAttribute('aria-busy', 'true');
@@ -486,6 +486,12 @@
       <div class="lawyer-details-actions">
         ${profile.phone ? '<a href="tel:'+esc(profile.phone)+'"><i class="fas fa-phone"></i> الاتصال بالمحامي</a>' : ''}
       </div>`;
+    const detailImage = content.querySelector('.lawyer-details-photo img');
+    if (detailImage) detailImage.addEventListener('error', () => {
+      const photo = detailImage.parentElement;
+      detailImage.remove();
+      photo.innerHTML = '<span aria-hidden="true">' + esc(lawyerInitials(profile.name)) + '</span>';
+    }, {once:true});
     return true;
   }
 
