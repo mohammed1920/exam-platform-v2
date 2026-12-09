@@ -653,7 +653,7 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
 */
 :root{
   --mizan-transparent:transparent;
-  --mizan-page-background:linear-gradient(180deg,#061936 0%,#04152E 45%,#031329 75%,#020F24 100%);
+  --mizan-page-background:var(--mizan-gradient-home-hero);
   --mizan-header-shadow:0 8px 30px color-mix(in srgb,var(--mizan-black) 18%,transparent);
   --mizan-search-border:color-mix(in srgb,var(--mizan-deco-blue-56) 25%,transparent);
   --mizan-search-shadow:0 8px 24px color-mix(in srgb,var(--mizan-black) 10%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mizan-white) 2.5%,transparent);
