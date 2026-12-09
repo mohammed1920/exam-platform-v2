@@ -521,3 +521,21 @@
   --mizan-legal-table-saved-card-mobile-min-width:calc(100% - 60px);
   --mizan-legal-table-footer-mobile-min-width:calc(50% - 6px);
 }
+
+
+/* Shared section-card geometry and type scale. */
+:root{
+  --mizan-section-card-radius:var(--mizan-radius-lg);
+  --mizan-section-card-icon-radius:var(--mizan-radius-compact);
+  --mizan-section-card-min-height:168px;
+  --mizan-section-card-wide-min-height:84px;
+  --mizan-section-card-icon-size:40px;
+  --mizan-section-card-title-size:var(--mizan-font-size-md);
+  --mizan-section-card-description-size:var(--mizan-font-size-compact);
+  --mizan-section-card-badge-size:var(--mizan-font-size-xs);
+  --mizan-section-card-grid-gap:var(--mizan-space-3);
+  --mizan-section-card-gap:var(--mizan-space-2);
+  --mizan-section-card-padding:var(--mizan-card-padding);
+  --mizan-section-card-disabled-opacity:.8;
+  --mizan-section-content-bottom-safe:calc(var(--mizan-mobile-nav-safe-space) + env(safe-area-inset-bottom,0px));
+}
