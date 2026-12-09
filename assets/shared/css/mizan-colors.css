@@ -350,22 +350,19 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-cyan-soft:var(--mizan-info-100);
   --mizan-purple-soft:var(--mizan-muted);
 }
-/* ===== Gold accent system — thin accent hints only (badges, hairlines, wordmark, focus) =====
-   Contrast (WCAG AA): gold-primary #D4AF37 = 8.49:1 on #0F172A and 6.96:1 on #1E293B (dark surfaces);
-   gold-light #F3E5AB = 14.1:1 / 11.6:1. On light surfaces the bright gold fails (2.1:1), so the
-   theme-aware tokens below switch to deeper tones: gold-deep #7C5E00 (text, 6.07:1 on white) and
-   gold-mid #7C5E00 (semantic text/action color, 5.71:1 on #F6F8FB). For decorative borders/icons, use a separate border token. */
+/* ===== Gold accent system — theme-aware semantic accent and decorative tints ===== */
 :root{
-  --mizan-gold-primary:#D4AF37;
+  --mizan-gold-primary:#F5C542;
   --mizan-gold-light:#F3E5AB;
-  --mizan-gold-subtle:rgba(212,175,55,.15);
+  --mizan-gold-subtle:rgba(245,197,66,.10);
   --mizan-gold-deep:#7C5E00;
   --mizan-gold-mid:#7C5E00;
   --mizan-gold-accent:var(--mizan-gold-primary);
   --mizan-gold-text:var(--mizan-gold-light);
   --mizan-gold-line:var(--mizan-gold-primary);
   --mizan-gold-tint:var(--mizan-gold-subtle);
-  --mizan-gold-tint-border:color-mix(in srgb,var(--mizan-gold-primary) 38%,transparent);
+  --mizan-gold-tint-border:rgba(245,197,66,.30);
+  --mizan-gold-border-strong:rgba(245,197,66,.50);
   --mizan-gold-gradient:linear-gradient(135deg,var(--mizan-gold-light) 0%,var(--mizan-gold-primary) 55%,var(--mizan-gold-light) 100%);
   --mizan-focus-ring:var(--mizan-primary-500);
 }
@@ -454,7 +451,7 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
 /* ===== Batch 3 tokens: form fields, semantic action colors, strong secondary text ===== */
 :root{
   --mizan-surface-2:var(--mizan-surface-2-dark);
-  --mizan-field-bg:color-mix(in srgb,var(--mizan-black) 22%,transparent);
+  --mizan-field-bg:#0C1730;
   --mizan-field-border:var(--mizan-neutral-500);
   --mizan-field-border-hover:var(--mizan-neutral-400);
   --mizan-field-focus:var(--mizan-primary-500);
@@ -1096,12 +1093,12 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
 /* Shared section-card palette — one source for procedures and petition categories. */
 :root{
   --mizan-section-card-gradient:linear-gradient(160deg,#17294f 0%,#0f1d3a 100%);
-  --mizan-section-card-glow:radial-gradient(120% 90% at 100% 0,rgba(217,169,63,.15),transparent 55%);
+  --mizan-section-card-glow:radial-gradient(120% 90% at 100% 0,rgba(245,197,66,.14),transparent 55%);
   --mizan-section-card-border:rgba(120,150,230,.2);
   --mizan-section-card-highlight:inset 0 1px 0 rgba(255,255,255,.06);
-  --mizan-section-card-accent-gold:#d9a93f;
-  --mizan-section-card-icon-bg:rgba(217,169,63,.1);
-  --mizan-section-card-icon-border:rgba(217,169,63,.28);
+  --mizan-section-card-accent-gold:var(--mizan-gold-accent);
+  --mizan-section-card-icon-bg:var(--mizan-gold-tint);
+  --mizan-section-card-icon-border:var(--mizan-gold-tint-border);
   --mizan-section-card-accent-blue:#5b8cff;
   --mizan-section-card-badge-bg:rgba(91,140,255,.16);
   --mizan-section-card-badge-border:rgba(91,140,255,.35);
