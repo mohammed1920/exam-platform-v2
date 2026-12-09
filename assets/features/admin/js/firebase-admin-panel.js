@@ -504,7 +504,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         const request={id:doc.id,...doc.data()},profile=profilesById.get(request.profileId)||{},data=request.data||{};
         const changes=['phone','address','office','workingHours','specializations','governorate','district','name'].filter(field=>String(data[field]??'')!==String(profile[field]??''));
         const labels={phone:'الهاتف',address:'العنوان',office:'المكتب',workingHours:'الدوام',specializations:'الاختصاصات',governorate:'المحافظة',district:'القضاء/المنطقة',name:'الاسم'};
-        return '<article class="firebase-admin-record-card"><div class="firebase-admin-record-heading"><div><span class="firebase-admin-record-eyebrow">طلب تعديل بيانات</span><h4>'+esc(profile.name||data.name||'المحامي')+'</h4><span class="firebase-admin-record-sub">'+esc(request.applicantEmail||'')+'</span></div><span class="lawyer-admin-status is-off">قيد المراجعة</span></div><div class="firebase-admin-record-field"><span>الحقول المطلوب تعديلها</span><p>'+esc(changes.map(field=>labels[field]).join('، ')||'تحديث بيانات')+'</p></div><div class="firebase-admin-record-meta">تاريخ الطلب: '+esc(dateValue(request.createdAt))+'</div><div class="lawyer-admin-actions"><button class="approve" data-lawyer-edit-approve="'+esc(request.id)+'">اعتماد التعديل</button><button class="reject" data-lawyer-edit-reject="'+esc(request.id)+'">رفض</button></div></article>';
+        return '<article class="firebase-admin-record-card"><div class="firebase-admin-record-heading"><div><span class="firebase-admin-record-eyebrow">طلب تعديل بيانات</span><h4>'+esc(profile.name||data.name||'المحامي')+'</h4><span class="firebase-admin-record-sub">'+esc(request.applicantEmail||'')+'</span></div><span class="lawyer-admin-status is-off">قيد المراجعة</span></div><div class="firebase-admin-record-field"><span>الحقول المطلوب تعديلها</span><p>'+esc(changes.map(field=>labels[field]).join('، ')||'تحديث بيانات')+'</p></div>'+(typeof data.logoUrl==='string'&&data.logoUrl.startsWith('https://')?'<div class="firebase-admin-record-field"><span>الصورة الجديدة المقترحة</span><img src="'+esc(data.logoUrl)+'" alt="الصورة المقترحة للمحامي" loading="lazy" style="display:block;max-width:120px;max-height:120px;object-fit:cover;border-radius:12px"></div>':'')+'<div class="firebase-admin-record-meta">تاريخ الطلب: '+esc(dateValue(request.createdAt))+'</div><div class="lawyer-admin-actions"><button class="approve" data-lawyer-edit-approve="'+esc(request.id)+'">اعتماد التعديل</button><button class="reject" data-lawyer-edit-reject="'+esc(request.id)+'">رفض</button></div></article>';
       }).join('');
       if(reset)body.innerHTML='';
       if(html)body.insertAdjacentHTML('beforeend',html);
@@ -1316,7 +1316,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const applicationId=String(request.applicationId||'').trim();
       if(!applicationId)throw new Error('طلب التعديل لا يرتبط بطلب محامٍ صالح.');
       const applicationRef=db.collection('lawyerApplications').doc(applicationId);
-      const allowedFields=['name','governorate','district','phone','office','address','specializations','workingHours','description','logoUrl'];
+      const allowedFields=['name','governorate','district','phone','office','address','specializations','workingHours','description','logoUrl','logoFileId'];
 
       await db.runTransaction(async transaction=>{
         const requestSnap=await transaction.get(requestRef);
@@ -1344,7 +1344,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
 
         const submitted=freshRequest.data&&typeof freshRequest.data==='object'?freshRequest.data:{};
         const updateData={};
-        const stringFields=['name','governorate','district','phone','office','address','workingHours','description','logoUrl'];
+        const stringFields=['name','governorate','district','phone','office','address','workingHours','description','logoUrl','logoFileId'];
         stringFields.forEach(key=>{
           if(!Object.prototype.hasOwnProperty.call(submitted,key))return;
           if(typeof submitted[key]!=='string')throw new Error('حقل غير صالح: '+key);
