@@ -32,10 +32,10 @@
     section.id = 'lawyers-section';
     section.className = 'view-section lawyers-section';
     section.innerHTML = `
-      <div class="lawyers-hero mizan-section-hero">
-        <div class="mizan-section-hero-heading"><span class="mizan-section-hero-icon" aria-hidden="true"><i class="fas fa-scale-balanced"></i></span><h2>دليل المحامين</h2></div>
-        <p>محامون معتمدون في مختلف المحافظات</p>
-      </div>
+      <header class="lawyers-hero" aria-labelledby="lawyers-heading">
+        <h2 id="lawyers-heading">دليل المحامين</h2>
+        <p>محامون موثقون في مختلف المحافظات</p>
+      </header>
       <div class="lawyers-toolbar">
         <div class="lawyers-search"><i class="fas fa-search" aria-hidden="true"></i><input id="lawyers-search-input" type="search" placeholder="ابحث باسم المحامي أو الاختصاص أو المحافظة..." aria-label="البحث في دليل المحامين"></div>
       </div>
