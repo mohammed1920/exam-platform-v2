@@ -522,6 +522,7 @@
 
 /* Shared section-card geometry and type scale. */
 :root{
+  --mizan-judicial-entry-card-min-height:154px;
   --mizan-section-card-border-width:1px;
   --mizan-section-card-badge-padding:var(--mizan-space-1) var(--mizan-space-2-5);
   --mizan-section-card-radius:var(--mizan-radius-lg);
