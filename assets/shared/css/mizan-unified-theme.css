@@ -403,10 +403,12 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mu-muted:var(--mizan-muted);
 }
 /* Base */
-html,
+html{
+  background:var(--mu-bg);
+}
 body{
   font-family:var(--mizan-font-family-arabic,"IBM Plex Sans Arabic","Cairo",sans-serif);
-  background:var(--mu-bg);
+  background:var(--mizan-page-background);
   color:var(--mu-text);
   border-color:var(--mu-border);
 }
