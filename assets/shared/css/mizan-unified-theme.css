@@ -23,7 +23,6 @@
 }
 #firebase-admin-tab.firebase-admin-tab span{display:none}
 #firebase-admin-tab.firebase-admin-tab[hidden]{display:none}
-.platform-menu-trigger:hover{border-color:var(--mizan-menu-button-border-hover);transform:translateY(-1px)}
 .platform-sidebar{position:fixed;inset:0;z-index:12000;pointer-events:none;visibility:hidden}
 .platform-sidebar.is-open{pointer-events:auto;visibility:visible}
 .platform-sidebar-backdrop{position:absolute;inset:0;background:var(--mizan-sidebar-backdrop);opacity:0;transition:opacity var(--mizan-sidebar-backdrop-duration) ease;backdrop-filter:blur(var(--mizan-blur-backdrop))}
@@ -78,26 +77,6 @@
 .platform-sidebar-account-action:hover{background:var(--mizan-sidebar-action-bg-hover);color:var(--mizan-sidebar-action-fg-hover);border-color:var(--mizan-sidebar-action-border-hover)}
 .platform-sidebar-account-action[hidden]{display:none}
 .platform-sidebar-item[hidden]{display:none}
-
-/* Header action icons use the existing central button tokens. */
-#platform-menu-trigger.platform-menu-trigger{
-  display:grid;place-items:center;border:1px solid var(--mizan-menu-button-border);border-radius:var(--mizan-radius-compact);
-  background:var(--mizan-menu-button-bg);color:var(--mizan-menu-button-fg);box-shadow:none;
-  font-size:var(--mizan-font-size-lg);transition:var(--mizan-transition-color),var(--mizan-transition-elevation);
-}
-#platform-menu-trigger.platform-menu-trigger:hover{
-  background:var(--mizan-menu-button-bg-hover);border-color:var(--mizan-menu-button-border-hover);
-  color:var(--mizan-menu-button-fg-hover);box-shadow:none;
-}
-#theme-toggle.theme-toggle{
-  display:grid;place-items:center;border:1px solid var(--mizan-menu-button-border);border-radius:var(--mizan-radius-compact);
-  background:var(--mizan-menu-button-bg);color:var(--mizan-menu-button-fg);box-shadow:none;
-  font-size:var(--mizan-font-size-lg);transition:var(--mizan-transition-color),var(--mizan-transition-elevation);
-}
-#theme-toggle.theme-toggle:hover{
-  background:var(--mizan-menu-button-bg-hover);border-color:var(--mizan-menu-button-border-hover);
-  color:var(--mizan-menu-button-fg-hover);box-shadow:none;
-}
 
 /* App installation prompt */
 .install-slot{display:flex;justify-content:flex-end;align-items:center;gap:var(--mizan-space-2);width:100%;margin:0 0 var(--mizan-install-slot-bottom-margin);padding:0 var(--mizan-install-slot-horizontal-padding);position:relative;z-index:2}
@@ -221,62 +200,6 @@ html[data-theme="light"] header p{
   color:var(--mizan-muted-light);
 }
 /* ---------- Search ---------- */
-html[data-theme="light"] #search-input{
-  background:var(--mizan-surface-light);
-  color:var(--mizan-text-light);
-  border-color:var(--mizan-border-light);
-  box-shadow:var(--mizan-shadow-theme-header);
-}
-html[data-theme="light"] #search-input::placeholder{
-  color:var(--mizan-muted-light);
-}
-/* ---------- Header controls ---------- */
-/* Keep the toggle aligned with the existing header utility controls.
-   Position it in the header context (not fixed to a transformed ancestor). */
-.mizan-header > #theme-toggle.theme-toggle{
-  position:absolute;
-  top:var(--mizan-header-tools-offset);
-  left:var(--mizan-header-tools-offset);
-  z-index:20;
-  display:grid;
-  place-items:center;
-  width:var(--mizan-header-control-size);
-  height:var(--mizan-header-control-size);
-  margin:0;
-  padding:0;
-  border:1px solid var(--mizan-primary-500-border);
-  border-radius:50%;
-  background:var(--mizan-primary-900);
-  color:var(--mizan-primary-300);
-  box-shadow:none;
-  backdrop-filter:none;
-  cursor:pointer;
-}
-.mizan-header > #theme-toggle.theme-toggle i,
-.mizan-header > #theme-toggle.theme-toggle svg{
-  display:block;
-  background:transparent;
-  color:inherit;
-}
-.mizan-header > #theme-toggle.theme-toggle:hover{
-  border-color:var(--mizan-primary-300);
-  background:var(--mizan-surface-dark);
-  transform:translateY(-1px);
-}
-html[data-theme="light"] .mizan-header > #theme-toggle.theme-toggle{
-  background:var(--mizan-surface-light);
-  color:var(--mizan-primary-700);
-  border-color:var(--mizan-border-light);
-  box-shadow:none;
-}
-@media (max-width:600px){
-  .mizan-header > #theme-toggle.theme-toggle{
-    top:var(--mizan-header-tools-offset);
-    left:var(--mizan-header-tools-offset);
-    width:var(--mizan-header-control-size);
-    height:var(--mizan-header-control-size);
-  }
-}
 /* ---------- Exam / content surfaces ---------- */
 html[data-theme="light"] .book-card,
 html[data-theme="light"] .chapter-item,
@@ -331,12 +254,6 @@ a{
 }
 button:active:not(:disabled){
   transform:translateY(1px);
-}
-#theme-toggle.theme-toggle{
-  transition:transform var(--mizan-duration-medium) var(--mizan-ease-out),border-color var(--mizan-duration-fast) ease,background var(--mizan-duration-fast) ease,box-shadow var(--mizan-duration-regular) ease;
-}
-#theme-toggle.theme-toggle:active{
-  transform:scale(.94);
 }
 @media(prefers-reduced-motion:reduce){
   *,
@@ -559,10 +476,9 @@ html body header .btn-primary{
   background:var(--mizan-btn-primary-bg-hover);
 }
 /* Forms/search */
-input:not(.book-card input):not(.petition-tools input),
+input:not(#search-input):not(.book-card input):not(.petition-tools input),
 select:not(.book-card select),
 textarea:not(.book-card textarea),
-#search-input,
 .lawyers-search,
 .lawyer-form input,
 .lawyer-form select,
@@ -1388,18 +1304,11 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .auth-divider{
 input:not(.book-card input):not([type="checkbox"]):not([type="radio"]),
 select:not(.book-card select),
 textarea:not(.book-card textarea),
-#search-input{
-  border-color:var(--mizan-border-control);
-}
-html body :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible,
+html body :where(a,button,input:not(#search-input),select,textarea,summary,[tabindex]):focus-visible,
 html body .book-card button:focus-visible,
 html body .card button:focus-visible,
 html body .start-exam-btn:focus-visible,
-html body #search-input:focus-visible{
-  outline:var(--mizan-focus-ring-width) solid var(--mizan-focus-ring);
-  outline-offset:var(--mizan-focus-ring-offset);
-}
-#result-grade{
+html body #result-grade{
   color:var(--mizan-accent-text);
 }
 #result-grade[data-state="pass"]{
@@ -2076,66 +1985,23 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .home-feature-strip>div
     }
 
 
-/* Premium utility icon system — theme, menu and notifications.
-   Icons use one consistent Lucide-style outline and inherit central colors. */
-:where(#theme-toggle,#platform-menu-trigger,.mizan-notifications-toggle) svg{
-  display:block;
-  width:var(--mizan-header-icon-size,26px);
-  height:var(--mizan-header-icon-size,26px);
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  pointer-events:none;
+/* Shared header action controls: all visual values come from central tokens. */
+.mizan-header-action{
+  display:grid;place-items:center;
+  width:var(--mizan-header-control-size);height:var(--mizan-header-control-size);
+  min-width:var(--mizan-header-control-size);min-height:var(--mizan-header-control-size);
+  padding:0;border:1px solid var(--hdr-btn-border);border-radius:12px;
+  background:var(--hdr-btn-bg);color:var(--hdr-btn-icon);box-shadow:none;
+  line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color var(--mizan-duration-fast) ease,border-color var(--mizan-duration-fast) ease,color var(--mizan-duration-fast) ease,transform var(--mizan-duration-fast) ease;
 }
-#theme-toggle.theme-toggle,
-#platform-menu-trigger.platform-menu-trigger,
-.mizan-notifications-toggle{
-  display:grid;
-  place-items:center;
-  color:var(--mizan-menu-button-fg);
-  background:var(--mizan-menu-button-bg);
-  border:1px solid var(--mizan-menu-button-border);
-  box-shadow:var(--mizan-shadow-control-rest,none);
-  -webkit-tap-highlight-color:transparent;
-}
-#theme-toggle.theme-toggle:hover,
-#platform-menu-trigger.platform-menu-trigger:hover,
-.mizan-notifications-toggle:hover{
-  color:var(--mizan-menu-button-fg-hover);
-  background:var(--mizan-menu-button-bg-hover);
-  border-color:var(--mizan-menu-button-border-hover);
-  box-shadow:var(--mizan-shadow-control-hover,none);
-}
-#platform-menu-trigger.platform-menu-trigger svg{width:30px;height:30px;stroke-width:1.9}
-.mizan-notifications{z-index:9001}
-.mizan-notifications-toggle{
-  border-radius:50%;
-  font-size:0;
-  transition:transform var(--mizan-duration-medium) var(--mizan-ease-out),background var(--mizan-duration-fast) ease,border-color var(--mizan-duration-fast) ease,color var(--mizan-duration-fast) ease;
-}
-.mizan-notifications-toggle:active,
-#theme-toggle.theme-toggle:active,
-#platform-menu-trigger.platform-menu-trigger:active{transform:scale(.96)}
-.mizan-notifications-toggle .mizan-notifications-icon{width:27px;height:27px}
-#theme-toggle.theme-toggle:focus-visible,
-#platform-menu-trigger.platform-menu-trigger:focus-visible,
-.mizan-notifications-toggle:focus-visible{
-  outline:var(--mizan-focus-ring-width) solid var(--mizan-focus-ring);
-  outline-offset:var(--mizan-focus-ring-offset);
-}
-html[data-theme="light"] :where(#theme-toggle,#platform-menu-trigger,.mizan-notifications-toggle){
-  color:var(--mizan-primary-800);
-  background:var(--mizan-surface-light);
-  border-color:var(--mizan-border-strong-light,var(--mizan-border-light));
-}
-html[data-theme="light"] :where(#theme-toggle,#platform-menu-trigger,.mizan-notifications-toggle):hover{
-  color:var(--mizan-primary-900);
-  background:var(--mizan-primary-100);
-  border-color:var(--mizan-primary-300);
-}
-
+.mizan-header-action:hover{background:var(--hdr-btn-bg-hover);border-color:var(--hdr-btn-border-hover);color:var(--hdr-btn-icon);box-shadow:none}
+.mizan-header-action:active:not(:disabled){transform:scale(.96)}
+.mizan-header-action:focus-visible{outline:2px solid var(--hdr-btn-icon);outline-offset:2px}
+.mizan-header-action svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.mizan-header-action--premium{background:var(--hdr-btn-premium-bg);border-color:var(--hdr-btn-premium-border);color:var(--hdr-btn-premium-icon)}
+.mizan-header-action--premium:hover{background:var(--hdr-btn-premium-bg-hover);border-color:var(--hdr-btn-premium-border);color:var(--hdr-btn-premium-icon)}
+.mizan-header-action--premium:focus-visible{outline-color:var(--hdr-btn-premium-icon)}
 
 /* Mizan application update notice — uses the central design tokens. */
 .mizan-update-banner{
