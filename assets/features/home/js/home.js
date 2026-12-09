@@ -167,7 +167,7 @@
           return;
         }
         const script = document.createElement('script');
-        script.src = 'assets/features/lawyers/js/lawyer-directory.js?v=2.8';
+        script.src = 'assets/features/lawyers/js/lawyer-directory.js?v=2.9';
         script.dataset.lawyerDirectory = '1';
         script.onload = finish;
         script.onerror = () => reject(new Error('تعذر تحميل دليل المحامين'));
