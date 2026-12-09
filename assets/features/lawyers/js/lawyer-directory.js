@@ -499,13 +499,11 @@
   }
   function renderLawyerCard(profile,index,offset) {
     const imageUrl=safeLawyerImageUrl(profile.logoUrl), initials=esc(lawyerInitials(profile.name));
-    const location=[profile.governorate,profile.district].filter(Boolean).join(' — ');
-    const specialties=Array.isArray(profile.specializations)?profile.specializations:[];
-    const active=offset===0, specialty=specialties[0]||location||'محامٍ معتمد في دليل ميزان';
+    const active=offset===0;
     return '<article class="lawyer-card '+(active?'is-active':'is-side')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="عرض ملف '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
       '<div class="lawyer-card-photo">'+(imageUrl?'<img src="'+esc(imageUrl)+'" alt="صورة المحامي '+esc(profile.name)+'" loading="'+(active?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">':'')+
       '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div><span class="lawyer-card-photo-badge"><i class="fas fa-circle-check" aria-hidden="true"></i> موثّق</span></div>'+
-      '<div class="lawyer-card-content"><h3>'+esc(profile.name||'المحامي')+'</h3><div class="lawyer-card-meta"><p>'+esc(specialty)+'</p></div></div></article>';
+      '<div class="lawyer-card-content"><h3>'+esc(profile.name||'المحامي')+'</h3></div></article>';
   }
   function renderSelectedLawyerInfo(profile) {
     if (!profile) return '';
