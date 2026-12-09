@@ -41,6 +41,7 @@
   function run(action){
     close();
     if(action==='home'){ if(window.app) window.app.navigateTo('home'); return; }
+    if(action==='favorites'){ if(typeof window.MizanHomeActions?.run==='function')window.MizanHomeActions.run('favorites');else window.app?.showHomeNotice?.('المفضلة','تعذر تحميل قسم المفضلة. حدّث الصفحة ثم أعد المحاولة.');return; }
     if(action==='books'){ if(window.app) window.app.navigateTo('books'); return; }
     if(action==='random'){ if(window.app) window.app.showCustomExamSetup(); return; }
     if (action === 'profile' || action === 'dashboard') {
@@ -94,6 +95,7 @@
           <button class="platform-sidebar-item" data-platform-action="laws"><i class="fas fa-scale-balanced"></i><span>القوانين العراقية</span></button>
           <button class="platform-sidebar-item" data-platform-action="procedures"><i class="fas fa-file-signature"></i><span>إجراءات الدعاوى</span></button>
           <button class="platform-sidebar-item" data-platform-action="petitions"><i class="fas fa-file-lines"></i><span>عرائض وطلبات</span></button>
+          <button class="platform-sidebar-item" data-platform-action="favorites"><i class="fas fa-star"></i><span>المفضلة</span></button>
           <button class="platform-sidebar-item" data-platform-action="lawyers"><i class="fas fa-user-tie"></i><span>دليل المحامين</span></button>
           <button class="platform-sidebar-item" data-platform-action="mizan-pulpit"><i class="fas fa-feather-pointed"></i><span>منبر ميزان</span></button>
         </div>
