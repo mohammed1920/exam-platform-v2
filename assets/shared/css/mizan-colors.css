@@ -1117,3 +1117,37 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-legal-table-button-danger-fg:var(--mizan-danger-700);
   --mizan-legal-table-button-danger-border:var(--mizan-danger-200);
 }
+
+
+/* Shared section-card palette — one source for procedures and petition categories. */
+:root{
+  --mizan-section-card-gradient:linear-gradient(160deg,#17294f 0%,#0f1d3a 100%);
+  --mizan-section-card-glow:radial-gradient(120% 90% at 100% 0,rgba(217,169,63,.15),transparent 55%);
+  --mizan-section-card-border:rgba(120,150,230,.2);
+  --mizan-section-card-highlight:inset 0 1px 0 rgba(255,255,255,.06);
+  --mizan-section-card-accent-gold:#d9a93f;
+  --mizan-section-card-icon-bg:rgba(217,169,63,.1);
+  --mizan-section-card-icon-border:rgba(217,169,63,.28);
+  --mizan-section-card-accent-blue:#5b8cff;
+  --mizan-section-card-badge-bg:rgba(91,140,255,.16);
+  --mizan-section-card-badge-border:rgba(91,140,255,.35);
+  --mizan-section-card-badge-fg:#cfdcff;
+  --mizan-section-card-text-primary:#f2f5fb;
+  --mizan-section-card-text-secondary:#b9c6de;
+  --mizan-section-card-text-muted:#8a9ac0;
+  --mizan-section-card-disabled-bg:rgba(14,26,54,.55);
+  --mizan-section-card-disabled-border:var(--mizan-section-card-border);
+}
+html:is([data-theme="light"],[data-admin-theme="light"]){
+  --mizan-section-card-gradient:var(--mizan-card-light);
+  --mizan-section-card-glow:none;
+  --mizan-section-card-border:var(--mizan-border-light);
+  --mizan-section-card-highlight:none;
+  --mizan-section-card-text-primary:var(--mizan-heading-light);
+  --mizan-section-card-text-secondary:var(--mizan-text-light);
+  --mizan-section-card-text-muted:var(--mizan-muted-strong-light);
+  --mizan-section-card-badge-bg:var(--mizan-primary-100);
+  --mizan-section-card-badge-border:var(--mizan-primary-200);
+  --mizan-section-card-badge-fg:var(--mizan-primary-800);
+  --mizan-section-card-disabled-bg:var(--mizan-surface-light);
+}
