@@ -66,6 +66,11 @@
             <label class="full">الاختصاصات <input name="specializations" required maxlength="180" placeholder="مثال: مدني، أحوال شخصية، تجاري"></label>
             <label class="full">أوقات الدوام <input name="workingHours" maxlength="180" placeholder="مثال: السبت–الخميس 4م–9م"></label>
             <label class="full">نبذة مختصرة<textarea name="description" rows="4" maxlength="600"></textarea></label>
+            <label class="full lawyer-image-upload-field" id="lawyer-image-upload-field" hidden>الصورة الشخصية الجديدة (اختياري)
+              <input name="lawyerImage" id="lawyer-profile-image" type="file" accept="image/jpeg,image/png,image/webp">
+              <small>تُضغط الصورة تلقائياً بصيغة WebP، ولا تظهر للعامة إلا بعد موافقة الإدارة.</small>
+              <span id="lawyer-image-upload-status" class="lawyer-form-status" aria-live="polite"></span>
+            </label>
           </div>
           <label class="lawyer-consent"><input name="consent" type="checkbox" required> أقر بأن البيانات تخصني، وأوافق على نشر البيانات العامة فقط في الدليل عند الموافقة على الطلب.</label>
           <button class="lawyers-primary-btn" id="lawyer-submit-btn" type="submit"><i class="fas fa-paper-plane"></i> إرسال الطلب للمراجعة</button>
@@ -179,6 +184,12 @@
     document.querySelector('.lawyer-identity-notice').hidden = true;
     document.getElementById('lawyer-submit-btn').innerHTML = '<i class="fas fa-paper-plane"></i> إرسال التعديل للمراجعة';
     fillLawyerForm(pendingEdit || profile || application);
+    const imageField = document.getElementById('lawyer-image-upload-field');
+    if (imageField) imageField.hidden = false;
+    const imageInput = document.getElementById('lawyer-profile-image');
+    if (imageInput) imageInput.value = '';
+    const imageStatus = document.getElementById('lawyer-image-upload-status');
+    if (imageStatus) imageStatus.textContent = profile?.logoUrl ? 'الصورة الحالية محفوظة. اختر صورة جديدة إذا رغبت باستبدالها.' : 'يمكنك إضافة صورة شخصية لملفك.';
     panel.hidden = false;
     btn.hidden = true;
     list.hidden = true;
@@ -196,6 +207,12 @@
     panel.querySelector('.lawyer-form-head > div > span').textContent = 'طلب جديد';
     panel.querySelector('.lawyer-form-head p').textContent = 'لن تُنشر البيانات أو بطاقة النقابة قبل مراجعة الأدمن والموافقة عليها.';
     document.querySelector('.lawyer-identity-notice').hidden = false;
+    const imageField = document.getElementById('lawyer-image-upload-field');
+    if (imageField) imageField.hidden = true;
+    const imageInput = document.getElementById('lawyer-profile-image');
+    if (imageInput) imageInput.value = '';
+    const imageStatus = document.getElementById('lawyer-image-upload-status');
+    if (imageStatus) imageStatus.textContent = '';
     document.getElementById('lawyer-submit-btn').innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب للمراجعة';
   }
 
@@ -234,6 +251,53 @@
       document.getElementById('lawyer-edit-my-data')?.addEventListener('click', () => openLawyerEditForm(active, profile, pendingEdit?.data || null));
     } catch (error) { console.error('My lawyer application load failed:', error); }
   }
+  async function uploadLawyerProfileImage(file) {
+    if (!file) return '';
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('اختر صورة JPG أو PNG أو WebP فقط.');
+    if (file.size > 8 * 1024 * 1024) throw new Error('حجم الصورة الأصلية يجب ألا يتجاوز 8 ميغابايت.');
+    const status = document.getElementById('lawyer-image-upload-status');
+    const setStatus = value => { if (status) status.textContent = value; };
+    const image = await new Promise((resolve,reject) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذرت قراءة الصورة المختارة.')); };
+      img.src = url;
+    });
+    const scale = Math.min(1, 1600 / Math.max(image.width,image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(image.width*scale));
+    canvas.height = Math.max(1,Math.round(image.height*scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('تعذر تجهيز الصورة.');
+    context.drawImage(image,0,0,canvas.width,canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/webp',0.82));
+    if (!blob) throw new Error('تعذر ضغط الصورة بصيغة WebP.');
+    setStatus('جارٍ تجهيز صلاحية الرفع الآمن...');
+    const user = window.publicAuth?.user;
+    const idToken = await user?.getIdToken();
+    if (!idToken) throw new Error('انتهت جلسة الدخول. سجّل الدخول مجدداً.');
+    const authResponse = await fetch('/api/lawyer-imagekit-auth', {
+      method:'POST', headers:{Authorization:'Bearer '+idToken,Accept:'application/json'}
+    });
+    const authData = await authResponse.json().catch(()=>({}));
+    if (!authResponse.ok) throw new Error(authData.error || 'تعذر الحصول على تصريح رفع الصورة.');
+    setStatus('جارٍ رفع الصورة...');
+    const form = new FormData();
+    form.append('file',blob,'lawyer-profile.webp');
+    form.append('fileName','profile-'+Date.now()+'.webp');
+    form.append('folder',authData.folder);
+    form.append('useUniqueFileName','true');
+    form.append('token',authData.token);
+    form.append('expire',String(authData.expire));
+    form.append('signature',authData.signature);
+    form.append('publicKey',authData.publicKey);
+    const uploadResponse = await fetch('https://upload.imagekit.io/api/v1/files/upload',{method:'POST',body:form});
+    const uploadData = await uploadResponse.json().catch(()=>({}));
+    if (!uploadResponse.ok || !uploadData.url) throw new Error(uploadData.message || 'فشل رفع الصورة إلى مخزن الصور.');
+    setStatus('اكتمل رفع الصورة. ستُنشر بعد موافقة الإدارة على التعديل.');
+    return String(uploadData.url);
+  }
+
   async function submitApplication(event) {
     event.preventDefault();
     const user = window.publicAuth?.user;
@@ -271,6 +335,8 @@
         const applicationId = form.dataset.applicationId;
         const profileId = form.dataset.profileId;
         if (!applicationId || !profileId) throw new Error('بيانات ملف المحامي غير مكتملة.');
+        const selectedImage = document.getElementById('lawyer-profile-image')?.files?.[0];
+        if (selectedImage) data.logoUrl = await uploadLawyerProfileImage(selectedImage);
         const existing = await db.collection('lawyerEditRequests').where('applicantUid','==',user.uid).get();
         const hasPending = existing.docs.some(d => String(d.data().status || '').toLowerCase() === 'pending');
         if (hasPending) {
