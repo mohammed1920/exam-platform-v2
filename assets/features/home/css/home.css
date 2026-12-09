@@ -69,11 +69,28 @@ main.container{
   line-height:var(--mizan-line-height-relaxed);
 }
 .home-hero-copy>.home-hero-tagline{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(4px,1.4vw,14px);
+  width:100%;
+  max-width:100%;
   margin:0 0 var(--mizan-space-2);
   color:var(--mizan-warning-200);
-  font-size:var(--mizan-font-size-md);
+  font-size:clamp(10px,2.8vw,19px);
   font-weight:800;
-  line-height:1.7;
+  line-height:1.5;
+  white-space:nowrap;
+  letter-spacing:normal;
+}
+.home-hero-tagline>span{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.home-hero-tagline>.home-hero-tagline-separator{
+  color:var(--mizan-warning-300);
+  font-size:.9em;
 }
 .home-hero-actions{
   display:flex;
