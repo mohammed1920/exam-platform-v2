@@ -543,7 +543,7 @@
       '<button type="button" class="lawyer-carousel-arrow" data-lawyer-next aria-label="المحامي التالي"><i class="fas fa-chevron-left" aria-hidden="true"></i></button></div>'+
       '<p class="lawyer-carousel-hint">اسحب البطاقات أو استخدم الأسهم لاستعراض المحامين</p>'+renderSelectedLawyerInfo(selected)+
       '';
-    const stage=list.querySelector('.lawyer-carousel-stage'),mobile=window.matchMedia('(max-width: 700px)').matches;
+    const stage=list.querySelector('.lawyer-carousel-stage');
     const stageWidth=stage.clientWidth||list.clientWidth;
     const shift=stageWidth*0.095;
     lastLawyerCarouselWidth=list.clientWidth||lastLawyerCarouselWidth;
