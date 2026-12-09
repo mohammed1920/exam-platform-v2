@@ -379,15 +379,6 @@ header{
   outline:var(--mizan-focus-ring-width) solid var(--mizan-focus-ring);
   outline-offset:var(--mizan-focus-ring-offset);
 }
-/* البحث بنفس لغة التصميم */
-#search-input{
-  border-color:var(--mizan-search-border);
-  box-shadow:var(--mizan-search-shadow);
-}
-#search-input:focus{
-  border-color:var(--mizan-search-focus-border);
-  box-shadow:var(--mizan-search-focus-shadow);
-}
 /* تقليل الحركة لمن يفضل ذلك */
 @media (prefers-reduced-motion: reduce){
   .book-card,
