@@ -937,7 +937,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .home-category-card[dat
   color:var(--mizan-info-700);
 }
 /* Lawyers */
-.lawyers-toolbar,
 .lawyers-apply-panel,
 .lawyer-card,
 .lawyer-details-dialog,
@@ -976,7 +975,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .home-category-card[dat
 }
 /* Petitions */
 .petition-builder-head,
-.petition-tools,
 .petition-template-card,
 .petition-form-panel,
 .petition-preview-panel{
@@ -997,7 +995,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .home-category-card[dat
   background:var(--mizan-accent-tile-bg);
   color:var(--mizan-primary-700);
 }
-.petition-tools label,
 .petition-fields input,
 .petition-fields select,
 .petition-fields textarea{
