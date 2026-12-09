@@ -17,6 +17,14 @@
     if(data)return Promise.resolve(data);
     if(!dataPromise)dataPromise=fetch(DATA_URL,{cache:'default'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(v=>{
       if(!v||v.schemaVersion!==1||!Array.isArray(v.subjects)||!Array.isArray(v.years))throw new Error('Invalid archive manifest');
+      const years=v.years.map(entry=>Number(entry.year));
+      const subjectIds=v.subjects.map(item=>String(item.id||''));
+      if(new Set(years).size!==years.length)throw new Error('Duplicate years in judicial archive manifest');
+      if(new Set(subjectIds).size!==subjectIds.length)throw new Error('Duplicate subject IDs in judicial archive manifest');
+      v.years.forEach(entry=>{
+        const ids=(Array.isArray(entry.subjects)?entry.subjects:[]).map(item=>String(item.subjectId||''));
+        if(new Set(ids).size!==ids.length)throw new Error('Duplicate subject entries in year '+entry.year);
+      });
       data=v;return data;
     }).catch(e=>{dataPromise=null;throw e;});
     return dataPromise;
