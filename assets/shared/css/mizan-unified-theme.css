@@ -779,8 +779,12 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .home-feature-str
    MIZAN CENTRAL PALETTE ENFORCEMENT v3.0
    Non-book UI only. The internal 3-D book artwork remains untouched.
    ================================================================ */
+html{
+  background:var(--mizan-page-background);
+}
 html body{
-  background:var(--mizan-bg);
+  min-height:100vh;
+  background:var(--mizan-page-background);
   color:var(--mizan-text);
 }
 /* Home */
