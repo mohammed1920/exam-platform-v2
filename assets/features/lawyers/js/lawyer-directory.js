@@ -36,16 +36,15 @@
         <div class="mizan-section-hero-heading"><span class="mizan-section-hero-icon" aria-hidden="true"><i class="fas fa-scale-balanced"></i></span><h2>دليل المحامين</h2></div>
         <p>محامون معتمدون في مختلف المحافظات</p>
       </div>
+      <div class="lawyers-toolbar">
+        <div class="lawyers-search"><i class="fas fa-search" aria-hidden="true"></i><input id="lawyers-search-input" type="search" placeholder="ابحث باسم المحامي أو الاختصاص أو المحافظة..." aria-label="البحث في دليل المحامين"></div>
+      </div>
       <nav class="lawyers-regions" id="lawyers-region-filters" aria-label="تصفية المحامين حسب المنطقة">
         <button type="button" class="lawyers-region-chip" data-lawyer-region="all" aria-pressed="true">الكل</button>
         <button type="button" class="lawyers-region-chip" data-lawyer-region="baghdad" aria-pressed="false">بغداد</button>
         <button type="button" class="lawyers-region-chip" data-lawyer-region="central-south" aria-pressed="false">الوسط والجنوب</button>
         <button type="button" class="lawyers-region-chip" data-lawyer-region="north" aria-pressed="false">الشمال والإقليم</button>
       </nav>
-      <div class="lawyers-toolbar">
-        <div class="lawyers-search"><i class="fas fa-search" aria-hidden="true"></i><input id="lawyers-search-input" type="search" placeholder="ابحث باسم المحامي أو الاختصاص أو المحافظة..." aria-label="البحث في دليل المحامين"></div>
-        <button id="lawyer-apply-btn" class="lawyers-primary-btn" type="button"><i class="fas fa-user-plus" aria-hidden="true"></i> طلب إضافة محامٍ</button>
-      </div>
       <div id="lawyers-apply-panel" class="lawyer-apply-panel" hidden>
         <div class="lawyer-form-head"><div><span>طلب جديد</span><h3>أرسل بياناتك للمراجعة</h3><p>لن تُنشر البيانات أو بطاقة النقابة قبل مراجعة الأدمن والموافقة عليها.</p></div><button id="lawyer-form-close" type="button" aria-label="إغلاق">×</button></div>
         <div class="lawyer-identity-notice">
@@ -73,8 +72,11 @@
           <div id="lawyer-form-status" class="lawyer-form-status" aria-live="polite"></div>
         </form>
       </div>
-      <div id="lawyer-my-application" class="lawyer-my-application" hidden></div>
       <div id="lawyers-list" class="lawyers-list" aria-live="polite" aria-busy="true"><div class="lawyers-empty">جاري تجهيز الدليل...</div></div>
+      <div id="lawyers-account-area" class="lawyers-account-area">
+        <div id="lawyer-my-application" class="lawyer-my-application" hidden></div>
+        <button id="lawyer-apply-btn" class="lawyers-primary-btn lawyers-apply-bottom-btn" type="button"><i class="fas fa-user-plus" aria-hidden="true"></i> طلب إضافة محامٍ</button>
+      </div>
     `;
     main.appendChild(section);
 
@@ -433,7 +435,7 @@
     return '<article class="lawyer-card '+(active?'is-active':'is-side')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="عرض ملف '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
       '<div class="lawyer-card-photo">'+(imageUrl?'<img src="'+esc(imageUrl)+'" alt="صورة المحامي '+esc(profile.name)+'" loading="'+(active?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">':'')+
       '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div><span class="lawyer-card-photo-badge"><i class="fas fa-circle-check" aria-hidden="true"></i> موثّق</span></div>'+
-      '<div class="lawyer-card-content"><div class="lawyer-card-role">دليل المحامين العراقيين</div><h3>'+esc(profile.name||'المحامي')+'</h3><div class="lawyer-card-meta"><p>'+esc(specialty)+'</p></div></div></article>';
+      '<div class="lawyer-card-content"><h3>'+esc(profile.name||'المحامي')+'</h3><div class="lawyer-card-meta"><p>'+esc(specialty)+'</p></div></div></article>';
   }
   function renderSelectedLawyerInfo(profile) {
     if (!profile) return '';
