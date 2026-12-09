@@ -1409,3 +1409,23 @@ html[data-theme="light"] .petition-access-request textarea{
   color:var(--mizan-text);
   font:inherit;
 }
+
+
+/* Local petition favorites — central semantic design tokens only. */
+.petition-template-card-wrap{position:relative;min-width:0;}
+.petition-template-card-wrap .petition-template-card{height:100%;padding-inline-start:calc(var(--mizan-space-4) + 34px);}
+.petition-favorite-toggle{position:absolute;top:50%;left:var(--mizan-space-3);z-index:2;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-control);background:var(--mizan-surface);color:var(--mizan-muted);font:inherit;cursor:pointer;transform:translateY(-50%);transition:var(--mizan-transition-color),var(--mizan-transition-elevation);}
+.petition-favorite-toggle:hover,.petition-favorite-toggle.is-active{border-color:var(--mizan-accent-border);background:var(--mizan-accent-tile-bg);color:var(--mizan-accent-text);}
+.petition-favorite-toggle:focus-visible{outline:2px solid var(--mizan-primary-500);outline-offset:2px;}
+.petition-document-actions .petition-favorite-toggle{position:static;transform:none;width:auto;min-width:44px;height:auto;min-height:var(--mizan-control-min-height);padding:var(--mizan-space-2) var(--mizan-space-3);}
+.petition-favorites-head{display:grid;gap:var(--mizan-space-3);margin-bottom:var(--mizan-space-4);}
+.petition-favorites-head>div{display:grid;gap:var(--mizan-space-1);}
+.petition-favorites-head h2{margin:0;color:var(--mizan-heading);font-size:var(--mizan-font-size-xl);font-weight:900;}
+.petition-favorites-head p{margin:0;color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);}
+.petition-favorites-eyebrow{color:var(--mizan-accent-text);font-size:var(--mizan-font-size-2xs);font-weight:800;}
+.petition-favorites-count{justify-self:start;padding:var(--mizan-space-1) var(--mizan-space-3);border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-pill);background:var(--mizan-surface);color:var(--mizan-muted);font-size:var(--mizan-font-size-2xs);font-weight:800;}
+.petition-favorites-empty{display:grid;justify-items:center;gap:var(--mizan-space-2);padding:var(--mizan-space-7);border:1px dashed var(--mizan-border);border-radius:var(--mizan-radius-xl);background:var(--mizan-surface);}
+.petition-favorites-empty i{color:var(--mizan-accent-text);font-size:var(--mizan-font-size-25);}
+.petition-favorites-empty strong{color:var(--mizan-heading);font-size:var(--mizan-font-size-sm);}
+.petition-favorites-empty span{color:var(--mizan-muted);font-size:var(--mizan-font-size-2xs);}
+@media(max-width:600px){.petition-template-card-wrap .petition-template-card{padding-inline-start:calc(var(--mizan-space-3) + 34px);}.petition-favorite-toggle{left:var(--mizan-space-2);width:32px;height:32px;}}
