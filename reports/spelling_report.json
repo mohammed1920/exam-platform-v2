@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 08:57:49",
+  "generated_at": "2026-12-09 09:13:48",
   "items": [
     {
       "question_id": 910,
@@ -130,6 +130,26 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_986235d8aea863aa62f1"
+    },
+    {
+      "question_id": 928,
+      "field": "option_2",
+      "flagged_word": "ًيقدم",
+      "original": "ًيقدم تأميناً كافياً أو أن يوفي الدين فورا",
+      "corrected": "يقدم تأميناً كافياً أو أن يوفي الدين فورا",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_8911b1202b1fc6c058e6"
+    },
+    {
+      "question_id": 929,
+      "field": "option_3",
+      "flagged_word": "ًطلب",
+      "original": "ًطلب تأمين كافي او حلول الدين فورا",
+      "corrected": "طلب تأمين كافي او حلول الدين فورا",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_5e1e56550a1c2c843e6a"
     }
   ],
   "reports": {
