@@ -1135,6 +1135,7 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-section-card-text-primary:#f2f5fb;
   --mizan-section-card-text-secondary:#b9c6de;
   --mizan-section-card-text-muted:#8a9ac0;
+  --mizan-section-card-disabled-muted:#8d9dc3;
   --mizan-section-card-disabled-bg:rgba(14,26,54,.55);
   --mizan-section-card-disabled-border:var(--mizan-section-card-border);
 }
@@ -1146,6 +1147,7 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-section-card-text-primary:var(--mizan-heading-light);
   --mizan-section-card-text-secondary:var(--mizan-text-light);
   --mizan-section-card-text-muted:var(--mizan-muted-strong-light);
+  --mizan-section-card-disabled-muted:#40516b;
   --mizan-section-card-badge-bg:var(--mizan-primary-100);
   --mizan-section-card-badge-border:var(--mizan-primary-200);
   --mizan-section-card-badge-fg:var(--mizan-primary-800);
