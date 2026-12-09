@@ -543,61 +543,74 @@
       '<button type="button" class="lawyer-carousel-arrow" data-lawyer-next aria-label="المحامي التالي"><i class="fas fa-chevron-left" aria-hidden="true"></i></button></div>'+
       '<p class="lawyer-carousel-hint">اسحب البطاقات أو استخدم الأسهم لاستعراض المحامين</p>'+renderSelectedLawyerInfo(selected)+
       '';
-    const stage=list.querySelector('.lawyer-carousel-stage'),mobile=window.matchMedia('(max-width: 700px)').matches,shift=stage.clientWidth*(mobile ? 0.30 : 0.27);
+    const stage=list.querySelector('.lawyer-carousel-stage'),mobile=window.matchMedia('(max-width: 700px)').matches;
+    const stageWidth=stage.clientWidth||list.clientWidth;
+    const shift=stageWidth*(mobile?0.095:0.14);
     lastLawyerCarouselWidth=list.clientWidth||lastLawyerCarouselWidth;
     stage.querySelectorAll('[data-lawyer-card]').forEach(card=>{
       const offset=Number(card.dataset.offset)||0,distance=Math.abs(offset),img=card.querySelector('.lawyer-card-photo img');
       if(img)img.addEventListener('error',()=>{img.hidden=true;const fallback=card.querySelector('.lawyer-card-photo-fallback');if(fallback)fallback.hidden=false;},{once:true});
-      card.style.zIndex=String(distance===0?10:5);card.style.opacity=distance===0?'1':'.82';
+      card.style.width=(distance===0?52:82)+'%';
+      card.style.zIndex=String(distance===0?10:5);
+      card.style.opacity=distance===0?'1':'.96';
       card.style.visibility='visible';
-      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*45)+'px) rotateY('+(offset*-7)+'deg) scale('+(distance===0?1:.88)+')';
+      card.style.pointerEvents='auto';
+      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*36)+'px) rotateY('+(offset*-12)+'deg) scale('+(distance===0?1:.94)+')';
       card.tabIndex=0;
+      card.addEventListener('click',event=>{
+        if(event.target.closest('a,button'))return;
+        const chosen=rows[Number(card.dataset.profileIndex)];
+        if(chosen&&chosen.id!==activeLawyerId){activeLawyerId=chosen.id;renderProfiles();}
+      });
     });
     list.onclick=event=>{
       const prev=event.target.closest('[data-lawyer-prev]'),next=event.target.closest('[data-lawyer-next]');
       if(prev||next){const current=rows.findIndex(p=>p.id===activeLawyerId);activeLawyerId=rows[(current+(next?1:rows.length-1))%rows.length].id;renderProfiles();return;}
       if(event.target.closest('a[data-lawyer-call],a[data-lawyer-whatsapp]'))return;
       if(event.target.closest('[data-lawyer-action="details"]')){event.preventDefault();openLawyerDetails(selected);return;}
-      const card=event.target.closest('[data-lawyer-card]');if(!card)return;
-      const chosen=rows[Number(card.dataset.profileIndex)];if(!chosen)return;
-      if(chosen.id!==activeLawyerId){activeLawyerId=chosen.id;renderProfiles();}
     };
     list.onkeydown=event=>{
       if(event.target.closest('input,textarea,select,button,a'))return;
       if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const current=rows.findIndex(p=>p.id===activeLawyerId);activeLawyerId=rows[(current+(event.key==='ArrowLeft'?1:rows.length-1))%rows.length].id;renderProfiles();}
       else if(event.key==='Enter'||event.key===' '){const card=event.target.closest('[data-lawyer-card]');if(card){event.preventDefault();const chosen=rows[Number(card.dataset.profileIndex)];if(chosen&&chosen.id!==activeLawyerId){activeLawyerId=chosen.id;renderProfiles();}}}
     };
-    let pointerStart=null,touchStart=null;
+    let pointerStart=null,touchStart=null,touchMoved=false;
     const moveBySwipe=dx=>{
-      if(Math.abs(dx)<45)return;
+      if(Math.abs(dx)<35)return;
       const current=rows.findIndex(p=>p.id===activeLawyerId);
       activeLawyerId=rows[(current+(dx<0?1:rows.length-1))%rows.length].id;
       renderProfiles();
     };
-    stage.onpointerdown=event=>{
-      if(event.pointerType==='touch'||event.button!==0||event.target.closest('button,a'))return;
+    stage.addEventListener('pointerdown',event=>{
+      if(event.pointerType!=='mouse'||event.button!==0||event.target.closest('button,a'))return;
       pointerStart={id:event.pointerId,x:event.clientX,y:event.clientY};
-    };
-    stage.onpointerup=event=>{
+    });
+    stage.addEventListener('pointerup',event=>{
       if(!pointerStart||pointerStart.id!==event.pointerId)return;
       const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
       pointerStart=null;
-      if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;
-      event.preventDefault();moveBySwipe(dx);
-    };
-    stage.onpointercancel=()=>{pointerStart=null;};
+      if(Math.abs(dx)<35||Math.abs(dx)<Math.abs(dy)*1.15)return;
+      moveBySwipe(dx);
+    });
+    stage.addEventListener('pointercancel',()=>{pointerStart=null;});
     stage.addEventListener('touchstart',event=>{
       if(event.touches.length!==1)return;
       touchStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
+      touchMoved=false;
     },{passive:true});
+    stage.addEventListener('touchmove',event=>{
+      if(!touchStart||!event.touches.length)return;
+      const dx=event.touches[0].clientX-touchStart.x,dy=event.touches[0].clientY-touchStart.y;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.1){touchMoved=true;if(event.cancelable)event.preventDefault();}
+    },{passive:false});
     stage.addEventListener('touchend',event=>{
       if(!touchStart||!event.changedTouches.length)return;
       const dx=event.changedTouches[0].clientX-touchStart.x,dy=event.changedTouches[0].clientY-touchStart.y;
-      touchStart=null;
-      if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;
-      moveBySwipe(dx);
+      const shouldMove=touchMoved&&Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15;
+      touchStart=null;touchMoved=false;
+      if(shouldMove)moveBySwipe(dx);
     },{passive:true});
-    stage.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
+    stage.addEventListener('touchcancel',()=>{touchStart=null;touchMoved=false;},{passive:true});
   }
 
   function renderLawyerProfile(profile) {
