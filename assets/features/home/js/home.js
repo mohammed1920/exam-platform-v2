@@ -152,13 +152,14 @@
     lawyerDirectoryLoadPromise = new Promise((resolve, reject) => {
       const finish = () => window.lawyerDirectory ? resolve(window.lawyerDirectory) : reject(new Error('تعذر تحميل دليل المحامين'));
       const injectDirectory = () => {
-        if (!document.querySelector('link[data-lawyer-directory-css]')) {
-          const css = document.createElement('link');
-          css.rel = 'stylesheet';
-          css.href = 'assets/features/lawyers/css/lawyer-directory.css?v=4.5';
-          css.dataset.lawyerDirectoryCss = '1';
-          document.head.appendChild(css);
+        let directoryStylesheet = document.querySelector('link[data-lawyer-directory-css]');
+        if (!directoryStylesheet) {
+          directoryStylesheet = document.createElement('link');
+          directoryStylesheet.rel = 'stylesheet';
+          directoryStylesheet.dataset.lawyerDirectoryCss = '1';
+          document.head.appendChild(directoryStylesheet);
         }
+        directoryStylesheet.href = 'assets/features/lawyers/css/lawyer-directory.css?v=4.6';
         const existing = document.querySelector('script[data-lawyer-directory]');
         if (existing) {
           existing.addEventListener('load', finish, { once: true });
@@ -166,7 +167,7 @@
           return;
         }
         const script = document.createElement('script');
-        script.src = 'assets/features/lawyers/js/lawyer-directory.js?v=2.5';
+        script.src = 'assets/features/lawyers/js/lawyer-directory.js?v=2.6';
         script.dataset.lawyerDirectory = '1';
         script.onload = finish;
         script.onerror = () => reject(new Error('تعذر تحميل دليل المحامين'));
