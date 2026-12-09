@@ -120,7 +120,7 @@ button.mizan-section-card:focus-visible{
 .mizan-section-card--disabled .mizan-section-card__badge{
   border-color:var(--mizan-section-card-border);
   background:transparent;
-  color:var(--mizan-section-card-text-muted);
+  color:var(--mizan-section-card-disabled-muted);
 }
 @media(max-width:600px){
   .mizan-section-card-grid{gap:var(--mizan-space-2)}
