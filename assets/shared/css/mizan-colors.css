@@ -473,34 +473,42 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-info-text:var(--mizan-info-700);
 }
 
-/* ===== Central theme-aware menu trigger tokens =====
-   The menu button's surface, border, icon color, and elevation are owned here.
-   Component styles consume these tokens; they must not hard-code theme colors.
-*/
+/* Central theme-aware header action and home-search tokens. */
 :root{
-  --mizan-menu-button-bg:linear-gradient(145deg,var(--mizan-primary-100),color-mix(in srgb,var(--mizan-white) 3.5%,transparent));
-  --mizan-menu-button-fg:var(--mizan-primary-300);
-  --mizan-menu-button-border:var(--mizan-primary-500-border);
-  --mizan-menu-button-shadow:0 1px 3px color-mix(in srgb,var(--mizan-black) 12%,transparent);
-  --mizan-shadow-control-rest:var(--mizan-menu-button-shadow);
-  --mizan-shadow-control-hover:var(--mizan-menu-button-shadow-hover);
-  --mizan-border-strong-light:color-mix(in srgb,var(--mizan-primary-700) 24%,var(--mizan-border-light));
-  --mizan-menu-button-bg-hover:linear-gradient(145deg,var(--mizan-primary-500-border),color-mix(in srgb,var(--mizan-white) 5.5%,transparent));
-  --mizan-menu-button-fg-hover:var(--mizan-primary-300);
-  --mizan-menu-button-border-hover:var(--mizan-primary-300);
-  --mizan-menu-button-shadow-hover:0 2px 5px color-mix(in srgb,var(--mizan-black) 14%,transparent);
+  --hdr-btn-bg:rgba(20,40,90,.55);
+  --hdr-btn-border:rgba(110,168,255,.30);
+  --hdr-btn-icon:#6ea8ff;
+  --hdr-btn-bg-hover:rgba(30,60,130,.65);
+  --hdr-btn-border-hover:rgba(110,168,255,.50);
+  --hdr-btn-premium-icon:#d4a72c;
+  --hdr-btn-premium-border:rgba(212,167,44,.45);
+  --hdr-btn-premium-bg:rgba(212,167,44,.08);
+  --hdr-btn-premium-bg-hover:rgba(212,167,44,.16);
+  --search-bg:rgba(255,255,255,.04);
+  --search-border:rgba(110,168,255,.25);
+  --search-icon:#6ea8ff;
+  --search-placeholder:#a9b6d3;
+  --search-text:#f4f7ff;
+  --search-border-focus:rgba(110,168,255,.60);
+  --search-focus-halo:0 0 0 3px rgba(110,168,255,.15);
 }
 html:is([data-theme="light"],[data-admin-theme="light"]){
-  --mizan-menu-button-bg:linear-gradient(145deg,var(--mizan-surface-light),var(--mizan-bg-light));
-  --mizan-menu-button-fg:var(--mizan-primary-700);
-  --mizan-menu-button-border:color-mix(in srgb,var(--mizan-primary-700) 14%,transparent);
-  --mizan-menu-button-shadow:0 1px 3px color-mix(in srgb,var(--mizan-primary-900) 4%,transparent);
-  --mizan-shadow-control-rest:var(--mizan-menu-button-shadow);
-  --mizan-shadow-control-hover:var(--mizan-menu-button-shadow-hover);
-  --mizan-border-strong-light:color-mix(in srgb,var(--mizan-primary-700) 24%,var(--mizan-border-light));
-  --mizan-menu-button-bg-hover:linear-gradient(145deg,var(--mizan-primary-100),var(--mizan-surface-light));
-  --mizan-menu-button-fg-hover:var(--mizan-primary-800);
-  --mizan-menu-button-border-hover:var(--mizan-primary-500-border);
+  --hdr-btn-bg:rgba(37,99,235,.08);
+  --hdr-btn-border:rgba(37,99,235,.25);
+  --hdr-btn-icon:#1d4ed8;
+  --hdr-btn-bg-hover:rgba(37,99,235,.14);
+  --hdr-btn-border-hover:rgba(37,99,235,.40);
+  --hdr-btn-premium-icon:#9a6b00;
+  --hdr-btn-premium-border:rgba(154,107,0,.40);
+  --hdr-btn-premium-bg:rgba(212,167,44,.12);
+  --hdr-btn-premium-bg-hover:rgba(212,167,44,.22);
+  --search-bg:#ffffff;
+  --search-border:rgba(37,99,235,.25);
+  --search-icon:#1d4ed8;
+  --search-placeholder:#52627f;
+  --search-text:#0e1a33;
+  --search-border-focus:rgba(37,99,235,.60);
+  --search-focus-halo:0 0 0 3px rgba(37,99,235,.15);
 }
 
 /* ===== Central button elevation tokens ===== */
