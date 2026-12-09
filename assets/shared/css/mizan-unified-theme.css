@@ -2081,3 +2081,78 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .home-feature-strip>div
   .mizan-update-banner__action,
   .mizan-update-banner__dismiss{flex:1 1 50%}
 }
+
+
+/* Unified search fields across Mizan sections.
+   Geometry and colors are shared with the home search component. */
+html body :is(.petition-tools label,.ji-search,.lawyers-search,.procedures-search-field){
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:46px;
+  padding:0 16px;
+  border:1px solid var(--search-border);
+  border-radius:23px;
+  background:var(--search-bg);
+  color:var(--search-icon);
+  transition:border-color var(--mizan-duration-fast,160ms) ease,box-shadow var(--mizan-duration-fast,160ms) ease;
+}
+html body :is(.petition-tools label,.ji-search,.lawyers-search,.procedures-search-field):focus-within{
+  border-color:var(--search-border-focus);
+  box-shadow:var(--search-focus-halo);
+}
+html body :is(.petition-tools label,.ji-search,.lawyers-search,.procedures-search-field)>i{
+  flex:0 0 20px;
+  width:20px;
+  color:var(--search-icon);
+  font-size:20px;
+  text-align:center;
+}
+html body :is(.petition-tools label,.ji-search,.lawyers-search,.procedures-search-field) input{
+  flex:1 1 auto;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  color:var(--search-text);
+  font-family:inherit;
+  font-size:14px;
+  box-shadow:none;
+}
+html body :is(.petition-tools label,.ji-search,.lawyers-search,.procedures-search-field) input::placeholder,
+html body :is(.laws-search-row,.law-contents-search) input::placeholder,
+html body input.search-input::placeholder{
+  color:var(--search-placeholder);
+  opacity:1;
+}
+html body :is(.laws-search-row,.law-contents-search) input,
+html body input.search-input{
+  min-height:46px;
+  padding:0 16px;
+  border:1px solid var(--search-border);
+  border-radius:23px;
+  background:var(--search-bg);
+  color:var(--search-text);
+  font-family:inherit;
+  font-size:14px;
+  box-shadow:none;
+  transition:border-color var(--mizan-duration-fast,160ms) ease,box-shadow var(--mizan-duration-fast,160ms) ease;
+}
+html body :is(.laws-search-row,.law-contents-search) input:focus,
+html body input.search-input:focus{
+  border-color:var(--search-border-focus);
+  outline:0;
+  box-shadow:var(--search-focus-halo);
+}
+html body .procedures-search-field input:focus,
+html body .petition-tools input:focus,
+html body .ji-search input:focus,
+html body .lawyers-search input:focus{
+  border:0;
+  outline:0;
+  box-shadow:none;
+}
