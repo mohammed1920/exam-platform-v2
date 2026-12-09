@@ -659,8 +659,10 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     for(const group of groups.values()){
       if(group.length<2)continue;
       group.sort((a,b)=>{
-        const active=Number(b.active!==false)-Number(a.active!==false);
+        const active=Number(b.active===true)-Number(a.active===true);
         if(active)return active;
+        const enabled=Number(b.active!==false)-Number(a.active!==false);
+        if(enabled)return enabled;
         const aTime=Number(a.createdAt?.toMillis?.()||0),bTime=Number(b.createdAt?.toMillis?.()||0);
         return aTime-bTime||String(a.id).localeCompare(String(b.id));
       });
