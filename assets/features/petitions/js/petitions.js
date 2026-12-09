@@ -300,9 +300,41 @@
   }
   function renderCategories(){
     const root=document.getElementById('petition-browse');if(!root)return;
-    root.innerHTML='<div class="petition-category-grid"><button type="button" class="petition-category-card" id="open-legal-tables" aria-label="فتح قسم الجداول القانونية"><span class="petition-category-icon"><i class="fas fa-table-cells-large" aria-hidden="true"></i></span><span class="petition-category-copy"><strong>الجداول القانونية</strong><small>إنشاء قوائم الأثاث والجداول القانونية وتنظيمها</small></span><span class="petition-category-count"><b><i class="fas fa-arrow-left" aria-hidden="true"></i></b><span>فتح القسم</span></span></button>'+state.categories.map(c=>{const count=state.petitionIndex.filter(item=>item.categoryId===c.id).length;return '<button class="petition-category-card" data-category="'+esc(c.id)+'" aria-label="فتح قسم '+esc(c.name)+'، '+count+' نموذج"><span class="petition-category-icon"><i class="'+esc(c.icon)+'" aria-hidden="true"></i></span><span class="petition-category-copy"><strong>'+esc(c.name)+'</strong><small>'+esc(c.description)+'</small></span><span class="petition-category-count"><b>'+count.toLocaleString('ar-IQ')+'</b><span>نموذج</span></span></button>';}).join('')+'</div>';
-    root.querySelector('#open-legal-tables')?.addEventListener('click',()=>openLegalTables());
-    root.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>openCategory(b.dataset.category));
+    const displayOrder=['civil','family','criminal','administrative','agency','correspondence-contracts','acknowledgments-undertakings'];
+    const displayNames={
+      civil:'عرائض البداءة',
+      family:'أحوال شخصية',
+      criminal:'جزائية وتحقيق',
+      administrative:'إدارية'
+    };
+    const cards=displayOrder.map(id=>{
+      const category=state.categories.find(item=>item.id===id);
+      if(!category)return null;
+      const count=state.petitionIndex.filter(item=>item.categoryId===id).length;
+      return {
+        title:displayNames[id]||category.name,
+        description:category.description,
+        icon:category.icon,
+        count,
+        unit:'نموذج',
+        action:'category:'+id
+      };
+    }).filter(Boolean);
+    root.innerHTML=window.MizanSectionCard.renderGrid(cards)+
+      '<section class="petition-tools-section"><h3>أدوات مساعدة</h3>'+
+      window.MizanSectionCard.renderGrid([{
+        title:'الجداول القانونية',
+        description:'إنشاء قوائم الأثاث والجداول القانونية وتنظيمها.',
+        icon:'fas fa-table-cells-large',
+        count:1,
+        unit:'أداة',
+        action:'legal-tables',
+        variant:'wide'
+      }])+'</section>';
+    root.querySelector('[data-mizan-section-card-action="legal-tables"]')?.addEventListener('click',()=>openLegalTables());
+    root.querySelectorAll('[data-mizan-section-card-action^="category:"]').forEach(button=>{
+      button.addEventListener('click',()=>openCategory(button.dataset.mizanSectionCardAction.slice('category:'.length)));
+    });
   }
   async function openCategory(categoryId,pushHistory=true){
     const category=state.categories.find(c=>c.id===categoryId);if(!category)return;
