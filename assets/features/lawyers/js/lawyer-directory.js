@@ -394,6 +394,7 @@
   }
 
   let activeLawyerId = null;
+  let lastLawyerCarouselWidth = 0;
   function safeLawyerImageUrl(value) {
     const raw=String(value||'').trim(); if(!raw)return '';
     try { const url=new URL(raw,window.location.href); return url.protocol==='https:'||url.origin===window.location.origin?url.href:''; } catch(_){return '';}
@@ -433,6 +434,7 @@
       '<button type="button" class="lawyer-carousel-arrow" data-lawyer-next aria-label="التالي"><i class="fas fa-chevron-left"></i></button></div>'+
       '<p class="lawyer-carousel-hint">اسحب البطاقات أو استخدم الأسهم لاستعراض المحامين</p>';
     const stage=list.querySelector('.lawyer-carousel-stage'),mobile=window.matchMedia('(max-width: 700px)').matches,shift=stage.clientWidth*(mobile ? .52 : .255);
+    lastLawyerCarouselWidth = list.clientWidth || lastLawyerCarouselWidth;
     stage.querySelectorAll('[data-lawyer-card]').forEach(card=>{
       const offset=Number(card.dataset.offset)||0,distance=Math.abs(offset),img=card.querySelector('.lawyer-card-photo img');
       if(img)img.addEventListener('error',()=>{img.hidden=true;const fallback=card.querySelector('.lawyer-card-photo-fallback');if(fallback)fallback.hidden=false;},{once:true});
@@ -515,6 +517,15 @@
 
   function install() {
     buildSection();
+    window.addEventListener('resize', () => {
+      const section = document.getElementById('lawyers-section');
+      const list = document.getElementById('lawyers-list');
+      if (!profilesLoaded || !section?.classList.contains('active') || !list) return;
+      const width = list.clientWidth;
+      if (Math.abs(width - lastLawyerCarouselWidth) < 32) return;
+      lastLawyerCarouselWidth = width;
+      renderProfiles();
+    }, {passive:true});
     window.addEventListener('public-auth-state-changed', () => {});
     if (window.publicAuth?.whenReady) window.publicAuth.whenReady().then(loadProfiles);
     else loadProfiles();
