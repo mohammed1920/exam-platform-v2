@@ -597,15 +597,6 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .footer-faq-list 
   box-shadow:var(--mizan-shadow-theme-subtle);
 }
 /* ===== v2.1 contrast + CTA + contact repair ===== */
-/* Theme toggle remains explicit here; menu trigger styling is owned by
-   theme-aware tokens in the central color system. */
-html:is([data-theme="light"],[data-admin-theme="light"]) #theme-toggle.theme-toggle{
-  background:var(--mizan-white);
-  color:var(--mizan-primary-900);
-  border:1px solid var(--mizan-text-dark);
-  box-shadow:none;
-  opacity:1;
-}
 /* Contact cards: restore individual visual identity instead of flattening all
    cards into one generic surface. */
 .contact-info-grid .contact-card{
@@ -1252,7 +1243,6 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .home-coming-soon
 html:not([data-theme="light"]):not([data-admin-theme="light"]) .home-category-card b,
 html:not([data-theme="light"]):not([data-admin-theme="light"]) .student-page-icon,
 html:not([data-theme="light"]):not([data-admin-theme="light"]) .account-btn,
-html:not([data-theme="light"]):not([data-admin-theme="light"]) .firebase-admin-tab,
 html:not([data-theme="light"]):not([data-admin-theme="light"]) .petition-template-icon,
 html:not([data-theme="light"]):not([data-admin-theme="light"]) .question-label{
   background:var(--mizan-accent-tile-bg);
