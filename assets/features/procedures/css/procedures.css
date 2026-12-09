@@ -275,17 +275,12 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .procedures-workf
 .procedures-overview-references{display:grid;gap:5px;padding:16px clamp(18px,3vw,28px);border-top:1px solid var(--mizan-border);color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.9}
 .procedures-overview-references strong{color:var(--mizan-text)}
 @media(max-width:600px){
-  .procedures-overview-entry{gap:10px;padding:13px}
-  .procedures-overview-entry-icon{flex-basis:42px;width:42px;height:42px}
-  .procedures-overview-entry-copy strong{font-size:var(--mizan-font-size-sm)}
-  .procedures-overview-entry-action{font-size:var(--mizan-font-size-xs)}
   .procedures-overview-summary-grid{grid-template-columns:1fr;gap:8px}
   .procedures-overview-summary-item{padding:11px}
   .procedures-overview-step{gap:11px;padding-bottom:19px}
   .procedures-overview-step-number{flex-basis:36px;width:36px;height:36px}
   .procedures-overview-step:not(:last-child)::after{right:17px;top:38px}
 }
-@media(prefers-reduced-motion:reduce){.procedures-overview-entry{transition:none}.procedures-overview-entry:hover{transform:none}}
 
 
 /* Expanded general lawsuit guide: chapter hierarchy, readable lists and responsive table. */
