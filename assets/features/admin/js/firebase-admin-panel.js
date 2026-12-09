@@ -667,6 +667,16 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const canonical=group[0];
       for(const duplicate of group.slice(1)){
         try{
+          const canonicalRef=db.collection('judicialInstituteSubjects').doc(canonical.id);
+          const duplicateRef=db.collection('judicialInstituteSubjects').doc(duplicate.id);
+          const [canonicalSnapshot,duplicateSnapshot]=await Promise.all([canonicalRef.get(),duplicateRef.get()]);
+          if(!canonicalSnapshot.exists||!duplicateSnapshot.exists)throw new Error('تعذر العثور على سجل المادة أثناء الدمج.');
+          await canonicalRef.set({
+            ...duplicateSnapshot.data(),
+            ...canonicalSnapshot.data(),
+            name:canonical.name,
+            updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+          },{merge:true});
           const answers=await db.collection('judicialInstituteAnswers').where('subjectId','==',duplicate.id).get();
           for(let index=0;index<answers.docs.length;index+=450){
             const batch=db.batch();
