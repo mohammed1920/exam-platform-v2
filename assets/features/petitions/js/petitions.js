@@ -131,7 +131,9 @@
   }
   async function openFavorites(pushHistory=true){
     if(pushHistory)window.app.navigateTo('petitions',{parentView:'home',petitionLevel:'favorites'});
-    state.template=null;state.categoryId=null;renderHome();
+    state.template=null;state.categoryId=null;
+    const section=document.getElementById('petitions-section');
+    if(section)section.innerHTML='<div class="petitions-shell"><div id="petition-browse"></div></div>';
     const auth=window.publicAuth;if(!auth?.user){auth?.requireAuth?.(()=>openFavorites(false));return;}
     try{await auth.whenFirestoreReady?.();const [access]=await Promise.all([loadPetitionAccess(),loadCategories()]);if(!access.enabled){renderAccessGate(access);return;}await loadPetitionIndex();renderFavorites();}
     catch(error){console.error('Petition favorites access check failed:',error);renderLoadError('تعذر التحقق من صلاحية الوصول أو تحميل المفضلة. حاول مرة أخرى.');}
