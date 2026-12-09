@@ -1000,7 +1000,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
 
 /* Footer semantic colors: keep the footer aligned with the page canvas in both themes. */
 :root{
-  --mizan-footer-bg:var(--mizan-bg);
   --mizan-footer-text:var(--mizan-muted);
   --mizan-footer-link:var(--mizan-muted);
   --mizan-footer-link-hover:var(--mizan-primary-300);
@@ -1008,7 +1007,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-footer-visitor:var(--mizan-primary-300);
 }
 html:is([data-theme="light"],[data-admin-theme="light"]){
-  --mizan-footer-bg:var(--mizan-bg-light);
   --mizan-footer-text:var(--mizan-muted-light);
   --mizan-footer-link:var(--mizan-muted-light);
   --mizan-footer-link-hover:var(--mizan-primary-700);
