@@ -25,8 +25,6 @@
 #documents-section .documents-heading{
   margin:0 0 var(--mizan-space-5);
 }
-#documents-section .documents-heading .mizan-section-hero-heading h2{color:var(--mizan-intro-fg)}
-#documents-section .documents-heading>p{color:var(--mizan-intro-muted)}
 #documents-section .btns{
   display:flex;
   flex-wrap:wrap;

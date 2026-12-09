@@ -729,10 +729,6 @@ html[data-theme="light"] .mizan-profile-section{
 html[data-theme="light"] .mizan-profile-modal-box h2{
   color:var(--mizan-primary-800);
 }
-/* Section introduction card geometry and surface are owned by mizan-unified-theme.css. */
-html[data-theme="light"] .mizan-pulpit-hero:before{
-  background:none;
-}
 html[data-theme="light"] .mizan-pulpit-hero-meta{
   border-color:var(--mizan-border-light);
 }
