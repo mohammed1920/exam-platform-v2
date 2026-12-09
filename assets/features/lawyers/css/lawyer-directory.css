@@ -367,14 +367,12 @@
 }
 html[data-theme="light"] .lawyer-form-head p,
 html[data-theme="light"] .lawyers-search i,
-html[data-theme="light"] .lawyer-card p,
 html[data-theme="light"] .lawyers-empty,
 html[data-theme="light"] .lawyer-form-status,
 html[data-theme="light"] .lawyer-identity-notice span{
   color:var(--mizan-muted);
 }
-html[data-theme="light"] .lawyers-apply-panel,
-html[data-theme="light"] .lawyer-card{
+html[data-theme="light"] .lawyers-apply-panel{
   background:var(--mizan-card);
   border-color:var(--mizan-border);
   color:var(--mizan-text);
@@ -430,13 +428,7 @@ html[data-theme="light"] .lawyer-identity-btn.telegram{
   background:var(--mizan-primary-500-pale);
   border-color:var(--mizan-primary-500-border-pale);
 }
-html[data-theme="light"] .lawyer-card h3,
-html[data-theme="light"] .lawyer-details-head h2{
-  color:var(--mizan-primary-800);
-}
-html[data-theme="light"] .lawyer-card .lawyer-card-address{
-  color:var(--mizan-muted);
-}
+html[data-theme="light"] .lawyer-details-head h2{color:var(--mizan-primary-800);}
 html[data-theme="light"] .lawyer-detail-item span,
 html[data-theme="light"] .lawyer-details-section>span{
   color:var(--mizan-muted);
@@ -459,18 +451,6 @@ html[data-theme="light"] .lawyer-form label{
 html[data-theme="light"] .lawyer-form small,
 html[data-theme="light"] .lawyer-form-status,
 html[data-theme="light"] .lawyer-identity-notice span{
-  color:var(--mizan-muted);
-}
-html[data-theme="light"] .lawyer-card{
-  background:var(--mizan-gradient-lawyer-card);
-  border-color:var(--mizan-border-light);
-  color:var(--mizan-text);
-  box-shadow:var(--mizan-shadow-card);
-}
-html[data-theme="light"] .lawyer-card h3{
-  color:var(--mizan-primary-800);
-}
-html[data-theme="light"] .lawyer-card .lawyer-card-meta p{
   color:var(--mizan-muted);
 }
 html[data-theme="light"] .lawyer-card-actions .lawyer-details-link{
