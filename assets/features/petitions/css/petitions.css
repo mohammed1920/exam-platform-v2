@@ -1180,17 +1180,8 @@ html[data-theme="light"] .petition-access-request textarea{
 }
 
 
-/* Legal tables landing page — uses the central Mizan theme tokens. */
-.legal-tables-entry-card{
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
-  width:100%;margin:0 0 var(--mizan-space-4);padding:17px 18px;
-  border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-xl);
-  background:var(--mizan-surface);color:var(--mizan-text);text-align:right;
-  font:inherit;cursor:pointer;transition:transform var(--mizan-duration-ui),box-shadow var(--mizan-duration-ui),border-color var(--mizan-duration-ui);
-}
-.legal-tables-entry-card:hover{transform:translateY(-2px);border-color:var(--mizan-primary-500);box-shadow:var(--mizan-petition-template-shadow-hover);}
-.legal-tables-entry-card:focus-visible,.legal-table-card:focus-visible{outline:2px solid var(--mizan-primary-500);outline-offset:3px;}
-.legal-tables-entry-icon,.legal-table-card-icon{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border:1px solid var(--mizan-accent-tile-border);border-radius:15px;background:var(--mizan-accent-tile-bg);color:var(--mizan-accent-tile-fg);font-size:21px;}
+/* Legal tables cards share the central category-card component. */
+.legal-table-card-icon{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border:1px solid var(--mizan-accent-tile-border);border-radius:15px;background:var(--mizan-accent-tile-bg);color:var(--mizan-accent-tile-fg);font-size:21px;}
 .legal-tables-entry-card>span:nth-child(2){display:grid;gap:4px;min-width:0;}
 .legal-tables-entry-card strong{font-size:var(--mizan-font-size-compact-strong);font-weight:900;color:var(--mizan-heading);}
 .legal-tables-entry-card small{font-size:var(--mizan-font-size-2xs);color:var(--mizan-muted);line-height:1.7;}
@@ -1218,8 +1209,6 @@ html[data-theme="light"] .petition-access-request textarea{
 .legal-tables-empty-state p{margin:4px 0 0;color:var(--mizan-muted);font-size:var(--mizan-font-size-2xs);line-height:1.7;}
 .legal-tables-empty-state>small{color:var(--mizan-muted);font-size:10px;white-space:nowrap;}
 @media(max-width:600px){
- .legal-tables-entry-card{grid-template-columns:auto minmax(0,1fr);padding:14px;gap:11px;}
- .legal-tables-entry-card>b{grid-column:2;justify-self:start;}
  .legal-tables-grid{grid-template-columns:1fr;}
  .legal-table-card{min-height:175px;}
  .legal-tables-section-heading{align-items:flex-start;flex-direction:column;}
