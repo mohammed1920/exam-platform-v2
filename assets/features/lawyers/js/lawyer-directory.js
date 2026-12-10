@@ -519,7 +519,7 @@
     return '<article class="lawyer-card '+(active?'is-active':'is-side')+(Math.abs(offset)<=1?' is-motion-near':'')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="اختيار '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
       '<div class="lawyer-card-photo">'+(imageUrl?'<img class="lawyer-card-photo-gray"'+imageAttrs+' alt="" aria-hidden="true"><img class="lawyer-card-photo-color"'+imageAttrs+' alt="صورة المحامي '+esc(profile.name)+'">':'')+
       '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div></div>'+
-      (active?'<div class="lawyer-card-content"><h3 title="'+esc(profile.name||'المحامي')+'">'+esc(profile.name||'المحامي')+'</h3></div>':'')+'</article>';
+      '<div class="lawyer-card-content"><h3 title="'+esc(profile.name||'المحامي')+'">'+esc(profile.name||'المحامي')+'</h3></div></article>';
   }
   function renderSelectedLawyerInfo(profile) {
     if (!profile) return '';
@@ -565,7 +565,7 @@
     const end=landscape?document.querySelector('.lawyer-carousel-hint'):(document.querySelector('.lawyer-info-actions')||document.querySelector('.lawyer-info-panel')||document.querySelector('.lawyer-carousel-hint'));
     const endRect=end?.getBoundingClientRect(),lowerChrome=endRect?Math.max(0,endRect.bottom-rect.bottom):0;
     const navHeight=fixedBottomNavigationHeight(H),CHROME=topChrome+lowerChrome+navHeight;
-    return {W,H,CHROME,topChrome,lowerChrome,navHeight,safeLeft,safeRight,safeBottom,landscape};
+    return {W,H,CHROME,safeLeft,safeRight,landscape};
   }
   function carouselOffsets(n,rows,activeIndex){
     const candidates=[0];for(let step=1;step<=n;step++)candidates.push(-step,step);
