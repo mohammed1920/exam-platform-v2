@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 18:19:48",
+  "generated_at": "2026-12-10 20:39:14",
   "items": [
     {
       "question_id": 935,
@@ -270,6 +270,36 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_ce8273579b630ec8b566"
+    },
+    {
+      "question_id": 950,
+      "field": "option_4",
+      "flagged_word": "اذ ا",
+      "original": "للراهن أن يطلب وضع المال المرهون في يد عدل او يطلب فسخ الرهن واسترداد المرهون دون الزامه بوفاء الدين اذ ا كان مؤجلا",
+      "corrected": "للراهن أن يطلب وضع المال المرهون في يد عدل او يطلب فسخ الرهن واسترداد المرهون دون الزامه بوفاء الدين إذا كان مؤجلا",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_59ccc1560323bc587099"
+    },
+    {
+      "question_id": 953,
+      "field": "option_2",
+      "flagged_word": "الن",
+      "original": "الن من التزامات المرتهن استغلال المرهون",
+      "corrected": "لأن من التزامات المرتهن استغلال المرهون",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_a3c04c012cbfd58d2ae8"
+    },
+    {
+      "question_id": 954,
+      "field": "question",
+      "flagged_word": "المرت هن",
+      "original": "لكون المرت هن يستغل المال المرهون لحساب الراهن وليس لحسابه فإن الغلة الناتجة من هذا المال تكون لـ",
+      "corrected": "لكون المرتهن يستغل المال المرهون لحساب الراهن وليس لحسابه فإن الغلة الناتجة من هذا المال تكون لـ",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_5210f14914184a1c24d9"
     }
   ],
   "reports": {
