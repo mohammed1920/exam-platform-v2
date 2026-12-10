@@ -9,6 +9,15 @@
       "active": true,
       "createdAt": "2026-10-17T14:24:39.832Z",
       "updatedAt": "2026-10-17T14:24:39.832Z"
+    },
+    {
+      "id": "b92d6a6c-22a5-4f17-a756-fed942aa4a35",
+      "title": "فيديو تعريفي بالمنصة",
+      "message": "فيديو توضيحي لمنصة وتطبيق ميزان",
+      "link": "https://www.instagram.com/reel/DgxufMLoLbl/?gwpx=ZnlzYzZ0NDBmcjc1",
+      "active": true,
+      "createdAt": "2026-12-10T20:37:41.141Z",
+      "updatedAt": "2026-12-10T20:37:41.141Z"
     }
   ]
 }
