@@ -572,9 +572,15 @@
     const seen=new Set(),result=[];candidates.forEach(offset=>{const index=(activeIndex+offset+rows.length)%rows.length;if(!seen.has(index)){seen.add(index);result.push({offset,index});}});
     return result;
   }
+  function sideVisibleEdge(w,W,near){
+    const center=near*w,left=-center-w/2,right=-center+w/2;
+    const visible=Math.max(0,Math.min(W/2,right)-Math.max(-W/2,left));
+    const overlap=Math.max(0,Math.min(right,w/2)-Math.max(left,-w/2));
+    return {visibleEdge:Math.max(0,visible-overlap),coverRatio:overlap/w};
+  }
   function carouselGeometry(offset,w,W,n,reduced){
     const c=CAROUSEL_CONFIG,a=Math.abs(offset),s=Math.sign(offset),m=Math.min(a,1),e=Math.max(a-1,0);let near=c.NEAR_OFFSET;
-    if(W<c.NARROW_RATIO*w){const exposed=near*w,cover=1-near;if(exposed<c.MIN_SIDE_PEEK_RATIO*W||cover>c.MAX_SIDE_COVER)near=Math.min(c.MAX_NARROW_OFFSET,Math.max(near,c.MAX_NARROW_OFFSET));}
+    if(W<c.NARROW_RATIO*w){const edge=sideVisibleEdge(w,W,near);if(edge.visibleEdge<c.MIN_SIDE_PEEK_RATIO*W||edge.coverRatio>c.MAX_SIDE_COVER)near=Math.min(c.MAX_NARROW_OFFSET,Math.max(near,c.MAX_NARROW_OFFSET));}
     const x=-s*(m*near*w+e*c.FAR_OFFSET*w),z=reduced?0:-(m*c.NEAR_DEPTH*w+e*c.FAR_DEPTH*w);
     const rotate=reduced?0:Math.max(-1,Math.min(1,offset))*c.ROTATION_DEG;
     const scale=reduced?1:1-Math.min(a,c.MAX_SCALE_DISTANCE)*c.SCALE_DROP,fade=n+c.FADE_EXTRA;
@@ -614,8 +620,8 @@
     if(forceCards||stage.dataset.visibleOffsets!==offsetKey||stage.dataset.activeIndex!==String(carouselActiveIndex))renderCarouselCardSet(stage,carouselRows,carouselActiveIndex,offsets,w);
     else stage.querySelectorAll('img[sizes]').forEach(img=>{img.sizes=Math.ceil(w)+'px';});
     applyCarouselCardTransforms(stage,metrics,w,n);
-    const side=carouselGeometry(1,w,metrics.W,n,reducedMotionQuery.matches);
-    carouselMetrics={W:metrics.W,H:metrics.H,CHROME:metrics.CHROME,w,n,visibleOffsets:offsetKey,sideOffsetPx:Math.abs(side.x),sideUncoveredPx:Math.min(w,Math.abs(side.x)),landscape:metrics.landscape};
+    const side=carouselGeometry(1,w,metrics.W,n,reducedMotionQuery.matches),edge=sideVisibleEdge(w,metrics.W,Math.abs(side.x)/w);
+    carouselMetrics={W:metrics.W,H:metrics.H,CHROME:metrics.CHROME,w,n,visibleOffsets:offsetKey,sideOffsetPx:Math.abs(side.x),sideVisibleEdgePx:edge.visibleEdge,sideCoverRatio:edge.coverRatio,landscape:metrics.landscape};
     requestAnimationFrame(()=>{if(stage.isConnected)stage.classList.remove('is-layouting');});
   }
   function scheduleCarouselLayout(){if(carouselFrame)cancelAnimationFrame(carouselFrame);carouselFrame=requestAnimationFrame(()=>{carouselFrame=0;updateCarouselLayout(false);});}
