@@ -56,6 +56,9 @@
 .lawyer-card:focus-visible{outline:2px solid var(--mizan-focus-ring);outline-offset:3px}
 .lawyer-card.is-active{--accent:var(--mizan-gold-primary);border-color:var(--accent)}
 .lawyer-card.is-side{border-color:transparent}
+/* Keep secondary cards visually tied to the active gold frame; override the global card theme rule. */
+html body .lawyer-card.is-side,
+html body .lawyer-card.is-side:hover{border-color:var(--mizan-gold-tint-border)}
 html[data-theme="light"] .lawyer-card.is-active{--accent:var(--mizan-primary-500)}
 .lawyer-card-photo{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--mizan-radius-card-featured) - 2px);background:var(--mizan-primary-900-deep)}
 .lawyer-card-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;border:0;object-fit:cover;object-position:50% 15%;transition:opacity var(--image-fade-ms) ease}
