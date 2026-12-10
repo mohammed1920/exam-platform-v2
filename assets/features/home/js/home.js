@@ -53,6 +53,10 @@
       if (window.app && typeof window.app.navigateTo === 'function') window.app.navigateTo('documents');
       return;
     }
+    if (action === 'services') {
+      if (window.app && typeof window.app.navigateTo === 'function') window.app.navigateTo('services');
+      return;
+    }
     if (action === 'dashboard') {
       if (window.studentDashboard) window.studentDashboard.open('exam-dashboard');
       else showNotice('لوحة الاختبارات', 'جارٍ تجهيز حساب الطالب، حاول مرة أخرى.');
