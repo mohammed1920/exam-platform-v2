@@ -545,17 +545,16 @@
       '';
     const stage=list.querySelector('.lawyer-carousel-stage');
     const stageWidth=stage.clientWidth||list.clientWidth;
-    const shift=stageWidth*0.095;
+    const shift=stageWidth*0.28;
     lastLawyerCarouselWidth=list.clientWidth||lastLawyerCarouselWidth;
     stage.querySelectorAll('[data-lawyer-card]').forEach(card=>{
       const offset=Number(card.dataset.offset)||0,distance=Math.abs(offset),img=card.querySelector('.lawyer-card-photo img');
       if(img)img.addEventListener('error',()=>{img.hidden=true;const fallback=card.querySelector('.lawyer-card-photo-fallback');if(fallback)fallback.hidden=false;},{once:true});
-      card.style.width=(distance===0?52:82)+'%';
       card.style.zIndex=String(distance===0?10:5);
       card.style.opacity=distance===0?'1':'.96';
       card.style.visibility='visible';
       card.style.pointerEvents='auto';
-      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*36)+'px) rotateY('+(offset*-12)+'deg) scale('+(distance===0?1:.94)+')';
+      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*36)+'px) rotateY('+(offset*-18)+'deg) scale('+(distance===0?1:.96)+')';
       card.tabIndex=0;
       card.addEventListener('click',event=>{
         if(event.target.closest('a,button'))return;
