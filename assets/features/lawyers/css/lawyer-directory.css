@@ -86,9 +86,9 @@ html[data-theme="light"] .lawyer-card-photo:after{background:linear-gradient(180
 .lawyer-carousel-position span{padding:0 5px;color:var(--mizan-muted)}
 .lawyer-carousel-hint{margin:0 0 var(--mizan-space-3);color:var(--mizan-muted);font-size:var(--mizan-font-size-micro);text-align:center}
  .lawyer-info-panel{width:min(100%,820px);min-height:148px;margin:0 auto var(--mizan-space-3);overflow:hidden;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-2xl);background:var(--mizan-surface);box-shadow:var(--mizan-shadow-card)}
-.lawyer-info-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:var(--mizan-space-3);padding:var(--mizan-space-3) var(--mizan-space-4);border-bottom:1px solid var(--mizan-border)}
+.lawyer-info-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:var(--mizan-space-3);padding:var(--mizan-space-3) var(--mizan-space-4);border-bottom:1px solid var(--mizan-border)}
 .lawyer-info-row:last-child{border-bottom:0}
-.lawyer-info-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-md);background:var(--mizan-accent-tile-bg);color:var(--mizan-accent-text);font-size:var(--mizan-font-size-md)}
+.lawyer-info-icon{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:0;background:transparent;color:var(--mizan-gold-primary);font-size:1.2rem;line-height:1;box-shadow:none;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--mizan-gold-primary) 48%,transparent))}
 .lawyer-info-copy{display:grid;gap:2px;min-width:0}
 .lawyer-info-copy span{color:var(--mizan-muted);font-size:var(--mizan-font-size-2xs)}
 .lawyer-info-copy strong{color:var(--mizan-heading);font-size:var(--mizan-font-size-sm);line-height:1.6;overflow-wrap:anywhere}
@@ -129,8 +129,7 @@ html[data-theme="light"] .lawyer-card-photo:after{background:linear-gradient(180
 
  .lawyer-info-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
  .lawyer-info-bottom .lawyer-info-row{min-width:0;padding:10px 8px}
- .lawyer-info-row{grid-template-columns:34px minmax(0,1fr);gap:8px}
- .lawyer-info-icon{width:34px;height:34px;font-size:var(--mizan-font-size-sm)}
+ .lawyer-info-row{grid-template-columns:22px minmax(0,1fr);gap:8px}
  .lawyer-info-copy strong{font-size:var(--mizan-font-size-2xs)}
  .lawyer-info-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  .lawyer-info-action{min-height:46px;padding:6px 3px;gap:5px;font-size:var(--mizan-font-size-2xs)}
@@ -514,11 +513,6 @@ html[data-theme="light"] .lawyers-empty{
 
 
 /* Lawyer directory actions: dark gold / light royal blue. */
-.lawyer-info-icon{
-  border-color:var(--mizan-gold-tint-border);
-  background:var(--mizan-gold-tint);
-  color:var(--mizan-gold-text);
-}
 .lawyer-info-action.primary,
 .lawyer-info-action[data-lawyer-action="details"]{
   border:1px solid var(--mizan-gold-tint-border);
@@ -546,9 +540,10 @@ html[data-theme="light"] .lawyers-empty{
   box-shadow:none;
 }
 html:is([data-theme="light"],[data-admin-theme="light"]) .lawyer-info-icon{
-  border-color:var(--mizan-primary-500-border);
-  background:var(--mizan-primary-500-pale);
+  background:transparent;
+  border:0;
   color:var(--mizan-primary-600);
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--mizan-primary-500) 28%,transparent));
 }
 html:is([data-theme="light"],[data-admin-theme="light"]) .lawyer-info-action.primary,
 html:is([data-theme="light"],[data-admin-theme="light"]) .lawyer-info-action[data-lawyer-action="details"]{
@@ -583,23 +578,3 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .lawyers-account-area .
 .lawyer-image-crop-hint{color:var(--mizan-muted);font-size:var(--mizan-font-size-micro);line-height:1.7;text-align:center}
 .lawyer-card-photo img[data-crop-complete="true"]{object-position:50% 50%}
 
-/* Compact gold-only metadata icons: no tile, border, or background. */
-html body .lawyer-info-row{
-  grid-template-columns:24px minmax(0,1fr);
-  column-gap:var(--mizan-space-3);
-}
-html body .lawyer-info-icon{
-  display:inline-grid;
-  place-items:center;
-  width:22px;
-  height:22px;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  color:var(--mizan-gold-primary);
-  font-size:1.2rem;
-  line-height:1;
-  box-shadow:none;
-  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--mizan-gold-primary) 48%,transparent));
-}
