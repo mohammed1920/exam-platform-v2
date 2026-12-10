@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 18:14:55",
+  "generated_at": "2026-12-10 18:19:48",
   "items": [
     {
       "question_id": 935,
@@ -200,6 +200,76 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_1d4de98b04f7288fb61c"
+    },
+    {
+      "question_id": 945,
+      "field": "question",
+      "flagged_word": "ي عد",
+      "original": "،في الرهن الحيازي ي عد التزام المرتهن في المحافظة على الشيء المرهون",
+      "corrected": "،في الرهن الحيازي يعد التزام المرتهن في المحافظة على الشيء المرهون",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_e1216232853f756a125c"
+    },
+    {
+      "question_id": 945,
+      "field": "option_0",
+      "flagged_word": "ال يد",
+      "original": "التزاما بنتيجة اذا الشيء هلك بسبب اجنبي ال يد له فيه",
+      "corrected": "التزاما بنتيجة اذا الشيء هلك بسبب اجنبي لا له فيه",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_e1216232853f756a125c"
+    },
+    {
+      "question_id": 945,
+      "field": "option_2",
+      "flagged_word": "األحوال",
+      "original": "التلف في جميع األحوال",
+      "corrected": "التلف في جميع الأحوال",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_e1216232853f756a125c"
+    },
+    {
+      "question_id": 945,
+      "field": "option_3",
+      "flagged_word": "لولم",
+      "original": "التزاما بنتيجة حتى لولم يتم الاتفاق على جعله مسؤولا عن الهلاك أو التلف في جميع",
+      "corrected": "التزاما بنتيجة حتى لولا يتم الاتفاق على جعله مسؤولا عن الهلاك أو التلف في جميع",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_e1216232853f756a125c"
+    },
+    {
+      "question_id": 945,
+      "field": "option_4",
+      "flagged_word": "األحوال",
+      "original": "األحوال",
+      "corrected": "الأحوال",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_e1216232853f756a125c"
+    },
+    {
+      "question_id": 945,
+      "field": "option_7",
+      "flagged_word": "األحوال",
+      "original": "التزاما بنتيجة فقط اذا تم الاتفاق على جعله مسؤولا عن الهلاك أو التلف في جميع األحوال",
+      "corrected": "التزاما بنتيجة فقط اذا تم الاتفاق على جعله مسؤولا عن الهلاك أو التلف في جميع الأحوال",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_e1216232853f756a125c"
+    },
+    {
+      "question_id": 949,
+      "field": "question",
+      "flagged_word": "جسيما",
+      "original": "اذا ادار المرتهن المال المرهون إدارة سيئة او ارتكب في ادارته إهمالا جسيما فأن للراهن",
+      "corrected": "اذا ادار المرتهن المال المرهون إدارة سيئة او ارتكب في ادارته إهمالا جسيمًا فأن للراهن",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_ce8273579b630ec8b566"
     }
   ],
   "reports": {
