@@ -1375,8 +1375,8 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     els.lawyerEdit.scrollIntoView({behavior:'smooth',block:'start'});
   }
   function setAdminLawyerImageStatus(message,error=false){if(!els.lawyerImageStatus)return;els.lawyerImageStatus.textContent=message||'';els.lawyerImageStatus.classList.toggle('is-error',Boolean(error));}
-  function clearAdminLawyerImage(){
-    if(els.lawyerImageInput)els.lawyerImageInput.value='';
+  function clearAdminLawyerImage(preserveInput=false){
+    if(!preserveInput&&els.lawyerImageInput)els.lawyerImageInput.value='';
     if(els.lawyerImageNewPreview){if(els.lawyerImageNewPreview.dataset.objectUrl)URL.revokeObjectURL(els.lawyerImageNewPreview.dataset.objectUrl);els.lawyerImageNewPreview.removeAttribute('src');delete els.lawyerImageNewPreview.dataset.objectUrl;}
     if(els.lawyerImageNew)els.lawyerImageNew.hidden=true;
   }
@@ -1385,7 +1385,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){
       clearAdminLawyerImage();setAdminLawyerImageStatus('اختر صورة JPG أو PNG أو WebP لا يتجاوز حجمها 8 ميغابايت.',true);return;
     }
-    clearAdminLawyerImage();
+    clearAdminLawyerImage(true);
     const objectUrl=URL.createObjectURL(file);
     els.lawyerImageNewPreview.src=objectUrl;els.lawyerImageNewPreview.dataset.objectUrl=objectUrl;
     els.lawyerImageFileName.textContent=file.name;els.lawyerImageNew.hidden=false;
