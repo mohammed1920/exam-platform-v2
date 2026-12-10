@@ -411,13 +411,31 @@
     try{localStorage.setItem(SAVED_DATA_KEY,JSON.stringify(nextRecords));}catch(_){notice('تعذر حفظ السؤال','مساحة التخزين المحلي غير متاحة حالياً.');}
     render();
   }
-  function bind(){
+  function openArchiveAfterLogin(){\n    state.query='';\n    pushLevel('years',{year:null,subjectId:null});\n  }\n  function bind(){
     const el=root();
     el.querySelectorAll('[data-ji-action]').forEach(button=>button.addEventListener('click',()=>{
       const action=button.dataset.jiAction;
       if(action==='back')return back();
       if(action==='years')return pushLevel('years',{year:null,subjectId:null});
-      if(action==='archive')return pushLevel('years',{year:null,subjectId:null});
+      if(action==='archive'){
+        const user=window.publicAuth?.user;
+        if(!user){
+          return window.publicAuth?.requireAuth
+            ? window.publicAuth.requireAuth(()=>openArchiveAfterLogin())
+            : window.publicAuth?.openLogin?.();
+        }
+        button.disabled=true;button.setAttribute('aria-busy','true');
+        const db=window.publicAuth?.firestore;
+        if(!db){button.disabled=false;button.removeAttribute('aria-busy');return notice('الخدمة غير متاحة حالياً','تعذر الاتصال بخدمة الحسابات.');}
+        hasJudicialAccess(db,user).then(granted=>{
+          if(!granted)return renderJudicialAccessGate();
+          openArchiveAfterLogin();
+        }).catch(error=>{
+          console.error('Judicial archive access check failed:',error);
+          notice('تعذر التحقق من صلاحية الوصول','تحقق من الاتصال ثم أعد المحاولة.');
+        }).finally(()=>{button.disabled=false;button.removeAttribute('aria-busy');});
+        return;
+      }
       if(action==='subjects')return pushLevel('subjects',{year:state.year,subjectId:null});
       if(action==='home')return pushLevel('home',{year:null,subjectId:null});
       if(action==='answer-subjects'){state.answerSubject='all';state.query='';return pushLevel('answers',{answerSubject:'all'});}
