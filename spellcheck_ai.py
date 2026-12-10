@@ -37,6 +37,7 @@ def _is_retryable_error(exc):
         "temporarily", "connection", "overloaded", "internal", "استجابة فارغة",
         "jsondecodeerror", "unterminated string", "json صالحاً",
         "json صالح", "invalid json", "incomplete json", "truncated",
+        "استجابة الذكاء الاصطناعي غير مطابقة", "عناصر غير صالحة",
     )
     return any(marker in message for marker in transient_markers)
 
