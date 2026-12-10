@@ -343,22 +343,32 @@ def run_checker():
     parsed_items = []
     if texts_to_check:
         candidates = analyze_with_ai(prompt)
+        # Match by stable UID first; numeric IDs alone may collide across datasets.
         source_by_key = {
-            (str(entry["question_id"]), entry["field"]): entry["text"]
+            (str(entry["question_uid"]), entry["field"]): entry["text"]
             for entry in texts_to_check
         }
-        questions_by_id = {str(question.get("id", "?")): question for question in batch_questions}
+        questions_by_uid = {
+            str(question.get("uid") or question.get("id", "?")): question
+            for question in batch_questions
+        }
 
-        # لا نقبل تصحيحاً لا يطابق سؤالاً/حقلاً ونصاً أرسل فعلياً إلى النموذج.
+        # لا نقبل تصحيحاً لا يطابق UID والسؤال والحقل والنص المرسل فعلياً.
         for item in candidates:
             question_id = str(item.get("question_id", ""))
+            question_uid = str(item.get("question_uid", ""))
             field = item.get("field")
-            expected = source_by_key.get((question_id, field))
+            source_question = questions_by_uid.get(question_uid)
+            expected = source_by_key.get((question_uid, field))
             flagged_word = item.get("flagged_word")
             original = item.get("original", expected)
             corrected = item.get("corrected")
 
-            if expected is None or not isinstance(flagged_word, str) or not flagged_word.strip():
+            if source_question is None or expected is None:
+                continue
+            if str(source_question.get("id", "?")) != question_id:
+                continue
+            if not isinstance(flagged_word, str) or not flagged_word.strip():
                 continue
             if not isinstance(original, str) or original != expected or flagged_word not in original:
                 continue
@@ -371,9 +381,6 @@ def run_checker():
                     continue
                 corrected = expected.replace(flagged_word, corrected_word.strip(), 1)
             if not isinstance(corrected, str) or not corrected.strip() or corrected == original:
-                continue
-            source_question = questions_by_id.get(question_id)
-            if not source_question:
                 continue
             normalized = {
                 "question_id": source_question.get("id", question_id),
