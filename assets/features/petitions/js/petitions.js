@@ -803,18 +803,62 @@
     };
     const applyFontSize=size=>{
       if(!restoreEditorSelection())return;
-      const selection=window.getSelection(),range=selection.getRangeAt(0);
-      let target=range.commonAncestorContainer;
-      if(target.nodeType===Node.TEXT_NODE)target=target.parentElement;
-      if(!target||!editor.contains(target))return;
+      const selection=window.getSelection();
+      if(!selection||!selection.rangeCount)return;
+      const range=selection.getRangeAt(0).cloneRange();
+      if(!editor.contains(range.commonAncestorContainer))return;
+
       if(range.collapsed){
-        const block=target.closest('.petition-head-right')||target.closest('p,li,h1,h2,h3,h4,h5,h6,div')||target;
+        let target=range.startContainer;
+        if(target.nodeType===Node.TEXT_NODE)target=target.parentElement;
+        const block=target?.closest?.('.petition-head-right, p, li, h1, h2, h3, h4, h5, h6, div')||target;
+        if(!block||!editor.contains(block))return;
         block.style.fontSize=size+'px';
       }else{
-        const span=document.createElement('span');span.style.fontSize=size+'px';
-        try{span.appendChild(range.extractContents());range.insertNode(span);const next=document.createRange();next.selectNodeContents(span);selection.removeAllRanges();selection.addRange(next);savedEditorRange=next.cloneRange();}catch(e){return;}
+        // Insert boundary comments so a selection spanning multiple paragraphs
+        // or A4 pages can be formatted without extracting/re-parenting block HTML.
+        const startMarker=document.createComment('petition-font-start');
+        const endMarker=document.createComment('petition-font-end');
+        const endRange=range.cloneRange();
+        endRange.collapse(false);
+        endRange.insertNode(endMarker);
+        const startRange=range.cloneRange();
+        startRange.collapse(true);
+        startRange.insertNode(startMarker);
+
+        const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);
+        const selectedNodes=[];
+        let node;
+        while((node=walker.nextNode())){
+          const followsStart=!!(startMarker.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING);
+          const precedesEnd=!!(endMarker.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_PRECEDING);
+          if(followsStart&&precedesEnd&&node.nodeValue)selectedNodes.push(node);
+        }
+
+        // Wrap only the selected text nodes. Existing paragraphs, lists, page
+        // containers and inline emphasis remain intact.
+        for(let index=selectedNodes.length-1;index>=0;index--){
+          const textNode=selectedNodes[index];
+          if(!textNode.parentNode)continue;
+          const span=document.createElement('span');
+          span.style.fontSize=size+'px';
+          textNode.parentNode.insertBefore(span,textNode);
+          span.appendChild(textNode);
+        }
+
+        const restoredRange=document.createRange();
+        restoredRange.setStartAfter(startMarker);
+        restoredRange.setEndBefore(endMarker);
+        startMarker.remove();
+        endMarker.remove();
+        selection.removeAllRanges();
+        selection.addRange(restoredRange);
       }
-      savedEditorRange=window.getSelection().rangeCount?window.getSelection().getRangeAt(0).cloneRange():savedEditorRange;
+
+      const activeSelection=window.getSelection();
+      savedEditorRange=activeSelection&&activeSelection.rangeCount
+        ?activeSelection.getRangeAt(0).cloneRange()
+        :null;
       paginatePetitionEditorPreservingSelection(editor);
       rememberEditorSelection();
       fitPetitionEditorPage(editor,editorPageWrap);
