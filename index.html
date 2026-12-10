@@ -38,6 +38,7 @@
 
   <!-- Layer 3: page and component styles. Keep these before the late UI-fix layer. -->
   <link rel="stylesheet" href="assets/features/home/css/home.css?v=5.26">
+  <link rel="stylesheet" href="assets/features/services/css/services.css?v=1.0">
   <link rel="stylesheet" href="assets/features/documents/css/documents.css?v=1.7">
   <link rel="stylesheet" href="assets/features/procedures/css/procedures.css?v=2.17">
   <link rel="stylesheet" href="assets/features/laws/css/laws.css?v=1.20">
@@ -116,6 +117,7 @@
         <button type="button" class="home-category-card" data-home-action="mizan-pulpit" data-mizan-card-action="mizan-pulpit"><i class="fas fa-feather-pointed" aria-hidden="true"></i><strong>منبر ميزان</strong><small>مقالات وأبحاث وأفكار أهل الاختصاص</small></button>
         <button type="button" class="home-category-card" data-home-action="documents" data-mizan-card-action="documents"><i class="fas fa-id-card" aria-hidden="true"></i><strong>مستمسكاتي</strong><small>امسح مستمسكاتك ورتّبها واحفظها واطبعها محلياً.</small></button>
         <button type="button" class="home-category-card" data-home-action="laws" data-mizan-card-action="laws" aria-label="فتح القوانين العراقية"><i class="fas fa-scale-balanced" aria-hidden="true"></i><strong>القوانين العراقية</strong><small>تصفح القوانين والمواد القانونية</small></button>
+        <button type="button" class="home-category-card" data-home-action="services" data-mizan-card-action="services" aria-label="فتح بوابة الخدمات"><i class="fas fa-compass" aria-hidden="true"></i><strong>بوابة الخدمات</strong><small>مواقع وتطبيقات وأدوات وخدمات رقمية مفيدة</small></button>
         <button type="button" class="home-category-card" data-home-action="procedures" data-mizan-card-action="procedures" aria-label="فتح إجراءات الدعاوى"><i class="fas fa-file-signature" aria-hidden="true"></i><strong>إجراءات الدعاوى</strong><small>خطوات الدعوى وإجراءاتها القانونية</small></button>
         <button type="button" class="home-category-card" data-home-action="judicial" data-mizan-card-action="judicial" aria-label="فتح قسم المعهد القضائي"><i class="fas fa-landmark" aria-hidden="true"></i><strong>اختبارات المعهد القضائي</strong><small>أرشيف السنوات وبنك الأسئلة حسب المواد</small></button>
       </div>
@@ -203,6 +205,22 @@
     <section id="judicial-institute-section" class="view-section judicial-institute-section" aria-label="المعهد القضائي"></section>
     <section id="petitions-section" class="view-section"></section>
     <section id="laws-section" class="view-section laws-section" aria-label="القوانين العراقية"></section>
+    <section id="services-section" class="view-section services-section" aria-label="بوابة الخدمات">
+      <div class="services-page">
+        <button type="button" class="services-back" id="services-back"><i class="fas fa-arrow-right" aria-hidden="true"></i> العودة إلى ميزان</button>
+        <header class="services-hero mizan-section-hero">
+          <div class="services-hero-icon" aria-hidden="true"><i class="fas fa-compass"></i></div>
+          <div class="mizan-section-hero-heading"><h2>بوابة الخدمات</h2></div>
+          <p>وجهتك إلى المواقع والتطبيقات والأدوات والخدمات الرقمية المفيدة للمحامي وطالب القانون.</p>
+        </header>
+        <div class="services-toolbar">
+          <div><h3>استكشف الخدمات</h3><p>مصادر وأدوات مختارة في مكان واحد.</p></div>
+          <label class="services-search" for="services-search-input"><i class="fas fa-search" aria-hidden="true"></i><input id="services-search-input" type="search" placeholder="ابحث عن موقع أو تطبيق أو خدمة" autocomplete="off"></label>
+        </div>
+        <nav id="services-categories" class="services-categories" aria-label="تصنيفات الخدمات"></nav>
+        <div id="services-results" class="services-results" aria-live="polite"></div>
+      </div>
+    </section>
     <section id="documents-section" class="view-section documents-section" aria-label="مستمسكاتي">
 <button type="button" class="alt documents-back" id="documents-back"><i class="fas fa-arrow-right" aria-hidden="true"></i> العودة إلى ميزان</button>
 <header class="documents-heading mizan-section-hero">
@@ -287,6 +305,7 @@
   <script src="assets/shared/js/app.js?v=4.5"></script>
   <script src="assets/shared/js/global-search.js?v=1.2"></script>
   <script src="assets/features/home/js/home.js?v=6.6"></script>
+  <script src="assets/features/services/js/services.js?v=1.0"></script>
   <script src="assets/features/documents/js/documents.js?v=1.10"></script>
   <script src="assets/shared/js/mizan-card-actions.js?v=1.0"></script>
   <script src="assets/features/judicial-institute/js/judicial-institute.js?v=3.3"></script>
