@@ -6,6 +6,17 @@
   // يرسلها المتقدم يدويًا للأدمن عبر واتساب أو تلغرام.
   const WHATSAPP_NUMBER = '9647738511899';
   const TELEGRAM_USERNAME = 'Mo7m7med';
+  const CAROUSEL_CONFIG = Object.freeze({
+    W_MIN:168,W_MAX:340,WIDTH_RATIO:0.56,ASPECT:1.22,STAGE_EXTRA:40,CARD_TOP:20,
+    NEAR_OFFSET:0.62,FAR_OFFSET:0.26,NEAR_DEPTH:0.38,FAR_DEPTH:0.28,ROTATION_DEG:36,
+    SCALE_DROP:0.055,MAX_SCALE_DISTANCE:2.5,OPACITY_FALLOFF:1.1,FADE_EXTRA:0.3,MAX_PER_SIDE:3,
+    PERSPECTIVE_FACTOR:5.2,NARROW_RATIO:3.2,MIN_SIDE_PEEK_RATIO:0.12,MAX_SIDE_COVER:0.55,MAX_NARROW_OFFSET:0.68,
+    LANDSCAPE_MAX_HEIGHT:520,DRAG_STEP:0.62,DRAG_INERTIA_MS:180,DRAG_START_RATIO:0.08,WHEEL_DEBOUNCE_MS:240,
+    MIN_TOUCH_TARGET:44,IMAGE_WIDTHS:[360,540,720],IMAGE_QUALITY:82
+  });
+  let carouselResizeObserver=null,carouselRows=[],carouselActiveIndex=0,carouselStage=null,carouselViewport=null;
+  let carouselFrame=0,carouselWheelTimer=0,carouselWheelDelta=0,suppressCarouselClickUntil=0,carouselMetrics=null,svhProbe=null;
+  const reducedMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
@@ -476,7 +487,6 @@
 
   let activeLawyerId = null;
   let activeLawyerRegion = 'all';
-  let lastLawyerCarouselWidth = 0;
   const lawyerRegions = {
     baghdad: ['بغداد'],
     'central-south': ['البصرة','ذي قار','ميسان','المثنى','القادسية','الديوانية','النجف','كربلاء','واسط','بابل'],
@@ -497,13 +507,19 @@
   function lawyerInitials(name) {
     return String(name||'م').trim().split(/\s+/).filter(Boolean).slice(0,2).map(word=>Array.from(word)[0]||'').join('')||'م';
   }
-  function renderLawyerCard(profile,index,offset) {
-    const imageUrl=safeLawyerImageUrl(profile.logoUrl), initials=esc(lawyerInitials(profile.name));
-    const active=offset===0;
-    return '<article class="lawyer-card '+(active?'is-active':'is-side')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="اختيار '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
-      '<div class="lawyer-card-photo">'+(imageUrl?'<img src="'+esc(imageUrl)+'" alt="صورة المحامي '+esc(profile.name)+'" loading="'+(active?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">':'')+
+  function lawyerImageVariant(value,width) {
+    try { const url=new URL(value); if(!/(^|\\.)imagekit\\.io$/i.test(url.hostname))return ''; url.searchParams.set('tr','w-'+width+',q-'+CAROUSEL_CONFIG.IMAGE_QUALITY+',f-auto'); return url.href; }
+    catch (_) { return ''; }
+  }
+  function renderLawyerCard(profile,index,offset,w) {
+    const imageUrl=safeLawyerImageUrl(profile.logoUrl),initials=esc(lawyerInitials(profile.name));
+    const active=offset===0,loading=Math.abs(offset)<=1?'eager':'lazy';
+    const srcset=imageUrl?CAROUSEL_CONFIG.IMAGE_WIDTHS.map(width=>{const variant=lawyerImageVariant(imageUrl,width);return variant?variant+' '+width+'w':'';}).filter(Boolean).join(', '):'';
+    const imageAttrs=imageUrl?' src="'+esc(imageUrl)+'"'+(srcset?' srcset="'+esc(srcset)+'" sizes="'+Math.ceil(w)+'px"':'')+' loading="'+loading+'" decoding="async" referrerpolicy="no-referrer"':'';
+    return '<article class="lawyer-card '+(active?'is-active':'is-side')+(Math.abs(offset)<=1?' is-motion-near':'')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="اختيار '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
+      '<div class="lawyer-card-photo">'+(imageUrl?'<img class="lawyer-card-photo-gray"'+imageAttrs+' alt="" aria-hidden="true"><img class="lawyer-card-photo-color"'+imageAttrs+' alt="صورة المحامي '+esc(profile.name)+'">':'')+
       '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div></div>'+
-      '<div class="lawyer-card-content"><h3>'+esc(profile.name||'المحامي')+'</h3></div></article>';
+      (active?'<div class="lawyer-card-content"><h3 title="'+esc(profile.name||'المحامي')+'">'+esc(profile.name||'المحامي')+'</h3></div>':'')+'</article>';
   }
   function renderSelectedLawyerInfo(profile) {
     if (!profile) return '';
@@ -528,90 +544,157 @@
       '</div>';
   }
 
-  function renderProfiles() {
-    const list=document.getElementById('lawyers-list'); if(!list)return;
-    const q=normalizeLawyerText(document.getElementById('lawyers-search-input')?.value||'');
-    const rows=profiles.filter(p=>normalizeLawyerText([p.name,p.governorate,p.district,p.office,p.address,(p.specializations||[]).join(' ')].join(' ')).includes(q)&&lawyerMatchesRegion(p));
-    if(!rows.length){activeLawyerId=null;list.innerHTML='<div class="lawyers-empty"><i class="fas fa-user-tie"></i><strong>لا توجد نتائج مطابقة</strong><span>جرّب تغيير المحافظة أو كلمات البحث. تظهر هنا الملفات التي اعتمدتها الإدارة ونشرتها.</span></div>';return;}
-    let activeIndex=rows.findIndex(p=>p.id===activeLawyerId);if(activeIndex<0)activeIndex=0;
-    activeLawyerId=rows[activeIndex].id;
-    const selected=rows[activeIndex],cards=[];
-    [-1,0,1].forEach(offset=>{if(rows.length===1&&offset!==0)return;const index=(activeIndex+offset+rows.length)%rows.length;if(cards.some(card=>card.id===rows[index].id))return;cards.push({id:rows[index].id,html:renderLawyerCard(rows[index],index,offset)});});
-    list.innerHTML='<div class="lawyer-carousel-viewport" aria-label="استعراض المحامين"><div class="lawyer-carousel-stage">'+cards.map(card=>card.html).join('')+'</div></div>'+
-      '<div class="lawyer-carousel-controls"><button type="button" class="lawyer-carousel-arrow" data-lawyer-prev aria-label="المحامي السابق"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>'+
-      '<span class="lawyer-carousel-position" aria-live="polite">'+String(activeIndex+1).padStart(2,'0')+' <span>/</span> '+String(rows.length).padStart(2,'0')+'</span>'+
-      '<button type="button" class="lawyer-carousel-arrow" data-lawyer-next aria-label="المحامي التالي"><i class="fas fa-chevron-left" aria-hidden="true"></i></button></div>'+
-      '<p class="lawyer-carousel-hint">اسحب البطاقات أو استخدم الأسهم لاستعراض المحامين</p>'+renderSelectedLawyerInfo(selected)+
-      '';
-    const stage=list.querySelector('.lawyer-carousel-stage');
-    const stageWidth=stage.clientWidth||list.clientWidth;
-    const shift=stageWidth*0.28;
-    lastLawyerCarouselWidth=list.clientWidth||lastLawyerCarouselWidth;
+  function isShortLandscape(){return window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;}
+  function carouselSvhHeight(){
+    if(!svhProbe){svhProbe=document.createElement('span');svhProbe.className='lawyer-svh-probe';svhProbe.setAttribute('aria-hidden','true');document.body.appendChild(svhProbe);}
+    const h=svhProbe.getBoundingClientRect().height;return h>0?h:(window.visualViewport?.height||window.innerHeight||0);
+  }
+  function fixedBottomNavigationHeight(height){
+    let found=0;document.querySelectorAll('nav,[role="navigation"],[class*="bottom-nav"],[id*="bottom-nav"],[class*="mobile-nav"],[id*="mobile-nav"]').forEach(node=>{
+      if(node.closest('.lawyer-carousel-viewport'))return;const style=getComputedStyle(node),rect=node.getBoundingClientRect();
+      if(style.position==='fixed'&&rect.height>0&&rect.bottom>=height-4&&rect.top<height)found=Math.max(found,rect.height);
+    });return found;
+  }
+  function measureCarousel(stage,viewport){
+    const rect=stage.getBoundingClientRect(),vs=getComputedStyle(viewport);
+    const safeLeft=parseFloat(vs.paddingLeft)||0,safeRight=parseFloat(vs.paddingRight)||0,safeBottom=parseFloat(vs.paddingBottom)||0;
+    const W=Math.max(0,viewport.clientWidth-safeLeft-safeRight),H=carouselSvhHeight();
+    const anchor=document.querySelector('.mizan-header')||document.querySelector('header')||document.getElementById('lawyers-section');
+    const anchorRect=anchor?.getBoundingClientRect(),topChrome=anchorRect?Math.max(0,rect.top-anchorRect.top):0;
+    const landscape=isShortLandscape();
+    const end=landscape?document.querySelector('.lawyer-carousel-hint'):(document.querySelector('.lawyer-info-actions')||document.querySelector('.lawyer-info-panel')||document.querySelector('.lawyer-carousel-hint'));
+    const endRect=end?.getBoundingClientRect(),lowerChrome=endRect?Math.max(0,endRect.bottom-rect.bottom):0;
+    const navHeight=fixedBottomNavigationHeight(H),CHROME=topChrome+lowerChrome+navHeight+safeBottom;
+    return {W,H,CHROME,topChrome,lowerChrome,navHeight,safeLeft,safeRight,safeBottom,landscape};
+  }
+  function carouselOffsets(n,rows,activeIndex){
+    const candidates=[0];for(let step=1;step<=n;step++)candidates.push(-step,step);
+    const seen=new Set(),result=[];candidates.forEach(offset=>{const index=(activeIndex+offset+rows.length)%rows.length;if(!seen.has(index)){seen.add(index);result.push({offset,index});}});
+    return result;
+  }
+  function carouselGeometry(offset,w,W,n,reduced){
+    const c=CAROUSEL_CONFIG,a=Math.abs(offset),s=Math.sign(offset),m=Math.min(a,1),e=Math.max(a-1,0);let near=c.NEAR_OFFSET;
+    if(W<c.NARROW_RATIO*w){const exposed=near*w,cover=1-near;if(exposed<c.MIN_SIDE_PEEK_RATIO*W||cover>c.MAX_SIDE_COVER)near=Math.min(c.MAX_NARROW_OFFSET,Math.max(near,c.MAX_NARROW_OFFSET));}
+    const x=-s*(m*near*w+e*c.FAR_OFFSET*w),z=-(m*c.NEAR_DEPTH*w+e*c.FAR_DEPTH*w);
+    const rotate=reduced?0:Math.max(-1,Math.min(1,offset))*c.ROTATION_DEG;
+    const scale=1-Math.min(a,c.MAX_SCALE_DISTANCE)*c.SCALE_DROP,fade=n+c.FADE_EXTRA;
+    const opacity=Math.max(0,Math.min(1,1-(a-fade)*c.OPACITY_FALLOFF));
+    return {x,z,rotate,scale,opacity,zIndex:Math.round(100-a*10),shade:Math.min(0.34,a*0.17),distance:a};
+  }
+  function applyCarouselCardTransforms(stage,metrics,w,n){
+    const reduced=reducedMotionQuery.matches;
     stage.querySelectorAll('[data-lawyer-card]').forEach(card=>{
-      const offset=Number(card.dataset.offset)||0,distance=Math.abs(offset),img=card.querySelector('.lawyer-card-photo img');
-      if(img)img.addEventListener('error',()=>{img.hidden=true;const fallback=card.querySelector('.lawyer-card-photo-fallback');if(fallback)fallback.hidden=false;},{once:true});
-      card.style.zIndex=String(distance===0?10:5);
-      card.style.opacity=distance===0?'1':'.96';
-      card.style.visibility='visible';
-      card.style.pointerEvents='auto';
-      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*36)+'px) rotateY('+(offset*-24)+'deg) scale('+(distance===0?1:.96)+')';
-      card.tabIndex=0;
-      card.addEventListener('click',event=>{
-        if(event.target.closest('a,button'))return;
-        const chosen=rows[Number(card.dataset.profileIndex)];
-        if(chosen&&chosen.id!==activeLawyerId){activeLawyerId=chosen.id;renderProfiles();}
-      });
+      const offset=Number(card.dataset.offset)||0,g=carouselGeometry(offset,w,metrics.W,n,reduced);
+      card.style.zIndex=String(g.zIndex);card.style.opacity=String(g.opacity);card.style.visibility=g.opacity>0?'visible':'hidden';card.style.pointerEvents=g.opacity>0?'auto':'none';
+      card.style.setProperty('--shade',String(g.shade));
+      card.style.transform='translateX(calc(-50% + '+g.x+'px)) translateZ('+g.z+'px) rotateY('+g.rotate+'deg) scale('+g.scale+')';
+      card.style.willChange=g.distance<=1?'transform':'auto';card.classList.toggle('is-motion-near',g.distance<=1);
+    });
+  }
+  function renderCarouselCardSet(stage,rows,activeIndex,offsets,w){
+    stage.innerHTML=offsets.map(item=>renderLawyerCard(rows[item.index],item.index,item.offset,w)).join('');
+    stage.dataset.visibleOffsets=offsets.map(item=>item.offset).join(',');stage.dataset.activeIndex=String(activeIndex);
+    stage.querySelectorAll('.lawyer-card-photo img').forEach(img=>img.addEventListener('error',()=>{
+      const card=img.closest('.lawyer-card');card?.querySelectorAll('.lawyer-card-photo img').forEach(image=>{image.hidden=true;});
+      const fallback=card?.querySelector('.lawyer-card-photo-fallback');if(fallback)fallback.hidden=false;
+    },{once:true}));
+  }
+  function updateCarouselLayout(forceCards){
+    if(!carouselStage?.isConnected||!carouselViewport?.isConnected||!carouselRows.length)return;
+    const stage=carouselStage,viewport=carouselViewport,list=document.getElementById('lawyers-list');stage.classList.add('is-layouting');
+    const metrics=measureCarousel(stage,viewport),c=CAROUSEL_CONFIG;
+    const heightWidth=(metrics.H-metrics.CHROME)/c.ASPECT,preferred=Math.min(c.WIDTH_RATIO*metrics.W,c.W_MAX,heightWidth);
+    const w=Math.min(c.W_MAX,Math.max(c.W_MIN,preferred));
+    const n=Math.min(c.MAX_PER_SIDE,Math.max(0,Math.floor((metrics.W/2-w/2)/(0.3*w))));
+    const offsets=carouselOffsets(n,carouselRows,carouselActiveIndex),offsetKey=offsets.map(item=>item.offset).join(',');
+    stage.style.setProperty('--w-min',c.W_MIN+'px');stage.style.setProperty('--w-max',c.W_MAX+'px');stage.style.setProperty('--w-ratio',String(c.WIDTH_RATIO));
+    stage.style.setProperty('--aspect',String(c.ASPECT));stage.style.setProperty('--stage-extra',c.STAGE_EXTRA+'px');
+    stage.style.setProperty('--chrome',metrics.CHROME+'px');stage.style.setProperty('--perspective-factor',String(c.PERSPECTIVE_FACTOR));stage.style.setProperty('--w',w+'px');
+    stage.style.height=(w*c.ASPECT+c.STAGE_EXTRA)+'px';if(list)list.style.setProperty('--chrome',metrics.CHROME+'px');
+    if(forceCards||stage.dataset.visibleOffsets!==offsetKey||stage.dataset.activeIndex!==String(carouselActiveIndex))renderCarouselCardSet(stage,carouselRows,carouselActiveIndex,offsets,w);
+    else stage.querySelectorAll('img[sizes]').forEach(img=>{img.sizes=Math.ceil(w)+'px';});
+    applyCarouselCardTransforms(stage,metrics,w,n);
+    const side=carouselGeometry(1,w,metrics.W,n,reducedMotionQuery.matches);
+    carouselMetrics={W:metrics.W,H:metrics.H,CHROME:metrics.CHROME,w,n,visibleOffsets:offsetKey,sideOffsetPx:Math.abs(side.x),sideUncoveredPx:Math.min(w,Math.abs(side.x)),landscape:metrics.landscape};
+    requestAnimationFrame(()=>{if(stage.isConnected)stage.classList.remove('is-layouting');});
+  }
+  function scheduleCarouselLayout(){if(carouselFrame)cancelAnimationFrame(carouselFrame);carouselFrame=requestAnimationFrame(()=>{carouselFrame=0;updateCarouselLayout(false);});}
+  function bindCarouselResizeObserver(stage,viewport){
+    if(carouselResizeObserver)carouselResizeObserver.disconnect();if(typeof ResizeObserver!=='function')return;
+    carouselResizeObserver=new ResizeObserver(scheduleCarouselLayout);
+    [viewport,stage,document.getElementById('lawyers-list'),document.querySelector('.mizan-header'),document.querySelector('.lawyers-hero'),
+      document.querySelector('.lawyers-toolbar'),document.querySelector('.lawyers-regions'),document.querySelector('.lawyer-carousel-controls'),
+      document.querySelector('.lawyer-carousel-hint'),document.querySelector('.lawyer-info-panel'),document.querySelector('.lawyer-info-actions')]
+      .filter(Boolean).forEach(target=>carouselResizeObserver.observe(target));
+  }
+  function moveCarouselBy(steps){
+    if(!carouselRows.length||!steps)return;const next=(carouselActiveIndex+steps%carouselRows.length+carouselRows.length)%carouselRows.length;
+    if(next===carouselActiveIndex)return;activeLawyerId=carouselRows[next].id;renderProfiles();
+  }
+  function attachCarouselInteractions(stage,list){
+    let pointer=null;
+    stage.addEventListener('pointerdown',event=>{
+      if(event.target.closest('button,a')||(event.pointerType==='mouse'&&event.button!==0))return;
+      pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,lastX:event.clientX,lastTime:performance.now(),velocity:0,dragging:false};
+      try{stage.setPointerCapture(event.pointerId);}catch(_){}
+    });
+    stage.addEventListener('pointermove',event=>{
+      if(!pointer||pointer.id!==event.pointerId)return;const dx=event.clientX-pointer.startX,dy=event.clientY-pointer.startY,now=performance.now();
+      pointer.velocity=(event.clientX-pointer.lastX)/Math.max(1,now-pointer.lastTime);pointer.lastX=event.clientX;pointer.lastTime=now;
+      if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.15){pointer.dragging=true;event.preventDefault();}
+    });
+    const finish=event=>{
+      if(!pointer||pointer.id!==event.pointerId)return;const gesture=pointer;pointer=null;
+      try{if(stage.hasPointerCapture(event.pointerId))stage.releasePointerCapture(event.pointerId);}catch(_){}
+      if(!gesture.dragging)return;suppressCarouselClickUntil=performance.now()+350;
+      const dx=event.clientX-gesture.startX,velocity=reducedMotionQuery.matches?0:gesture.velocity;
+      const stepPixels=CAROUSEL_CONFIG.DRAG_STEP*(carouselMetrics?.w||CAROUSEL_CONFIG.W_MIN);
+      const steps=Math.round((-dx-velocity*CAROUSEL_CONFIG.DRAG_INERTIA_MS)/stepPixels);if(steps)moveCarouselBy(steps);
+    };
+    stage.addEventListener('pointerup',finish);stage.addEventListener('pointercancel',()=>{pointer=null;});stage.addEventListener('lostpointercapture',()=>{pointer=null;});
+    stage.addEventListener('wheel',event=>{
+      const delta=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY;if(Math.abs(delta)<2)return;
+      event.preventDefault();carouselWheelDelta+=delta;if(carouselWheelTimer)clearTimeout(carouselWheelTimer);
+      carouselWheelTimer=setTimeout(()=>{const direction=Math.sign(carouselWheelDelta);carouselWheelDelta=0;carouselWheelTimer=0;if(direction)moveCarouselBy(direction);},CAROUSEL_CONFIG.WHEEL_DEBOUNCE_MS);
+    },{passive:false});
+    stage.addEventListener('click',event=>{
+      if(performance.now()<suppressCarouselClickUntil){event.preventDefault();event.stopPropagation();return;}
+      const card=event.target.closest('[data-lawyer-card]');if(!card)return;const index=Number(card.dataset.profileIndex);
+      if(Number.isInteger(index)&&carouselRows[index]&&carouselRows[index].id!==activeLawyerId){activeLawyerId=carouselRows[index].id;renderProfiles();}
     });
     list.onclick=event=>{
       const prev=event.target.closest('[data-lawyer-prev]'),next=event.target.closest('[data-lawyer-next]');
-      if(prev||next){const current=rows.findIndex(p=>p.id===activeLawyerId);activeLawyerId=rows[(current+(next?1:rows.length-1))%rows.length].id;renderProfiles();return;}
+      if(prev||next){moveCarouselBy(next?1:-1);return;}
       if(event.target.closest('a[data-lawyer-call],a[data-lawyer-whatsapp]'))return;
-      if(event.target.closest('[data-lawyer-action="details"]')){event.preventDefault();openLawyerDetails(selected);return;}
+      if(event.target.closest('[data-lawyer-action="details"]')){event.preventDefault();openLawyerDetails(carouselRows[carouselActiveIndex]);return;}
     };
     list.onkeydown=event=>{
       if(event.target.closest('input,textarea,select,button,a'))return;
-      if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const current=rows.findIndex(p=>p.id===activeLawyerId);activeLawyerId=rows[(current+(event.key==='ArrowLeft'?1:rows.length-1))%rows.length].id;renderProfiles();}
-      else if(event.key==='Enter'||event.key===' '){const card=event.target.closest('[data-lawyer-card]');if(card){event.preventDefault();const chosen=rows[Number(card.dataset.profileIndex)];if(chosen&&chosen.id!==activeLawyerId){activeLawyerId=chosen.id;renderProfiles();}}}
+      if(event.key==='ArrowLeft'){event.preventDefault();moveCarouselBy(1);}
+      else if(event.key==='ArrowRight'){event.preventDefault();moveCarouselBy(-1);}
+      else if(event.key==='Home'){event.preventDefault();moveCarouselBy(-carouselActiveIndex);}
+      else if(event.key==='End'){event.preventDefault();moveCarouselBy(carouselRows.length-1-carouselActiveIndex);}
+      else if(event.key==='Enter'||event.key===' '){const card=event.target.closest('[data-lawyer-card]');if(card){event.preventDefault();const index=Number(card.dataset.profileIndex);if(carouselRows[index]){activeLawyerId=carouselRows[index].id;renderProfiles();}}}
     };
-    let pointerStart=null,touchStart=null,touchMoved=false;
-    const moveBySwipe=dx=>{
-      if(Math.abs(dx)<35)return;
-      const current=rows.findIndex(p=>p.id===activeLawyerId);
-      activeLawyerId=rows[(current+(dx<0?1:rows.length-1))%rows.length].id;
-      renderProfiles();
-    };
-    stage.addEventListener('pointerdown',event=>{
-      if(event.pointerType!=='mouse'||event.button!==0||event.target.closest('button,a'))return;
-      pointerStart={id:event.pointerId,x:event.clientX,y:event.clientY};
-    });
-    stage.addEventListener('pointerup',event=>{
-      if(!pointerStart||pointerStart.id!==event.pointerId)return;
-      const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
-      pointerStart=null;
-      if(Math.abs(dx)<35||Math.abs(dx)<Math.abs(dy)*1.15)return;
-      moveBySwipe(dx);
-    });
-    stage.addEventListener('pointercancel',()=>{pointerStart=null;});
-    stage.addEventListener('touchstart',event=>{
-      if(event.touches.length!==1)return;
-      touchStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
-      touchMoved=false;
-    },{passive:true});
-    stage.addEventListener('touchmove',event=>{
-      if(!touchStart||!event.touches.length)return;
-      const dx=event.touches[0].clientX-touchStart.x,dy=event.touches[0].clientY-touchStart.y;
-      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.1){touchMoved=true;if(event.cancelable)event.preventDefault();}
-    },{passive:false});
-    stage.addEventListener('touchend',event=>{
-      if(!touchStart||!event.changedTouches.length)return;
-      const dx=event.changedTouches[0].clientX-touchStart.x,dy=event.changedTouches[0].clientY-touchStart.y;
-      const shouldMove=touchMoved&&Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15;
-      touchStart=null;touchMoved=false;
-      if(shouldMove)moveBySwipe(dx);
-    },{passive:true});
-    stage.addEventListener('touchcancel',()=>{touchStart=null;touchMoved=false;},{passive:true});
   }
-
+  function renderProfiles(){
+    const list=document.getElementById('lawyers-list');if(!list)return;
+    const q=normalizeLawyerText(document.getElementById('lawyers-search-input')?.value||'');
+    const rows=profiles.filter(p=>normalizeLawyerText([p.name,p.governorate,p.district,p.office,p.address,(p.specializations||[]).join(' ')].join(' ')).includes(q)&&lawyerMatchesRegion(p));
+    if(!rows.length){
+      activeLawyerId=null;carouselRows=[];carouselStage=null;carouselViewport=null;if(carouselResizeObserver)carouselResizeObserver.disconnect();
+      list.innerHTML='<div class="lawyers-empty"><i class="fas fa-user-tie"></i><strong>لا توجد نتائج مطابقة</strong><span>جرّب تغيير المحافظة أو كلمات البحث. تظهر هنا الملفات التي اعتمدتها الإدارة ونشرتها.</span></div>';return;
+    }
+    let activeIndex=rows.findIndex(p=>p.id===activeLawyerId);if(activeIndex<0)activeIndex=0;activeLawyerId=rows[activeIndex].id;
+    carouselRows=rows;carouselActiveIndex=activeIndex;const selected=rows[activeIndex];
+    list.innerHTML='<div class="lawyer-carousel-viewport" aria-label="استعراض المحامين"><div class="lawyer-carousel-stage"></div></div>'+
+      '<div class="lawyer-carousel-controls"><button type="button" class="lawyer-carousel-arrow" data-lawyer-prev aria-label="المحامي السابق"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>'+
+      '<span class="lawyer-carousel-position" aria-live="polite">'+String(activeIndex+1).padStart(2,'0')+' <span>/</span> '+String(rows.length).padStart(2,'0')+'</span>'+
+      '<button type="button" class="lawyer-carousel-arrow" data-lawyer-next aria-label="المحامي التالي"><i class="fas fa-chevron-left" aria-hidden="true"></i></button></div>'+
+      '<p class="lawyer-carousel-hint">اسحب البطاقات أو استخدم الأسهم لاستعراض المحامين</p>'+renderSelectedLawyerInfo(selected);
+    carouselViewport=list.querySelector('.lawyer-carousel-viewport');carouselStage=list.querySelector('.lawyer-carousel-stage');
+    attachCarouselInteractions(carouselStage,list);bindCarouselResizeObserver(carouselStage,carouselViewport);updateCarouselLayout(true);
+  }
   function renderLawyerProfile(profile) {
     if (!profile) return false;
     const content = document.getElementById('lawyer-details-content');
@@ -666,21 +749,19 @@
 
   function install() {
     buildSection();
-    window.addEventListener('resize', () => {
-      const section = document.getElementById('lawyers-section');
-      const list = document.getElementById('lawyers-list');
-      if (!profilesLoaded || !section?.classList.contains('active') || !list) return;
-      const width = list.clientWidth;
-      if (Math.abs(width - lastLawyerCarouselWidth) < 32) return;
-      lastLawyerCarouselWidth = width;
-      renderProfiles();
-    }, {passive:true});
+    const refreshCarousel=()=>{if(profilesLoaded&&document.getElementById('lawyers-section')?.classList.contains('active'))scheduleCarouselLayout();};
+    window.addEventListener('resize',refreshCarousel,{passive:true});
+    window.addEventListener('orientationchange',refreshCarousel,{passive:true});
+    window.visualViewport?.addEventListener('resize',refreshCarousel,{passive:true});
+    document.fonts?.addEventListener?.('loadingdone',refreshCarousel);
+    document.fonts?.ready?.then(refreshCarousel).catch(()=>{});
+    reducedMotionQuery.addEventListener?.('change',refreshCarousel);
     window.addEventListener('public-auth-state-changed', () => {});
     if (window.publicAuth?.whenReady) window.publicAuth.whenReady().then(loadProfiles);
     else loadProfiles();
   }
 
-  window.lawyerDirectory = { load: loadProfiles, openApplication, restoreProfile: restoreLawyerProfile, loadSearchProfiles: async () => { await loadProfiles(); return profiles; }, openProfile: id => openLawyerDetails(profiles.find(profile => profile.id === id)) };
+  window.lawyerDirectory = { load: loadProfiles, openApplication, restoreProfile: restoreLawyerProfile, loadSearchProfiles: async () => { await loadProfiles(); return profiles; }, openProfile: id => openLawyerDetails(profiles.find(profile => profile.id === id)), getCarouselDiagnostics: () => carouselMetrics ? {...carouselMetrics} : null };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
   else install();
 })();
