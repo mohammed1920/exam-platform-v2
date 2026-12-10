@@ -582,3 +582,24 @@ html:is([data-theme="light"],[data-admin-theme="light"]) .lawyers-account-area .
 .lawyer-image-crop-tools button{grid-column:1/-1;justify-self:center;min-height:40px;padding:var(--mizan-space-2) var(--mizan-space-3);border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-pill);background:var(--mizan-accent-tile-bg);color:var(--mizan-accent-tile-fg);font:inherit;font-size:var(--mizan-font-size-2xs);font-weight:800;cursor:pointer}
 .lawyer-image-crop-hint{color:var(--mizan-muted);font-size:var(--mizan-font-size-micro);line-height:1.7;text-align:center}
 .lawyer-card-photo img[data-crop-complete="true"]{object-position:50% 50%}
+
+/* Compact gold-only metadata icons: no tile, border, or background. */
+html body .lawyer-info-row{
+  grid-template-columns:24px minmax(0,1fr);
+  column-gap:var(--mizan-space-3);
+}
+html body .lawyer-info-icon{
+  display:inline-grid;
+  place-items:center;
+  width:22px;
+  height:22px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--mizan-gold-primary);
+  font-size:1.2rem;
+  line-height:1;
+  box-shadow:none;
+  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--mizan-gold-primary) 48%,transparent));
+}
