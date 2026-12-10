@@ -8,6 +8,7 @@
     judicial:{label:'اختبارات المعهد القضائي',icon:'fa-landmark'},
     random:{label:'الاختبار العشوائي',icon:'fa-dice'},
     laws:{label:'القوانين العراقية',icon:'fa-scale-balanced'},
+    services:{label:'بوابة الخدمات',icon:'fa-compass'},
     procedures:{label:'إجراءات الدعاوى',icon:'fa-file-signature'},
     petitions:{label:'عرائض وطلبات',icon:'fa-file-lines'},
     lawyers:{label:'دليل المحامين',icon:'fa-user-tie'},
@@ -53,7 +54,7 @@
       }
       return;
     }
-    if (['judicial', 'procedures', 'lawyers', 'petitions', 'laws', 'mizan-pulpit'].includes(action)) {
+    if (['judicial', 'procedures', 'lawyers', 'petitions', 'laws', 'services', 'mizan-pulpit'].includes(action)) {
       if (typeof window.MizanHomeActions?.run === 'function') window.MizanHomeActions.run(action);
       else window.app?.showHomeNotice?.('ميزان', 'تعذر تهيئة القسم. حدّث الصفحة ثم أعد المحاولة.');
       return;
@@ -93,6 +94,7 @@
         <div class="platform-sidebar-heading">المكتبة والخدمات القانونية</div>
         <div class="platform-sidebar-nav">
           <button class="platform-sidebar-item" data-platform-action="laws"><i class="fas fa-scale-balanced"></i><span>القوانين العراقية</span></button>
+          <button class="platform-sidebar-item" data-platform-action="services"><i class="fas fa-compass"></i><span>بوابة الخدمات</span></button>
           <button class="platform-sidebar-item" data-platform-action="procedures"><i class="fas fa-file-signature"></i><span>إجراءات الدعاوى</span></button>
           <button class="platform-sidebar-item" data-platform-action="petitions"><i class="fas fa-file-lines"></i><span>عرائض وطلبات</span></button>
           <button class="platform-sidebar-item" data-platform-action="favorites"><i class="fas fa-star"></i><span>المفضلة</span></button>
