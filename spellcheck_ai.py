@@ -342,8 +342,7 @@ def run_checker():
     # لا يتم تعديل التقرير أو مؤشر الفحص إلا بعد استلام JSON صالح وتحليله بالكامل.
     parsed_items = []
     if texts_to_check:
-        raw_result = analyze_with_ai(prompt)
-        candidates = parse_ai_response(raw_result)
+        candidates = analyze_with_ai(prompt)
         source_by_key = {
             (str(entry["question_id"]), entry["field"]): entry["text"]
             for entry in texts_to_check
