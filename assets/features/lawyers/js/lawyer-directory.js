@@ -17,6 +17,8 @@
   let carouselResizeObserver=null,carouselRows=[],carouselActiveIndex=0,carouselStage=null,carouselViewport=null;
   let carouselFrame=0,carouselWheelTimer=0,carouselWheelDelta=0,suppressCarouselClickUntil=0,carouselMetrics=null,svhProbe=null;
   const reducedMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const LAWYER_CROP_CONFIG=Object.freeze({WIDTH:900,HEIGHT:1098,MAX_ZOOM:3,MIN_ZOOM:1,QUALITY:0.84,MAX_SOURCE_BYTES:8*1024*1024});
+  const lawyerCropper={image:null,objectUrl:'',zoom:1,offsetX:0,offsetY:0,pointer:null,context:null};
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
@@ -77,11 +79,20 @@
             <label class="full">الاختصاصات <input name="specializations" required maxlength="180" placeholder="مثال: مدني، أحوال شخصية، تجاري"></label>
             <label class="full">أوقات الدوام <input name="workingHours" maxlength="180" placeholder="مثال: السبت–الخميس 4م–9م"></label>
             <label class="full">نبذة مختصرة<textarea name="description" rows="4" maxlength="600"></textarea></label>
-            <label class="full lawyer-image-upload-field" id="lawyer-image-upload-field" hidden>الصورة الشخصية الجديدة (اختياري)
+            <div class="full lawyer-image-upload-field" id="lawyer-image-upload-field" hidden><label for="lawyer-profile-image">الصورة الشخصية الجديدة (اختياري)</label>
               <input name="lawyerImage" id="lawyer-profile-image" type="file" accept="image/jpeg,image/png,image/webp">
-              <small>تُضغط الصورة تلقائياً بصيغة WebP، ولا تظهر للعامة إلا بعد موافقة الإدارة.</small>
+              <small>اختر الجزء الذي تريد إظهاره داخل البطاقة. اسحب الصورة لتغيير موضعها واستخدم التكبير لضبط الإطار قبل الحفظ.</small>
+              <div class="lawyer-image-cropper" id="lawyer-image-cropper" hidden>
+                <div class="lawyer-image-crop-frame"><canvas id="lawyer-image-crop-canvas" width="900" height="1098" role="img" aria-label="معاينة قص الصورة بنفس أبعاد بطاقة المحامي"></canvas></div>
+                <div class="lawyer-image-crop-tools">
+                  <label for="lawyer-image-crop-zoom">التكبير</label>
+                  <input id="lawyer-image-crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+                  <button type="button" id="lawyer-image-crop-reset">إعادة توسيط الصورة</button>
+                </div>
+                <span class="lawyer-image-crop-hint">اسحب الصورة داخل الإطار حتى يظهر الوجه والجزء المناسب. هذه هي النتيجة التي ستظهر في البطاقة.</span>
+              </div>
               <span id="lawyer-image-upload-status" class="lawyer-form-status" aria-live="polite"></span>
-            </label>
+            </div>
           </div>
           <label class="lawyer-consent"><input name="consent" type="checkbox" required> أقر بأن البيانات تخصني، وأوافق على نشر البيانات العامة فقط في الدليل عند الموافقة على الطلب.</label>
           <button class="lawyers-primary-btn" id="lawyer-submit-btn" type="submit"><i class="fas fa-paper-plane"></i> إرسال الطلب للمراجعة</button>
@@ -116,6 +127,7 @@
     document.getElementById('lawyer-apply-btn').onclick = () => openApplication();
     document.getElementById('lawyer-form-close').onclick = () => closeApplication();
     document.getElementById('lawyer-application-form').addEventListener('submit', submitApplication);
+    bindLawyerImageCropper();
     document.getElementById('lawyers-search-input').addEventListener('input', renderProfiles);
     document.getElementById('lawyers-region-filters').addEventListener('click', event => {
       const chip = event.target.closest('[data-lawyer-region]');
@@ -222,6 +234,7 @@
     if (imageField) imageField.hidden = true;
     const imageInput = document.getElementById('lawyer-profile-image');
     if (imageInput) imageInput.value = '';
+    resetLawyerCropper();
     const imageStatus = document.getElementById('lawyer-image-upload-status');
     if (imageStatus) imageStatus.textContent = '';
     document.getElementById('lawyer-submit-btn').innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب للمراجعة';
@@ -262,53 +275,134 @@
       document.getElementById('lawyer-edit-my-data')?.addEventListener('click', () => openLawyerEditForm(active, profile, pendingEdit?.data || null));
     } catch (error) { console.error('My lawyer application load failed:', error); }
   }
-  async function uploadLawyerProfileImage(file) {
-    if (!file) return '';
-    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('اختر صورة JPG أو PNG أو WebP فقط.');
-    if (file.size > 8 * 1024 * 1024) throw new Error('حجم الصورة الأصلية يجب ألا يتجاوز 8 ميغابايت.');
-    const status = document.getElementById('lawyer-image-upload-status');
-    const setStatus = value => { if (status) status.textContent = value; };
-    const image = await new Promise((resolve,reject) => {
-      const url = URL.createObjectURL(file), img = new Image();
-      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذرت قراءة الصورة المختارة.')); };
-      img.src = url;
+
+  // LAWYER_CROP_EDITOR_V1: preview and uploaded image share the exact same crop.
+  function bindLawyerImageCropper() {
+    const input=document.getElementById('lawyer-profile-image'),canvas=document.getElementById('lawyer-image-crop-canvas');
+    const zoom=document.getElementById('lawyer-image-crop-zoom'),reset=document.getElementById('lawyer-image-crop-reset');
+    if(!input||!canvas||!zoom||!reset)return;
+    lawyerCropper.context=canvas.getContext('2d');
+    input.addEventListener('change',handleLawyerCropFile);
+    zoom.addEventListener('input',()=>{
+      lawyerCropper.zoom=Math.max(1,Math.min(LAWYER_CROP_CONFIG.MAX_ZOOM,Number(zoom.value)||1));
+      drawLawyerCropPreview();
     });
-    const scale = Math.min(1, 1600 / Math.max(image.width,image.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1,Math.round(image.width*scale));
-    canvas.height = Math.max(1,Math.round(image.height*scale));
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('تعذر تجهيز الصورة.');
-    context.drawImage(image,0,0,canvas.width,canvas.height);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/webp',0.82));
-    if (!blob) throw new Error('تعذر ضغط الصورة بصيغة WebP.');
-    setStatus('جارٍ تجهيز صلاحية الرفع الآمن...');
-    const user = window.publicAuth?.user;
-    const idToken = await user?.getIdToken();
-    if (!idToken) throw new Error('انتهت جلسة الدخول. سجّل الدخول مجدداً.');
-    const authResponse = await fetch('/api/lawyer-imagekit-auth', {
-      method:'POST', headers:{Authorization:'Bearer '+idToken,Accept:'application/json'}
+    reset.addEventListener('click',()=>{
+      lawyerCropper.zoom=1;lawyerCropper.offsetX=0;lawyerCropper.offsetY=0;zoom.value='1';drawLawyerCropPreview();
     });
-    const authData = await authResponse.json().catch(()=>({}));
-    if (!authResponse.ok) throw new Error(authData.error || 'تعذر الحصول على تصريح رفع الصورة.');
-    setStatus('جارٍ رفع الصورة...');
-    const form = new FormData();
-    form.append('file',blob,'lawyer-profile.webp');
-    form.append('fileName','profile-'+Date.now()+'.webp');
-    form.append('folder',authData.folder);
-    form.append('useUniqueFileName','true');
-    form.append('token',authData.token);
-    form.append('expire',String(authData.expire));
-    form.append('signature',authData.signature);
-    form.append('publicKey',authData.publicKey);
-    const uploadResponse = await fetch('https://upload.imagekit.io/api/v1/files/upload',{method:'POST',body:form});
-    const uploadData = await uploadResponse.json().catch(()=>({}));
-    if (!uploadResponse.ok || !uploadData.url) throw new Error(uploadData.message || 'فشل رفع الصورة إلى مخزن الصور.');
-    setStatus('اكتمل رفع الصورة. ستُنشر بعد موافقة الإدارة على التعديل.');
-    return { url:String(uploadData.url), fileId:String(uploadData.fileId || '') };
+    canvas.addEventListener('pointerdown',event=>{
+      if(!lawyerCropper.image)return;
+      event.preventDefault();lawyerCropper.pointer={id:event.pointerId,x:event.clientX,y:event.clientY};
+      canvas.setPointerCapture(event.pointerId);canvas.classList.add('is-dragging');
+    });
+    canvas.addEventListener('pointermove',event=>{
+      if(!lawyerCropper.pointer||lawyerCropper.pointer.id!==event.pointerId)return;
+      const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+      lawyerCropper.offsetX+=(event.clientX-lawyerCropper.pointer.x)*(canvas.width/rect.width);
+      lawyerCropper.offsetY+=(event.clientY-lawyerCropper.pointer.y)*(canvas.height/rect.height);
+      lawyerCropper.pointer.x=event.clientX;lawyerCropper.pointer.y=event.clientY;drawLawyerCropPreview();
+    });
+    const finish=event=>{
+      if(!lawyerCropper.pointer||lawyerCropper.pointer.id!==event.pointerId)return;
+      lawyerCropper.pointer=null;canvas.classList.remove('is-dragging');
+    };
+    canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+    canvas.addEventListener('lostpointercapture',()=>{lawyerCropper.pointer=null;canvas.classList.remove('is-dragging');});
   }
 
+  async function handleLawyerCropFile(event) {
+    const input=event.currentTarget,file=input.files?.[0],cropper=document.getElementById('lawyer-image-cropper');
+    if(!file){resetLawyerCropper();return;}
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+      input.value='';resetLawyerCropper();setLawyerImageStatus('اختر صورة JPG أو PNG أو WebP فقط.',true);return;
+    }
+    if(file.size>LAWYER_CROP_CONFIG.MAX_SOURCE_BYTES){
+      input.value='';resetLawyerCropper();setLawyerImageStatus('حجم الصورة الأصلية يجب ألا يتجاوز 8 ميغابايت.',true);return;
+    }
+    setLawyerImageStatus('جارٍ تجهيز معاينة الصورة...');
+    const objectUrl=URL.createObjectURL(file);
+    try{
+      const image=await new Promise((resolve,reject)=>{
+        const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('تعذرت قراءة الصورة المختارة.'));img.src=objectUrl;
+      });
+      if(lawyerCropper.objectUrl)URL.revokeObjectURL(lawyerCropper.objectUrl);
+      lawyerCropper.objectUrl=objectUrl;lawyerCropper.image=image;lawyerCropper.zoom=1;
+      lawyerCropper.offsetX=0;lawyerCropper.offsetY=0;lawyerCropper.pointer=null;
+      const zoom=document.getElementById('lawyer-image-crop-zoom');if(zoom)zoom.value='1';
+      if(cropper)cropper.hidden=false;drawLawyerCropPreview();
+      setLawyerImageStatus('حرّك الصورة داخل الإطار واضبط التكبير، ثم أرسل التعديل للمراجعة.');
+    }catch(error){
+      URL.revokeObjectURL(objectUrl);input.value='';resetLawyerCropper();
+      setLawyerImageStatus(error.message||'تعذرت معاينة الصورة.',true);
+    }
+  }
+
+  function getLawyerCropGeometry() {
+    const image=lawyerCropper.image;if(!image)return null;
+    const width=LAWYER_CROP_CONFIG.WIDTH,height=LAWYER_CROP_CONFIG.HEIGHT;
+    const scale=Math.max(width/image.naturalWidth,height/image.naturalHeight)*lawyerCropper.zoom;
+    const drawWidth=image.naturalWidth*scale,drawHeight=image.naturalHeight*scale;
+    const maxX=Math.max(0,(drawWidth-width)/2),maxY=Math.max(0,(drawHeight-height)/2);
+    lawyerCropper.offsetX=Math.max(-maxX,Math.min(maxX,lawyerCropper.offsetX));
+    lawyerCropper.offsetY=Math.max(-maxY,Math.min(maxY,lawyerCropper.offsetY));
+    const drawX=(width-drawWidth)/2+lawyerCropper.offsetX,drawY=(height-drawHeight)/2+lawyerCropper.offsetY;
+    return {sx:Math.max(0,Math.min(image.naturalWidth,(-drawX)/scale)),sy:Math.max(0,Math.min(image.naturalHeight,(-drawY)/scale)),sw:width/scale,sh:height/scale,maxX,maxY};
+  }
+
+  function drawLawyerCropPreview() {
+    const image=lawyerCropper.image,context=lawyerCropper.context;if(!image||!context)return;
+    const geometry=getLawyerCropGeometry();if(!geometry)return;
+    context.clearRect(0,0,LAWYER_CROP_CONFIG.WIDTH,LAWYER_CROP_CONFIG.HEIGHT);
+    context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
+    context.drawImage(image,geometry.sx,geometry.sy,geometry.sw,geometry.sh,0,0,LAWYER_CROP_CONFIG.WIDTH,LAWYER_CROP_CONFIG.HEIGHT);
+  }
+
+  function getLawyerCropMetadata() {
+    const geometry=getLawyerCropGeometry();if(!geometry)return null;
+    return {version:1,aspect:1/1.22,zoom:Number(lawyerCropper.zoom.toFixed(3)),
+      offsetX:geometry.maxX?Number((lawyerCropper.offsetX/geometry.maxX).toFixed(4)):0,
+      offsetY:geometry.maxY?Number((lawyerCropper.offsetY/geometry.maxY).toFixed(4)):0};
+  }
+
+  function setLawyerImageStatus(message,error=false) {
+    const status=document.getElementById('lawyer-image-upload-status');
+    if(status){status.textContent=message||'';status.classList.toggle('error',Boolean(error));}
+  }
+
+  function resetLawyerCropper() {
+    lawyerCropper.image=null;lawyerCropper.pointer=null;lawyerCropper.zoom=1;lawyerCropper.offsetX=0;lawyerCropper.offsetY=0;
+    if(lawyerCropper.objectUrl){URL.revokeObjectURL(lawyerCropper.objectUrl);lawyerCropper.objectUrl='';}
+    const cropper=document.getElementById('lawyer-image-cropper');if(cropper)cropper.hidden=true;
+    const canvas=document.getElementById('lawyer-image-crop-canvas');
+    if(canvas){canvas.classList.remove('is-dragging');lawyerCropper.context?.clearRect(0,0,canvas.width,canvas.height);}
+    const zoom=document.getElementById('lawyer-image-crop-zoom');if(zoom)zoom.value='1';
+  }
+
+  async function uploadLawyerProfileImage(file) {
+    if(!file)return null;
+    if(!lawyerCropper.image)throw new Error('اختر الصورة واضبط موضعها داخل إطار البطاقة أولاً.');
+    const geometry=getLawyerCropGeometry(),canvas=document.getElementById('lawyer-image-crop-canvas');
+    if(!geometry||!canvas)throw new Error('تعذر تجهيز قص الصورة.');
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',LAWYER_CROP_CONFIG.QUALITY));
+    if(!blob)throw new Error('تعذر تجهيز الصورة بصيغة WebP.');
+    const crop=getLawyerCropMetadata();if(!crop)throw new Error('تعذر حفظ إعدادات قص الصورة.');
+    setLawyerImageStatus('جارٍ تجهيز صلاحية الرفع الآمن...');
+    const user=window.publicAuth?.user,idToken=await user?.getIdToken();
+    if(!idToken)throw new Error('انتهت جلسة الدخول. سجّل الدخول مجدداً.');
+    const authResponse=await fetch('/api/lawyer-imagekit-auth',{method:'POST',headers:{Authorization:'Bearer '+idToken,Accept:'application/json'}});
+    const authData=await authResponse.json().catch(()=>({}));
+    if(!authResponse.ok)throw new Error(authData.error||'تعذر الحصول على تصريح رفع الصورة.');
+    setLawyerImageStatus('جارٍ رفع الصورة المضبوطة...');
+    const form=new FormData();form.append('file',blob,'lawyer-profile-cropped.webp');
+    form.append('fileName','profile-'+Date.now()+'-cropped.webp');form.append('folder',authData.folder);
+    form.append('useUniqueFileName','true');form.append('token',authData.token);
+    form.append('expire',String(authData.expire));form.append('signature',authData.signature);form.append('publicKey',authData.publicKey);
+    const uploadResponse=await fetch('https://upload.imagekit.io/api/v1/files/upload',{method:'POST',body:form});
+    const uploadData=await uploadResponse.json().catch(()=>({}));
+    if(!uploadResponse.ok||!uploadData.url)throw new Error(uploadData.message||'فشل رفع الصورة إلى مخزن الصور.');
+    setLawyerImageStatus('اكتمل رفع الصورة بعد تطبيق القص الذي اخترته.');
+    return {url:String(uploadData.url),fileId:String(uploadData.fileId||''),crop};
+  }
   async function submitApplication(event) {
     event.preventDefault();
     const user = window.publicAuth?.user;
@@ -357,6 +451,7 @@
           const uploadedImage = await uploadLawyerProfileImage(selectedImage);
           data.logoUrl = uploadedImage.url;
           if (uploadedImage.fileId) data.logoFileId = uploadedImage.fileId;
+          data.logoCrop = uploadedImage.crop;
         }
         await db.collection('lawyerEditRequests').add({
           applicantUid: user.uid,
@@ -512,10 +607,10 @@
     catch (_) { return ''; }
   }
   function renderLawyerCard(profile,index,offset,w) {
-    const imageUrl=safeLawyerImageUrl(profile.logoUrl),initials=esc(lawyerInitials(profile.name));
+    const imageUrl=safeLawyerImageUrl(profile.logoUrl),initials=esc(lawyerInitials(profile.name)),cropComplete=Number(profile.logoCrop?.version)===1;
     const active=offset===0,loading=Math.abs(offset)<=1?'eager':'lazy';
     const srcset=imageUrl?CAROUSEL_CONFIG.IMAGE_WIDTHS.map(width=>{const variant=lawyerImageVariant(imageUrl,width);return variant?variant+' '+width+'w':'';}).filter(Boolean).join(', '):'';
-    const imageAttrs=imageUrl?' src="'+esc(imageUrl)+'"'+(srcset?' srcset="'+esc(srcset)+'" sizes="'+Math.ceil(w)+'px"':'')+' loading="'+loading+'" decoding="async" referrerpolicy="no-referrer"':'';
+    const imageAttrs=imageUrl?' src="'+esc(imageUrl)+'"'+(srcset?' srcset="'+esc(srcset)+'" sizes="'+Math.ceil(w)+'px"':'')+' loading="'+loading+'" decoding="async" referrerpolicy="no-referrer"'+(cropComplete?' data-crop-complete="true"':''):'';
     return '<article class="lawyer-card '+(active?'is-active':'is-side')+(Math.abs(offset)<=1?' is-motion-near':'')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="اختيار '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
       '<div class="lawyer-card-photo">'+(imageUrl?'<img class="lawyer-card-photo-gray"'+imageAttrs+' alt="" aria-hidden="true"><img class="lawyer-card-photo-color"'+imageAttrs+' alt="صورة المحامي '+esc(profile.name)+'">':'')+
       '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div></div>'+
