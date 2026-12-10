@@ -565,7 +565,7 @@
     const end=landscape?document.querySelector('.lawyer-carousel-hint'):(document.querySelector('.lawyer-info-actions')||document.querySelector('.lawyer-info-panel')||document.querySelector('.lawyer-carousel-hint'));
     const endRect=end?.getBoundingClientRect(),lowerChrome=endRect?Math.max(0,endRect.bottom-rect.bottom):0;
     const navHeight=fixedBottomNavigationHeight(H),CHROME=topChrome+lowerChrome+navHeight;
-    return {W,H,CHROME,safeLeft,safeRight,landscape};
+    return {W,H,CHROME,landscape};
   }
   function carouselOffsets(n,rows,activeIndex){
     const candidates=[0];for(let step=1;step<=n;step++)candidates.push(-step,step);
