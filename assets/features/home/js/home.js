@@ -159,7 +159,7 @@
           directoryStylesheet.dataset.lawyerDirectoryCss = '1';
           document.head.appendChild(directoryStylesheet);
         }
-        directoryStylesheet.href = 'assets/features/lawyers/css/lawyer-directory.css?v=5.1';
+        directoryStylesheet.href = 'assets/features/lawyers/css/lawyer-directory.css?v=5.2';
         const existing = document.querySelector('script[data-lawyer-directory]');
         if (existing) {
           existing.addEventListener('load', finish, { once: true });
