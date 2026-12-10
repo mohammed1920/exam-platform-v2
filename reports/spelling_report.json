@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 18:13:06",
+  "generated_at": "2026-12-10 18:14:55",
   "items": [
     {
       "question_id": 935,
@@ -120,6 +120,86 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_e6c478d23cd640cbe392"
+    },
+    {
+      "question_id": 941,
+      "field": "question",
+      "flagged_word": "دى",
+      "original": "ان تقصير المرتهن في واجب الحفظ والصيانة ودى ذلك الى هلاك المرهون او تلفه فأنه يلتزم بالتعويض طبقا لـ",
+      "corrected": "ان تقصير المرتهن في واجب الحفظ والصيانة وأدى ذلك الى هلاك المرهون او تلفه فأنه يلتزم بالتعويض طبقا لـ",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_15c4ae9a8c14c784000b"
+    },
+    {
+      "question_id": 942,
+      "field": "question",
+      "flagged_word": "يتخلص",
+      "original": "يتخلص الدائن المرتهن عن مسؤوليته في هلاك المال المرهون او تلفه في حالة",
+      "corrected": "يتخلّص الدائن المرتهن عن مسؤوليته في هلاك المال المرهون او تلفه في حالة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_d843456086bd25636134"
+    },
+    {
+      "question_id": 942,
+      "field": "option_1",
+      "flagged_word": "األجنبي",
+      "original": "تحديد سبب الهلاك األجنبي",
+      "corrected": "تحديد سبب الهلاك الأجنبي",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_d843456086bd25636134"
+    },
+    {
+      "question_id": 942,
+      "field": "option_3",
+      "flagged_word": "األجنبي",
+      "original": "اثبات انه بذل عناية الشخص المعتاد وتحديد سبب الهلاك األجنبي",
+      "corrected": "اثبات انه بذل عناية الشخص المعتاد وتحديد سبب الهلاك الأجنبي",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_d843456086bd25636134"
+    },
+    {
+      "question_id": 942,
+      "field": "option_4",
+      "flagged_word": "األجنبي",
+      "original": "اثبات انه بذل عناية الشخص الحريص وتحديد سبب الهلاك األجنبي",
+      "corrected": "اثبات انه بذل عناية الشخص الحريص وتحديد سبب الهلاك الأجنبي",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_d843456086bd25636134"
+    },
+    {
+      "question_id": 943,
+      "field": "question",
+      "flagged_word": "ا لذي",
+      "original": "ما نوع الالتزام ا لذي اعتبره الفقه التزام المرتهن بالمحافظة على المرهون وصيانته",
+      "corrected": "ما نوع الالتزام الذي اعتبره الفقه التزام المرتهن بالمحافظة على المرهون وصيانته",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_3ade3187c7a26558e0ec"
+    },
+    {
+      "question_id": 944,
+      "field": "question",
+      "flagged_word": "تبعة",
+      "original": "اتفاق الراهن والمرتهن على ان يتحمل المرتهن تبعة هلاك المال المرهون او تلفه في كل االحوال فأن المرتهن يلتزم بهذه الحالة",
+      "corrected": "اتفاق الراهن والمرتهن على ان يتحمل المرتهن تبعا هلاك المال المرهون او تلفه في كل االحوال فأن المرتهن يلتزم بهذه الحالة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_1d4de98b04f7288fb61c"
+    },
+    {
+      "question_id": 944,
+      "field": "question",
+      "flagged_word": "االحوال",
+      "original": "اتفاق الراهن والمرتهن على ان يتحمل المرتهن تبعة هلاك المال المرهون او تلفه في كل االحوال فأن المرتهن يلتزم بهذه الحالة",
+      "corrected": "اتفاق الراهن والمرتهن على ان يتحمل المرتهن تبعة هلاك المال المرهون او تلفه في كل الأحوال فأن المرتهن يلتزم بهذه الحالة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_1d4de98b04f7288fb61c"
     }
   ],
   "reports": {
