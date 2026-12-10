@@ -39,7 +39,7 @@
 }
 .lawyer-carousel-stage{
   --w-min:168px;--w-max:340px;--aspect:1.22;--stage-extra:40px;--chrome:0px;--perspective-factor:5.2;--card-top:20px;--touch-target:44px;--transform-ms:420ms;--opacity-ms:260ms;--image-fade-ms:220ms;
-  --w:clamp(var(--w-min),min(56cqw,var(--w-max),calc((100svh - var(--chrome))/var(--aspect))),var(--w-max));
+  --w:clamp(var(--w-min),min(56cqw,var(--w-max),calc((100svh - var(--chrome))/1.22)),var(--w-max));
   position:relative;width:100%;height:calc(var(--w)*var(--aspect) + var(--stage-extra));overflow:visible;
   direction:ltr;perspective:calc(var(--w)*var(--perspective-factor));perspective-origin:50% 40%;
   touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none
