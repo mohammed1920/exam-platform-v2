@@ -35,19 +35,23 @@ def _is_retryable_error(exc):
         "429", "503", "502", "500", "504", "unavailable",
         "resource_exhausted", "rate limit", "timeout", "timed out",
         "temporarily", "connection", "overloaded", "internal", "استجابة فارغة",
+        "jsondecodeerror", "unterminated string", "json صالحاً",
+        "json صالح", "invalid json", "incomplete json", "truncated",
     )
     return any(marker in message for marker in transient_markers)
 
 
-def _retry_provider(provider_name, operation, attempts=3):
-    """Retry transient provider failures with bounded exponential backoff."""
+def _retry_provider(provider_name, operation, validator=None, attempts=3):
+    """Retry both provider failures and malformed model output safely."""
     last_error = None
     for attempt in range(attempts):
         try:
             content = operation()
-            if isinstance(content, str) and content.strip():
-                return content
-            last_error = RuntimeError("استجابة فارغة من الخدمة")
+            if not isinstance(content, str) or not content.strip():
+                raise RuntimeError("استجابة فارغة من الخدمة")
+            # Validate inside the retry boundary. Invalid JSON must trigger a retry
+            # and then provider fallback, not fail after the fallback decision.
+            return validator(content) if validator else content
         except Exception as exc:
             last_error = exc
             if not _is_retryable_error(exc):
@@ -80,10 +84,18 @@ def analyze_with_ai(prompt):
                 response = client.models.generate_content(
                     model=GEMINI_MODEL,
                     contents=prompt,
+                    config={
+                        "response_mime_type": "application/json",
+                        "temperature": 0.1,
+                        "max_output_tokens": 8192,
+                    },
                 )
                 return response.text if response else None
 
-            result = _retry_provider(f"Gemini ({GEMINI_MODEL})", call_gemini)
+            result = _retry_provider(
+                f"Gemini ({GEMINI_MODEL})", call_gemini,
+                validator=parse_ai_response,
+            )
             print(f"✅ تمت الاستجابة من Gemini ({GEMINI_MODEL}).", flush=True)
             return result
         except Exception as exc:
@@ -99,13 +111,18 @@ def analyze_with_ai(prompt):
                 completion = client.chat.completions.create(
                     model=GROQ_MODEL,
                     messages=[{"role": "user", "content": prompt}],
+                    response_format={"type": "json_object"},
+                    max_completion_tokens=8192,
                     temperature=0.1,
                 )
                 if not completion.choices:
                     return None
                 return completion.choices[0].message.content
 
-            result = _retry_provider(f"Groq ({GROQ_MODEL})", call_groq)
+            result = _retry_provider(
+                f"Groq ({GROQ_MODEL})", call_groq,
+                validator=parse_ai_response,
+            )
             print(f"✅ تمت الاستجابة من Groq ({GROQ_MODEL}).", flush=True)
             return result
         except Exception as exc:
@@ -197,8 +214,10 @@ def parse_ai_response(raw_result):
     except json.JSONDecodeError as exc:
         raise RuntimeError(f"استجابة الذكاء الاصطناعي ليست JSON صالحاً: {exc}") from exc
 
+    if isinstance(parsed, dict):
+        parsed = parsed.get("items")
     if not isinstance(parsed, list):
-        raise RuntimeError("استجابة الذكاء الاصطناعي غير مطابقة: المطلوب JSON Array.")
+        raise RuntimeError("استجابة الذكاء الاصطناعي غير مطابقة: المطلوب مصفوفة items بصيغة JSON.")
     if any(not isinstance(item, dict) for item in parsed):
         raise RuntimeError("استجابة الذكاء الاصطناعي تحتوي عناصر غير صالحة داخل المصفوفة.")
     return parsed
@@ -300,18 +319,21 @@ def run_checker():
 - الكلمات الخاطئة لغوياً أو النحوية الفادحة التي تغير معنى الجملة.
 - الكلمات المتداخلة بدون مسافات.
 
-صيغة الرد المطلوبة حصراً هي JSON Array بدون أي مقدمات أو شرح:
-[
-  {{
-    "question_id": 1,
-    "field": "question",
-    "flagged_word": "الكلمة الخاطئة",
-    "original": "النص الكامل كما هو في القائمة بدون تعديل",
-    "corrected": "النص الكامل بعد تصحيح الكلمة الخاطئة"
-  }}
-]
+صيغة الرد المطلوبة حصراً ككائن JSON صالح دون أي مقدمات أو شرح:
+{{
+  "items": [
+    {{
+      "question_id": 1,
+      "question_uid": "معرّف السؤال",
+      "field": "question",
+      "flagged_word": "الكلمة الخاطئة",
+      "corrected_word": "الكلمة الصحيحة فقط"
+    }}
+  ]
+}}
 
-إذا لم تجد أخطاء جوهرية واضحة (غير الهمزات)، أو لم تستطع تصحيح الخطأ دون تغيير المعنى، أرجع مصفوفة فارغة: []
+أعد الكلمة المصححة فقط ولا تُعد كتابة السؤال أو الخيار كاملاً؛ سيُجري النظام الاستبدال والتحقق محلياً.
+إذا لم تجد أخطاء جوهرية واضحة (غير الهمزات)، أرجع: {{"items": []}}
 
 القائمة للتدقيق:
 {json.dumps(texts_to_check, ensure_ascii=False, indent=2)}
@@ -332,15 +354,24 @@ def run_checker():
         for item in candidates:
             question_id = str(item.get("question_id", ""))
             field = item.get("field")
-            original = item.get("original")
-            corrected = item.get("corrected")
             expected = source_by_key.get((question_id, field))
             flagged_word = item.get("flagged_word")
-            if expected is None or not isinstance(corrected, str) or not corrected.strip():
+            original = item.get("original", expected)
+            corrected = item.get("corrected")
+
+            if expected is None or not isinstance(flagged_word, str) or not flagged_word.strip():
                 continue
-            if not isinstance(original, str) or original != expected or corrected == original:
+            if not isinstance(original, str) or original != expected or flagged_word not in original:
                 continue
-            if not isinstance(flagged_word, str) or not flagged_word.strip() or flagged_word not in original:
+
+            # Compact contract: only one exact word replacement is accepted.
+            # Legacy full-text responses remain supported for compatibility.
+            corrected_word = item.get("corrected_word")
+            if isinstance(corrected_word, str) and corrected_word.strip():
+                if expected.count(flagged_word) != 1:
+                    continue
+                corrected = expected.replace(flagged_word, corrected_word.strip(), 1)
+            if not isinstance(corrected, str) or not corrected.strip() or corrected == original:
                 continue
             source_question = questions_by_id.get(question_id)
             if not source_question:
