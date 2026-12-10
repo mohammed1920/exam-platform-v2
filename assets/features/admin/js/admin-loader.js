@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  const ADMIN_PANEL_SCRIPT = 'assets/features/admin/js/firebase-admin-panel.js?v=2.62';
+  const ADMIN_PANEL_SCRIPT = 'assets/features/admin/js/firebase-admin-panel.js?v=2.63';
+  const ADMIN_PANEL_STYLESHEET = 'assets/features/admin/css/lawyer-image-editor.css?v=1.0';
 
   let checkPromise = null;
   let modulesPromise = null;
@@ -32,10 +33,22 @@
     });
   }
 
+  function loadStylesheet(href) {
+    return new Promise((resolve, reject) => {
+      const url = new URL(href, document.baseURI).href;
+      const existing = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(link => link.href === url);
+      if (existing) return resolve();
+      const link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = href;
+      link.onload = resolve; link.onerror = () => { link.remove(); reject(new Error('تعذر تحميل تنسيقات الإدارة.')); };
+      document.head.appendChild(link);
+    });
+  }
+
   async function loadAdminModules() {
     if (modulesPromise) return modulesPromise;
 
-    modulesPromise = loadScript(ADMIN_PANEL_SCRIPT).catch(error => {
+    modulesPromise = Promise.all([loadStylesheet(ADMIN_PANEL_STYLESHEET), loadScript(ADMIN_PANEL_SCRIPT)]).catch(error => {
       modulesPromise = null;
       console.error('تعذر تحميل لوحة إدارة ميزان:', error);
       return false;
