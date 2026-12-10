@@ -6,6 +6,7 @@
   // يرسلها المتقدم يدويًا للأدمن عبر واتساب أو تلغرام.
   const WHATSAPP_NUMBER = '9647738511899';
   const TELEGRAM_USERNAME = 'Mo7m7med';
+  const DEFAULT_LAWYER_IMAGE = 'assets/features/lawyers/images/default-lawyer.jpg';
   const CAROUSEL_CONFIG = Object.freeze({
     W_MIN:168,W_MAX:340,WIDTH_RATIO:0.56,ASPECT:1.34,STAGE_EXTRA:40,CARD_TOP:8,
     NEAR_OFFSET:0.62,FAR_OFFSET:0.26,NEAR_DEPTH:0.38,FAR_DEPTH:0.28,ROTATION_DEG:36,
@@ -607,13 +608,15 @@
     catch (_) { return ''; }
   }
   function renderLawyerCard(profile,index,offset,w) {
-    const imageUrl=safeLawyerImageUrl(profile.logoUrl),initials=esc(lawyerInitials(profile.name)),cropComplete=Number(profile.logoCrop?.version)===1;
+    const originalImageUrl=safeLawyerImageUrl(profile.logoUrl);
+    const imageUrl=originalImageUrl||DEFAULT_LAWYER_IMAGE;
+    const initials=esc(lawyerInitials(profile.name)),cropComplete=Number(profile.logoCrop?.version)===1;
     const active=offset===0,loading=Math.abs(offset)<=1?'eager':'lazy';
-    const srcset=imageUrl?CAROUSEL_CONFIG.IMAGE_WIDTHS.map(width=>{const variant=lawyerImageVariant(imageUrl,width);return variant?variant+' '+width+'w':'';}).filter(Boolean).join(', '):'';
-    const imageAttrs=imageUrl?' src="'+esc(imageUrl)+'"'+(srcset?' srcset="'+esc(srcset)+'" sizes="'+Math.ceil(w)+'px"':'')+' loading="'+loading+'" decoding="async" referrerpolicy="no-referrer"'+(cropComplete?' data-crop-complete="true"':''):'';
+    const srcset=originalImageUrl?CAROUSEL_CONFIG.IMAGE_WIDTHS.map(width=>{const variant=lawyerImageVariant(imageUrl,width);return variant?variant+' '+width+'w':'';}).filter(Boolean).join(', '):'';
+    const imageAttrs=' src="'+esc(imageUrl)+'"'+(srcset?' srcset="'+esc(srcset)+'" sizes="'+Math.ceil(w)+'px"':'')+' loading="'+loading+'" decoding="async" referrerpolicy="no-referrer" data-default-fallback="'+String(!originalImageUrl)+'"'+(cropComplete?' data-crop-complete="true"':'');
     return '<article class="lawyer-card '+(active?'is-active':'is-side')+(Math.abs(offset)<=1?' is-motion-near':'')+'" data-lawyer-card data-profile-index="'+index+'" data-offset="'+offset+'" tabindex="0" role="button" aria-label="اختيار '+esc(profile.name)+'" aria-current="'+(active?'true':'false')+'">'+
-      '<div class="lawyer-card-photo">'+(imageUrl?'<img class="lawyer-card-photo-gray"'+imageAttrs+' alt="" aria-hidden="true"><img class="lawyer-card-photo-color"'+imageAttrs+' alt="صورة المحامي '+esc(profile.name)+'">':'')+
-      '<div class="lawyer-card-photo-fallback"'+(imageUrl?' hidden':'')+' aria-hidden="true">'+initials+'</div></div>'+
+      '<div class="lawyer-card-photo"><img class="lawyer-card-photo-gray"'+imageAttrs+' alt="" aria-hidden="true"><img class="lawyer-card-photo-color"'+imageAttrs+' alt="صورة المحامي '+esc(profile.name)+'">'+
+      '<div class="lawyer-card-photo-fallback" hidden aria-hidden="true">'+initials+'</div></div>'+
       '<div class="lawyer-card-content"><h3 title="'+esc(profile.name||'المحامي')+'">'+esc(profile.name||'المحامي')+'</h3></div></article>';
   }
   function renderSelectedLawyerInfo(profile) {
@@ -711,9 +714,15 @@
     stage.innerHTML=offsets.map(item=>renderLawyerCard(rows[item.index],item.index,item.offset,w)).join('');
     stage.dataset.visibleOffsets=offsets.map(item=>item.offset).join(',');stage.dataset.activeIndex=String(activeIndex);
     stage.querySelectorAll('.lawyer-card-photo img').forEach(img=>img.addEventListener('error',()=>{
+      if(img.dataset.defaultFallback!=='true'){
+        img.dataset.defaultFallback='true';
+        img.removeAttribute('srcset');
+        img.src=DEFAULT_LAWYER_IMAGE;
+        return;
+      }
       const card=img.closest('.lawyer-card');card?.querySelectorAll('.lawyer-card-photo img').forEach(image=>{image.hidden=true;});
       const fallback=card?.querySelector('.lawyer-card-photo-fallback');if(fallback)fallback.hidden=false;
-    },{once:true}));
+    }));
   }
   function updateCarouselLayout(forceCards){
     if(!carouselStage?.isConnected||!carouselViewport?.isConnected||!carouselRows.length)return;
@@ -818,8 +827,9 @@
     if (!content) return false;
     const location = [profile.governorate, profile.district].filter(Boolean).join(' — ');
     const specializations = Array.isArray(profile.specializations) ? profile.specializations : [];
-    const profileImage = safeLawyerImageUrl(profile.logoUrl);
-    const profilePhoto = profileImage ? '<img src="' + esc(profileImage) + '" alt="صورة أو شعار ' + esc(profile.name || 'المحامي') + '" loading="eager" decoding="async" referrerpolicy="no-referrer">' : '<span aria-hidden="true">' + esc(lawyerInitials(profile.name)) + '</span>';
+    const originalProfileImage = safeLawyerImageUrl(profile.logoUrl);
+    const profileImage = originalProfileImage || DEFAULT_LAWYER_IMAGE;
+    const profilePhoto = '<img src="' + esc(profileImage) + '" data-default-fallback="' + String(!originalProfileImage) + '" alt="صورة أو شعار ' + esc(profile.name || 'المحامي') + '" loading="eager" decoding="async" referrerpolicy="no-referrer">';
     content.innerHTML = `
       <div class="lawyer-details-head">
         <div class="lawyer-details-photo">${profilePhoto}</div>
@@ -839,10 +849,15 @@
       </div>`;
     const detailImage = content.querySelector('.lawyer-details-photo img');
     if (detailImage) detailImage.addEventListener('error', () => {
+      if (detailImage.dataset.defaultFallback !== 'true') {
+        detailImage.dataset.defaultFallback = 'true';
+        detailImage.src = DEFAULT_LAWYER_IMAGE;
+        return;
+      }
       const photo = detailImage.parentElement;
       detailImage.remove();
       photo.innerHTML = '<span aria-hidden="true">' + esc(lawyerInitials(profile.name)) + '</span>';
-    }, {once:true});
+    });
     return true;
   }
 
