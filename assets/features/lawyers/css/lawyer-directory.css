@@ -34,31 +34,31 @@
 .lawyers-list[aria-busy="true"]{pointer-events:none}
 .lawyer-carousel-viewport{
   position:relative;width:100vw;max-width:none;margin-inline:calc(50% - 50vw);
-  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   overflow:visible;direction:ltr;touch-action:pan-y;container-type:inline-size;box-sizing:border-box
 }
 .lawyer-carousel-stage{
-  --w-min:168px;--w-max:340px;--w-ratio:.56;--aspect:1.22;--stage-extra:40px;--chrome:0px;--perspective-factor:5.2;
-  --w:clamp(var(--w-min),min(calc(var(--w-ratio)*100cqw),var(--w-max),calc((100svh - var(--chrome))/var(--aspect))),var(--w-max));
+  --w-min:168px;--w-max:340px;--aspect:1.22;--stage-extra:40px;--chrome:0px;--perspective-factor:5.2;--card-top:20px;--touch-target:44px;--transform-ms:420ms;--opacity-ms:260ms;--image-fade-ms:220ms;
+  --w:clamp(var(--w-min),min(56cqw,var(--w-max),calc((100svh - var(--chrome))/var(--aspect))),var(--w-max));
   position:relative;width:100%;height:calc(var(--w)*var(--aspect) + var(--stage-extra));overflow:visible;
   direction:ltr;perspective:calc(var(--w)*var(--perspective-factor));perspective-origin:50% 40%;
   touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none
 }
 .lawyer-carousel-stage.is-layouting .lawyer-card{transition:none!important}
 .lawyer-card{
-  position:absolute;top:20px;left:50%;display:block;width:var(--w);height:calc(var(--w)*var(--aspect));
+  position:absolute;top:var(--card-top);left:50%;display:block;width:var(--w);height:calc(var(--w)*var(--aspect));
   min-width:0;overflow:hidden;direction:rtl;container-type:inline-size;
   border:1.5px solid transparent;border-radius:var(--mizan-radius-card-featured);
   background:var(--mizan-primary-900-deep);color:var(--mizan-white);
   box-shadow:var(--mizan-shadow-card-rest);transform-origin:center center;backface-visibility:hidden;
-  cursor:pointer;transition:transform 420ms var(--mizan-ease-standard),opacity 260ms ease
+  cursor:pointer;transition:transform var(--transform-ms) var(--mizan-ease-standard),opacity var(--opacity-ms) ease
 }
 .lawyer-card:focus-visible{outline:2px solid var(--mizan-focus-ring);outline-offset:3px}
 .lawyer-card.is-active{--accent:var(--mizan-gold-primary);border-color:var(--accent)}
 .lawyer-card.is-side{border-color:transparent}
 html[data-theme="light"] .lawyer-card.is-active{--accent:var(--mizan-primary-500)}
 .lawyer-card-photo{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--mizan-radius-card-featured) - 2px);background:var(--mizan-primary-900-deep)}
-.lawyer-card-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;border:0;object-fit:cover;object-position:50% 15%;transition:opacity 220ms ease}
+.lawyer-card-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;border:0;object-fit:cover;object-position:50% 15%;transition:opacity var(--image-fade-ms) ease}
 .lawyer-card-photo .lawyer-card-photo-gray{filter:grayscale(1);opacity:1}
 .lawyer-card-photo .lawyer-card-photo-color{opacity:0}
 .lawyer-card.is-side .lawyer-card-photo .lawyer-card-photo-color{opacity:.08}
@@ -75,7 +75,7 @@ html[data-theme="light"] .lawyer-card-photo{background:var(--mizan-surface)}
 html[data-theme="light"] .lawyer-card .lawyer-card-content h3{color:var(--mizan-white);text-shadow:0 2px 8px color-mix(in srgb,var(--mizan-primary-900-deep) 72%,transparent)}
 html[data-theme="light"] .lawyer-card-photo:after{background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--mizan-primary-900-deep) 30%,transparent) 40%,var(--mizan-primary-900-deep) 100%)}
 .lawyer-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:var(--mizan-space-3);width:min(100%,700px);margin:0 auto var(--mizan-space-3)}
- .lawyer-carousel-arrow{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-pill);background:var(--mizan-surface);color:var(--mizan-heading);font-size:var(--mizan-font-size-md);cursor:pointer}
+ .lawyer-carousel-arrow{display:grid;place-items:center;width:var(--touch-target,44px);height:var(--touch-target,44px);min-width:var(--touch-target,44px);min-height:var(--touch-target,44px);border:1px solid var(--mizan-primary-500-border);border-radius:var(--mizan-radius-pill);background:var(--mizan-surface);color:var(--mizan-heading);font-size:var(--mizan-font-size-md);cursor:pointer}
 .lawyer-carousel-arrow:hover{border-color:var(--mizan-accent-text);color:var(--mizan-gold-text)}
 .lawyer-carousel-position{flex:1;color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 .lawyer-carousel-position span{padding:0 5px;color:var(--mizan-muted)}
@@ -505,5 +505,4 @@ html[data-theme="light"] .lawyers-empty{
   .lawyer-carousel-stage:active{cursor:grabbing}
   .lawyer-carousel-arrow:hover{border-color:var(--mizan-accent-text);color:var(--mizan-gold-text)}
 }
-@media(pointer:coarse){.lawyer-card:hover{transform:none}}
 .lawyer-svh-probe{position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none;contain:strict}
