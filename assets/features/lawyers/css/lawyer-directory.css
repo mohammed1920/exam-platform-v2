@@ -508,3 +508,57 @@ html[data-theme="light"] .lawyers-empty{
   .lawyer-carousel-arrow:hover{border-color:var(--mizan-accent-text);color:var(--mizan-gold-text)}
 }
 .lawyer-svh-probe{position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none;contain:strict}
+
+
+/* Lawyer directory actions: dark gold / light royal blue. */
+.lawyer-info-icon{
+  border-color:var(--mizan-gold-tint-border);
+  background:var(--mizan-gold-tint);
+  color:var(--mizan-gold-text);
+}
+.lawyer-info-action.primary,
+.lawyer-info-action[data-lawyer-action="details"]{
+  border:1px solid var(--mizan-gold-tint-border);
+  background:var(--mizan-gold-tint);
+  color:var(--mizan-gold-text);
+}
+.lawyer-info-action.primary i,
+.lawyer-info-action[data-lawyer-action="details"] i{color:inherit}
+.lawyers-account-area .lawyers-apply-bottom-btn{
+  justify-self:center;
+  width:min(100%,560px);
+  min-height:clamp(52px,6vw,60px);
+  padding:var(--mizan-space-3) var(--mizan-space-5);
+  border:1px solid var(--mizan-gold-tint-border);
+  border-radius:var(--mizan-radius-pill);
+  background:var(--mizan-gold-tint);
+  color:var(--mizan-gold-text);
+  font-size:clamp(.95rem,2.4vw,1.1rem);
+  box-shadow:none;
+}
+.lawyers-account-area .lawyers-apply-bottom-btn i{color:inherit}
+.lawyers-account-area .lawyers-apply-bottom-btn:hover:not(:disabled){
+  border-color:var(--mizan-gold-primary);
+  background:var(--mizan-gold-tint-hover);
+  box-shadow:none;
+}
+html:is([data-theme="light"],[data-admin-theme="light"]) .lawyer-info-icon{
+  border-color:var(--mizan-primary-500-border);
+  background:var(--mizan-primary-500-pale);
+  color:var(--mizan-primary-600);
+}
+html:is([data-theme="light"],[data-admin-theme="light"]) .lawyer-info-action.primary,
+html:is([data-theme="light"],[data-admin-theme="light"]) .lawyer-info-action[data-lawyer-action="details"]{
+  border-color:var(--mizan-primary-500);
+  background:var(--mizan-primary-500-pale);
+  color:var(--mizan-primary-700);
+}
+html:is([data-theme="light"],[data-admin-theme="light"]) .lawyers-account-area .lawyers-apply-bottom-btn{
+  border-color:var(--mizan-primary-500);
+  background:var(--mizan-primary-500-pale);
+  color:var(--mizan-primary-700);
+}
+html:is([data-theme="light"],[data-admin-theme="light"]) .lawyers-account-area .lawyers-apply-bottom-btn:hover:not(:disabled){
+  border-color:var(--mizan-primary-600);
+  background:color-mix(in srgb,var(--mizan-primary-500) 12%,var(--mizan-surface));
+}
