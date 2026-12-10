@@ -636,7 +636,8 @@
     else stage.querySelectorAll('img[sizes]').forEach(img=>{img.sizes=Math.ceil(w)+'px';});
     applyCarouselCardTransforms(stage,metrics,w,n);
     const side=carouselGeometry(1,w,metrics.W,n,reducedMotionQuery.matches),projection=sideProjection(w,sideLayout.nearOffset,reducedMotionQuery.matches);
-    carouselMetrics={W:metrics.W,H:metrics.H,CHROME:metrics.CHROME,w,n,visibleOffsets:offsetKey,sideOffsetPx:Math.abs(side.x),sideOuterGapPx:Math.max(0,metrics.W/2-projection.outer),sideVisibleEdgePx:Math.max(0,Math.min(metrics.W/2,projection.outer)-Math.max(w/2,projection.inner)),sideCoverRatio:projection.coverRatio,sideNearOffset:sideLayout.nearOffset,sideFarStep:sideLayout.farStep,landscape:metrics.landscape};
+    const outermostOffset=sideLayout.nearOffset+(n-1)*sideLayout.farStep,outerProjection=sideProjection(w,outermostOffset,reducedMotionQuery.matches);
+    carouselMetrics={W:metrics.W,H:metrics.H,CHROME:metrics.CHROME,w,n,visibleOffsets:offsetKey,sideOffsetPx:Math.abs(side.x),sideOuterGapPx:Math.max(0,metrics.W/2-outerProjection.outer),sideVisibleEdgePx:Math.max(0,Math.min(metrics.W/2,projection.outer)-Math.max(w/2,projection.inner)),sideCoverRatio:projection.coverRatio,sideNearOffset:sideLayout.nearOffset,sideFarStep:sideLayout.farStep,landscape:metrics.landscape};
     requestAnimationFrame(()=>{if(stage.isConnected)stage.classList.remove('is-layouting');});
   }
   function scheduleCarouselLayout(){if(carouselFrame)cancelAnimationFrame(carouselFrame);carouselFrame=requestAnimationFrame(()=>{carouselFrame=0;updateCarouselLayout(false);});}
