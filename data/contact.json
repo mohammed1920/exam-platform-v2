@@ -1,7 +1,10 @@
 {
+  "phone": "07738511899",
+  "email": "",
   "whatsapp_number": "9647738511899",
   "telegram_username": "Mo7m7med",
-  "phone": "07738511899",
+  "instagram": "mizaniraq",
+  "facebook": "",
   "social_links": [
     {
       "label": "قناة التليغرام الرئيسية",
@@ -11,7 +14,5 @@
       "label": "مجموعة المناقشة",
       "url": "https://t.me/M5M5P"
     }
-  ],
-  "instagram": "m7.7me",
-  "facebook": ""
+  ]
 }
