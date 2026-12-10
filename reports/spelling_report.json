@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 09:13:48",
+  "generated_at": "2026-12-10 02:13:32",
   "items": [
     {
       "question_id": 910,
@@ -150,6 +150,56 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_5e1e56550a1c2c843e6a"
+    },
+    {
+      "question_id": 930,
+      "field": "question",
+      "flagged_word": "ك",
+      "original": "اذا ك ان هلاك المرهون او تلفه بسبب خطأ الراهن كان الخيار لـ",
+      "corrected": "اذا كان هلاك المرهون او تلفه بسبب خطأ الراهن كان الخيار لـ",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_6b59368ca4da7cabeb12"
+    },
+    {
+      "question_id": 930,
+      "field": "option_5",
+      "flagged_word": ")(اذا",
+      "original": ")(اذا بسبب اجنبي الخيار للراهن",
+      "corrected": "إذا كان بسبب اجنبي الخيار للراهن",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_6b59368ca4da7cabeb12"
+    },
+    {
+      "question_id": 932,
+      "field": "question",
+      "flagged_word": ")(صفة",
+      "original": "للدائن المرتهن في الرهن الحيازي )(صفة الدائن والمرتهن وحق اصلي وتبعي",
+      "corrected": "للدائن المرتهن في الرهن الحيازي صفة الدائن والمرتهن وحق اصلي وتبعي",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_264dc4f22fee05c031b1"
+    },
+    {
+      "question_id": 933,
+      "field": "question",
+      "flagged_word": "تخوله",
+      "original": "للدائن المرتهن سلطة على المال المرهون تخوله",
+      "corrected": "للدائن المرتهن سلطة على المال المرهون تخولها",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_2eea1da5d853da35aac9"
+    },
+    {
+      "question_id": 934,
+      "field": "option_3",
+      "flagged_word": "بدائن",
+      "original": "ليس بدائن عادي او مرتهن",
+      "corrected": "ليس دائن عادي او مرتهن",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_8747b8360204a9cf7b8a"
     }
   ],
   "reports": {
