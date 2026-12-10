@@ -554,7 +554,7 @@
       card.style.opacity=distance===0?'1':'.96';
       card.style.visibility='visible';
       card.style.pointerEvents='auto';
-      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*36)+'px) rotateY('+(offset*-18)+'deg) scale('+(distance===0?1:.96)+')';
+      card.style.transform='translateX(calc(-50% + '+offset*shift+'px)) translateZ('+(-distance*36)+'px) rotateY('+(offset*-24)+'deg) scale('+(distance===0?1:.96)+')';
       card.tabIndex=0;
       card.addEventListener('click',event=>{
         if(event.target.closest('a,button'))return;
