@@ -98,6 +98,10 @@ class ExamApp {
         this.navigateTo('documents', {}, false);
         restored = true;
       }
+      if (savedState && savedState.view === 'services') {
+        this.navigateTo('services', {}, false);
+        restored = true;
+      }
       if (savedState && savedState.view === 'student-dashboard' && window.publicAuth.user) {
         if (window.studentDashboard && typeof window.studentDashboard.restore === 'function') {
           window.studentDashboard.restore(savedState.dashboardTarget || 'profile', false);
@@ -1069,6 +1073,7 @@ class ExamApp {
       faq: 'home',
       'judicial-institute': 'home',
       documents: 'home',
+      services: 'home',
       'mizan-pulpit': 'home',
       'mizan-article': 'mizan-pulpit',
       'firebase-admin': 'home'
@@ -1087,6 +1092,7 @@ class ExamApp {
       'laws',
       'judicial-institute',
       'documents',
+      'services',
       'contact',
       'about',
       'terms',
