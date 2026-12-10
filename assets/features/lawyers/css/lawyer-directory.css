@@ -492,7 +492,7 @@ html[data-theme="light"] .lawyers-empty{
 
 @media(orientation:landscape) and (max-height:520px){
   .lawyers-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--mizan-space-3);align-items:start}
-  .lawyer-carousel-viewport{width:100%;max-width:none;margin:0;padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+ 
   .lawyer-carousel-controls{grid-column:1;grid-row:2;width:100%;margin:0 auto var(--mizan-space-2)}
   .lawyer-carousel-hint{grid-column:1;grid-row:3;margin-bottom:0}
   .lawyer-info-panel{grid-column:2;grid-row:1;max-height:calc(100svh - var(--chrome,0px));overflow:auto}
