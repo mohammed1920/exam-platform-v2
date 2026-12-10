@@ -401,7 +401,10 @@ main.container{
   }
   }
 @media(max-width:380px){
-  .home-category-grid{grid-template-columns:minmax(0,1fr)}
+  .home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-category-card{min-width:0;padding:var(--mizan-space-3)}
+  .home-category-card strong{font-size:var(--mizan-font-size-2xs);line-height:1.5}
+  .home-category-card small{font-size:var(--mizan-font-size-micro);line-height:1.5}
   .home-hero-actions{grid-template-columns:minmax(0,1fr)}
   .home-hero-actions button{white-space:normal}
 }
