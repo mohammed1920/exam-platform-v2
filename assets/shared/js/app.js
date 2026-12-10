@@ -307,24 +307,6 @@ class ExamApp {
       return;
     }
 
-    // تعريف تدرج الذهب المشترك مرة واحدة فقط لكل الصفحة (تستخدمه كل الأيقونات)
-    if (!document.getElementById('bk-gold-grad-defs')) {
-      const svgDefs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svgDefs.id = 'bk-gold-grad-defs';
-      svgDefs.setAttribute('style', 'width:0;height:0;position:absolute;');
-      svgDefs.setAttribute('aria-hidden', 'true');
-      svgDefs.innerHTML = `
-        <defs>
-          <linearGradient id="bkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fff0aa" />
-            <stop offset="50%" stop-color="#d4af37" />
-            <stop offset="100%" stop-color="#aa820a" />
-          </linearGradient>
-        </defs>
-      `;
-      document.body.appendChild(svgDefs);
-    }
-
     booksList.forEach(book => {
       const card = document.createElement('div');
       card.className = 'book-card';
