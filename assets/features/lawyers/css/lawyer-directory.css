@@ -69,7 +69,9 @@ html[data-theme="light"] .lawyer-card.is-active{--accent:var(--mizan-primary-500
 .lawyer-card-photo-fallback{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,var(--mizan-primary-700),var(--mizan-primary-900-deep) 72%);color:var(--mizan-gold-text);font-size:clamp(64px,20cqw,100px);font-weight:900}
 .lawyer-card-photo-fallback[hidden]{display:none}
 .lawyer-card-content{position:absolute;z-index:3;inset:auto 0 0;display:flex;min-height:26%;flex-direction:column;justify-content:flex-end;padding:0 7% 7%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--mizan-primary-900-deep) 72%,transparent) 24%,var(--mizan-primary-900-deep) 100%);text-align:center}
-.lawyer-card h3{display:block;width:100%;margin:0;color:var(--mizan-white);font-size:clamp(.95rem,7.5cqw,1.25rem);font-weight:900;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lawyer-card.is-side .lawyer-card-content{min-height:20%;padding-inline:5%;padding-bottom:6%}
+.lawyer-card.is-side .lawyer-card-content h3{font-size:clamp(.7rem,5.4cqw,.95rem);line-height:1.2}
+.lawyer-card h3{display:block;width:100%;margin:0;color:var(--mizan-white);font-size:clamp(.9rem,6.8cqw,1.2rem);font-weight:900;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 html[data-theme="light"] .lawyer-card{box-shadow:var(--mizan-shadow-card-rest)}
 html[data-theme="light"] .lawyer-card-photo{background:var(--mizan-surface)}
 html[data-theme="light"] .lawyer-card .lawyer-card-content h3{color:var(--mizan-white);text-shadow:0 2px 8px color-mix(in srgb,var(--mizan-primary-900-deep) 72%,transparent)}
@@ -492,11 +494,13 @@ html[data-theme="light"] .lawyers-empty{
 
 @media(orientation:landscape) and (max-height:520px){
   .lawyers-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--mizan-space-3);align-items:start}
- 
+  .lawyer-carousel-viewport{grid-column:1;grid-row:1;min-width:0}
   .lawyer-carousel-controls{grid-column:1;grid-row:2;width:100%;margin:0 auto var(--mizan-space-2)}
   .lawyer-carousel-hint{grid-column:1;grid-row:3;margin-bottom:0}
-  .lawyer-info-panel{grid-column:2;grid-row:1;max-height:calc(100svh - var(--chrome,0px));overflow:auto}
-  .lawyer-info-actions{grid-column:2;grid-row:2;width:100%;grid-template-columns:1fr}
+  .lawyer-info-panel{grid-column:2;grid-row:1;min-width:0;max-height:none;overflow:visible}
+  .lawyer-info-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lawyer-info-actions{grid-column:2;grid-row:2;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--mizan-space-1)}
+  .lawyer-info-action{min-width:0;white-space:normal;padding:var(--mizan-space-2) 4px}
 }
 @media(hover:hover) and (pointer:fine){
   .lawyer-carousel-stage{cursor:grab}
