@@ -796,7 +796,13 @@
     editor.addEventListener('keyup',rememberEditorSelection);
     editor.addEventListener('mouseup',rememberEditorSelection);
     editor.addEventListener('input',rememberEditorSelection);
-    document.addEventListener('selectionchange',rememberEditorSelection);
+    // Mobile browsers may collapse the native selection when the font-size
+    // control receives focus. Never replace the user's saved text range with
+    // that temporary caret while interacting with the editor toolbar.
+    document.addEventListener('selectionchange',()=>{
+      if(editorToolbar?.contains(document.activeElement))return;
+      rememberEditorSelection();
+    });
     const restoreEditorSelection=()=>{
       if(!savedEditorRange||!editor.contains(savedEditorRange.commonAncestorContainer))return false;
       const selection=window.getSelection();selection.removeAllRanges();selection.addRange(savedEditorRange);return true;
