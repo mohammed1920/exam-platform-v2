@@ -1445,6 +1445,18 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
           if(typeof submitted[key]!=='string')throw new Error('حقل غير صالح: '+key);
           updateData[key]=submitted[key].trim();
         });
+        if(Object.prototype.hasOwnProperty.call(submitted,'logoCrop')){
+          const crop=submitted.logoCrop;
+          if(!crop||typeof crop!=='object'||Array.isArray(crop)
+            ||crop.version!==1
+            ||!Number.isFinite(crop.aspect)||Math.abs(crop.aspect-(1/1.22))>0.002
+            ||!Number.isFinite(crop.zoom)||crop.zoom<1||crop.zoom>3
+            ||!Number.isFinite(crop.offsetX)||Math.abs(crop.offsetX)>1
+            ||!Number.isFinite(crop.offsetY)||Math.abs(crop.offsetY)>1){
+            throw new Error('إعدادات قص صورة المحامي غير صالحة.');
+          }
+          updateData.logoCrop={version:1,aspect:1/1.22,zoom:Number(crop.zoom),offsetX:Number(crop.offsetX),offsetY:Number(crop.offsetY)};
+        }
         if(Object.prototype.hasOwnProperty.call(submitted,'specializations')){
           if(!Array.isArray(submitted.specializations)||!submitted.specializations.every(value=>typeof value==='string')){
             throw new Error('قائمة الاختصاصات غير صالحة.');
