@@ -6,7 +6,7 @@
   // يرسلها المتقدم يدويًا للأدمن عبر واتساب أو تلغرام.
   const WHATSAPP_NUMBER = '9647738511899';
   const TELEGRAM_USERNAME = 'Mo7m7med';
-  const DEFAULT_LAWYER_IMAGE = 'assets/features/lawyers/images/default-lawyer-v2.jpg';
+  const DEFAULT_LAWYER_IMAGE = 'assets/features/lawyers/images/default-lawyer.svg';
   const CAROUSEL_CONFIG = Object.freeze({
     W_MIN:168,W_MAX:340,WIDTH_RATIO:0.56,ASPECT:1.34,STAGE_EXTRA:40,CARD_TOP:8,
     NEAR_OFFSET:0.62,FAR_OFFSET:0.26,NEAR_DEPTH:0.38,FAR_DEPTH:0.28,ROTATION_DEG:36,
