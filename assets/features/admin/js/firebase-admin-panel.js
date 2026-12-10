@@ -1424,7 +1424,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       let applicationId='';
       if(type==='profile'){
         const profile=lawyerProfiles.find(item=>item.id===id)||{};
-        applicationId=String(profile.applicationId||'');
+        applicationId=String(profile.applicationId||id);
         if(!ownerUid&&applicationId){const appSnap=await db.collection('lawyerApplications').doc(applicationId).get();if(appSnap.exists)ownerUid=String(appSnap.data().applicantUid||'');}
       }else{
         const appSnap=await db.collection('lawyerApplications').doc(id).get();if(appSnap.exists){ownerUid=ownerUid||String(appSnap.data().applicantUid||'');applicationId=id;}
