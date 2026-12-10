@@ -564,7 +564,7 @@
     const landscape=isShortLandscape();
     const end=landscape?document.querySelector('.lawyer-carousel-hint'):(document.querySelector('.lawyer-info-actions')||document.querySelector('.lawyer-info-panel')||document.querySelector('.lawyer-carousel-hint'));
     const endRect=end?.getBoundingClientRect(),lowerChrome=endRect?Math.max(0,endRect.bottom-rect.bottom):0;
-    const navHeight=fixedBottomNavigationHeight(H),CHROME=topChrome+lowerChrome+navHeight+safeBottom;
+    const navHeight=fixedBottomNavigationHeight(H),CHROME=topChrome+lowerChrome+navHeight;
     return {W,H,CHROME,topChrome,lowerChrome,navHeight,safeLeft,safeRight,safeBottom,landscape};
   }
   function carouselOffsets(n,rows,activeIndex){
@@ -575,9 +575,9 @@
   function carouselGeometry(offset,w,W,n,reduced){
     const c=CAROUSEL_CONFIG,a=Math.abs(offset),s=Math.sign(offset),m=Math.min(a,1),e=Math.max(a-1,0);let near=c.NEAR_OFFSET;
     if(W<c.NARROW_RATIO*w){const exposed=near*w,cover=1-near;if(exposed<c.MIN_SIDE_PEEK_RATIO*W||cover>c.MAX_SIDE_COVER)near=Math.min(c.MAX_NARROW_OFFSET,Math.max(near,c.MAX_NARROW_OFFSET));}
-    const x=-s*(m*near*w+e*c.FAR_OFFSET*w),z=-(m*c.NEAR_DEPTH*w+e*c.FAR_DEPTH*w);
+    const x=-s*(m*near*w+e*c.FAR_OFFSET*w),z=reduced?0:-(m*c.NEAR_DEPTH*w+e*c.FAR_DEPTH*w);
     const rotate=reduced?0:Math.max(-1,Math.min(1,offset))*c.ROTATION_DEG;
-    const scale=1-Math.min(a,c.MAX_SCALE_DISTANCE)*c.SCALE_DROP,fade=n+c.FADE_EXTRA;
+    const scale=reduced?1:1-Math.min(a,c.MAX_SCALE_DISTANCE)*c.SCALE_DROP,fade=n+c.FADE_EXTRA;
     const opacity=Math.max(0,Math.min(1,1-(a-fade)*c.OPACITY_FALLOFF));
     return {x,z,rotate,scale,opacity,zIndex:Math.round(100-a*10),shade:Math.min(c.SHADE_MAX,a*c.SHADE_STEP),distance:a};
   }
@@ -610,7 +610,7 @@
     stage.style.setProperty('--w-min',c.W_MIN+'px');stage.style.setProperty('--w-max',c.W_MAX+'px');
     stage.style.setProperty('--aspect',String(c.ASPECT));stage.style.setProperty('--stage-extra',c.STAGE_EXTRA+'px');stage.style.setProperty('--card-top',c.CARD_TOP+'px');stage.style.setProperty('--touch-target',c.MIN_TOUCH_TARGET+'px');stage.style.setProperty('--transform-ms',c.TRANSFORM_MS+'ms');stage.style.setProperty('--opacity-ms',c.OPACITY_MS+'ms');stage.style.setProperty('--image-fade-ms',c.IMAGE_FADE_MS+'ms');
     stage.style.setProperty('--chrome',metrics.CHROME+'px');stage.style.setProperty('--perspective-factor',String(c.PERSPECTIVE_FACTOR));stage.style.setProperty('--w',w+'px');
-    stage.style.height=(w*c.ASPECT+c.STAGE_EXTRA)+'px';if(list)list.style.setProperty('--chrome',metrics.CHROME+'px');
+    stage.style.height=(w*c.ASPECT+c.STAGE_EXTRA)+'px';if(list){list.style.setProperty('--chrome',metrics.CHROME+'px');list.style.setProperty('--touch-target',c.MIN_TOUCH_TARGET+'px');}
     if(forceCards||stage.dataset.visibleOffsets!==offsetKey||stage.dataset.activeIndex!==String(carouselActiveIndex))renderCarouselCardSet(stage,carouselRows,carouselActiveIndex,offsets,w);
     else stage.querySelectorAll('img[sizes]').forEach(img=>{img.sizes=Math.ceil(w)+'px';});
     applyCarouselCardTransforms(stage,metrics,w,n);
