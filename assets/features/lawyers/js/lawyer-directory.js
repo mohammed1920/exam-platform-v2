@@ -11,7 +11,7 @@
     NEAR_OFFSET:0.62,FAR_OFFSET:0.26,NEAR_DEPTH:0.38,FAR_DEPTH:0.28,ROTATION_DEG:36,
     SCALE_DROP:0.055,MAX_SCALE_DISTANCE:2.5,OPACITY_FALLOFF:1.1,FADE_EXTRA:0.3,MAX_PER_SIDE:3,
     PERSPECTIVE_FACTOR:5.2,MAX_SIDE_OVERLAP:0.40,
-    LANDSCAPE_MAX_HEIGHT:520,DRAG_STEP:0.62,DRAG_INERTIA_MS:180,DRAG_START_RATIO:0.08,DRAG_AXIS_RATIO:1.15,WHEEL_DEBOUNCE_MS:240,WHEEL_THRESHOLD:2,CLICK_SUPPRESS_MS:350,NAV_BOTTOM_TOLERANCE:4,N_SPACING_RATIO:0.3,SHADE_STEP:0.17,SHADE_MAX:0.34,TRANSFORM_MS:420,OPACITY_MS:260,IMAGE_FADE_MS:220,
+    LANDSCAPE_MAX_HEIGHT:520,DRAG_STEP:0.62,DRAG_INERTIA_MS:180,DRAG_START_RATIO:0.08,DRAG_AXIS_RATIO:1.15,WHEEL_DEBOUNCE_MS:240,WHEEL_THRESHOLD:2,CLICK_SUPPRESS_MS:350,NAV_BOTTOM_TOLERANCE:4,SHADE_STEP:0.17,SHADE_MAX:0.34,TRANSFORM_MS:420,OPACITY_MS:260,IMAGE_FADE_MS:220,
     MIN_TOUCH_TARGET:44,IMAGE_WIDTHS:[360,540,720],IMAGE_QUALITY:82
   });
   let carouselResizeObserver=null,carouselRows=[],carouselActiveIndex=0,carouselStage=null,carouselViewport=null;
@@ -572,10 +572,10 @@
     const seen=new Set(),result=[];candidates.forEach(offset=>{const index=(activeIndex+offset+rows.length)%rows.length;if(!seen.has(index)){seen.add(index);result.push({offset,index});}});
     return result;
   }
-  function getSideLayout(w,W){
+  function getSideLayout(w,W,reduced=false){
     const c=CAROUSEL_CONFIG,p=c.PERSPECTIVE_FACTOR,angle=c.ROTATION_DEG*Math.PI/180;
-    const sideScale=1-c.SCALE_DROP,depth=c.NEAR_DEPTH;
-    const perspectiveScale=p/(p+depth),halfProjected=0.5*sideScale*Math.cos(angle)*perspectiveScale;
+    const sideScale=reduced?1:1-c.SCALE_DROP,depth=reduced?0:c.NEAR_DEPTH;
+    const perspectiveScale=p/(p+depth),halfProjected=0.5*sideScale*(reduced?1:Math.cos(angle))*perspectiveScale;
     const maxOffset=Math.max(0,(W/(2*w)-halfProjected)/perspectiveScale);
     const projectedWidth=2*halfProjected,minStep=projectedWidth*(1-c.MAX_SIDE_OVERLAP);
     const available=Math.max(0,maxOffset-c.NEAR_OFFSET);
@@ -584,18 +584,18 @@
     const farStep=n>1?(maxOffset-nearOffset)/(n-1):c.FAR_OFFSET;
     return {n,nearOffset,farStep,maxOffset,minStep};
   }
-  function sideProjection(w,offset){
-    const c=CAROUSEL_CONFIG,a=Math.abs(offset),scale=1-Math.min(a,c.MAX_SCALE_DISTANCE)*c.SCALE_DROP;
-    const depth=c.NEAR_DEPTH+Math.max(a-1,0)*c.FAR_DEPTH;
+  function sideProjection(w,offset,reduced=false){
+    const c=CAROUSEL_CONFIG,a=Math.abs(offset),scale=reduced?1:1-Math.min(a,c.MAX_SCALE_DISTANCE)*c.SCALE_DROP;
+    const depth=reduced?0:c.NEAR_DEPTH+Math.max(a-1,0)*c.FAR_DEPTH;
     const perspectiveScale=c.PERSPECTIVE_FACTOR/(c.PERSPECTIVE_FACTOR+depth);
-    const half=0.5*scale*Math.cos(c.ROTATION_DEG*Math.PI/180)*perspectiveScale*w;
+    const half=0.5*scale*(reduced?1:Math.cos(c.ROTATION_DEG*Math.PI/180))*perspectiveScale*w;
     const center=a*perspectiveScale*w,inner=center-half,outer=center+half;
     const overlap=Math.max(0,Math.min(w/2,outer)-Math.max(-w/2,inner));
     return {center,half,inner,outer,overlap,coverRatio:overlap/Math.max(1,2*half)};
   }
   function carouselGeometry(offset,w,W,n,reduced){
     const c=CAROUSEL_CONFIG,a=Math.abs(offset),s=Math.sign(offset),m=Math.min(a,1),e=Math.max(a-1,0);
-    const side=getSideLayout(w,W),near=side.nearOffset,step=side.farStep;
+    const side=getSideLayout(w,W,reduced),near=side.nearOffset,step=side.farStep;
     const x=-s*(m*near*w+e*step*w),z=reduced?0:-(m*c.NEAR_DEPTH*w+e*c.FAR_DEPTH*w);
     const rotate=reduced?0:Math.max(-1,Math.min(1,offset))*c.ROTATION_DEG;
     const scale=reduced?1:1-Math.min(a,c.MAX_SCALE_DISTANCE)*c.SCALE_DROP,fade=n+c.FADE_EXTRA;
@@ -626,7 +626,7 @@
     const metrics=measureCarousel(stage,viewport),c=CAROUSEL_CONFIG;
     const heightWidth=(metrics.H-metrics.CHROME)/c.ASPECT,preferred=Math.min(c.WIDTH_RATIO*metrics.W,c.W_MAX,heightWidth);
     const w=Math.min(c.W_MAX,Math.max(c.W_MIN,preferred));
-    const sideLayout=getSideLayout(w,metrics.W),n=sideLayout.n;
+    const sideLayout=getSideLayout(w,metrics.W,reducedMotionQuery.matches),n=sideLayout.n;
     const offsets=carouselOffsets(n,carouselRows,carouselActiveIndex),offsetKey=offsets.map(item=>item.offset).join(',');
     stage.style.setProperty('--w-min',c.W_MIN+'px');stage.style.setProperty('--w-max',c.W_MAX+'px');
     stage.style.setProperty('--aspect',String(c.ASPECT));stage.style.setProperty('--stage-extra',c.STAGE_EXTRA+'px');stage.style.setProperty('--card-top',c.CARD_TOP+'px');stage.style.setProperty('--touch-target',c.MIN_TOUCH_TARGET+'px');stage.style.setProperty('--transform-ms',c.TRANSFORM_MS+'ms');stage.style.setProperty('--opacity-ms',c.OPACITY_MS+'ms');stage.style.setProperty('--image-fade-ms',c.IMAGE_FADE_MS+'ms');
@@ -635,7 +635,7 @@
     if(forceCards||stage.dataset.visibleOffsets!==offsetKey||stage.dataset.activeIndex!==String(carouselActiveIndex))renderCarouselCardSet(stage,carouselRows,carouselActiveIndex,offsets,w);
     else stage.querySelectorAll('img[sizes]').forEach(img=>{img.sizes=Math.ceil(w)+'px';});
     applyCarouselCardTransforms(stage,metrics,w,n);
-    const side=carouselGeometry(1,w,metrics.W,n,reducedMotionQuery.matches),projection=sideProjection(w,sideLayout.nearOffset);
+    const side=carouselGeometry(1,w,metrics.W,n,reducedMotionQuery.matches),projection=sideProjection(w,sideLayout.nearOffset,reducedMotionQuery.matches);
     carouselMetrics={W:metrics.W,H:metrics.H,CHROME:metrics.CHROME,w,n,visibleOffsets:offsetKey,sideOffsetPx:Math.abs(side.x),sideOuterGapPx:Math.max(0,metrics.W/2-projection.outer),sideVisibleEdgePx:Math.max(0,Math.min(metrics.W/2,projection.outer)-Math.max(w/2,projection.inner)),sideCoverRatio:projection.coverRatio,sideNearOffset:sideLayout.nearOffset,sideFarStep:sideLayout.farStep,landscape:metrics.landscape};
     requestAnimationFrame(()=>{if(stage.isConnected)stage.classList.remove('is-layouting');});
   }
