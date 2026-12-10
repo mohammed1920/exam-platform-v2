@@ -117,7 +117,6 @@ html[data-theme="light"] .lawyer-card-photo:after{background:linear-gradient(180
  .lawyers-toolbar{flex-direction:column;align-items:stretch}.lawyers-primary-btn{width:100%}
  .lawyer-form-grid{grid-template-columns:1fr}.lawyer-form label.full{grid-column:auto}
 
- .lawyer-card-content{padding:var(--mizan-space-4)}.lawyer-card h3{font-size:var(--mizan-font-size-lg)}
  .lawyer-info-row{padding:var(--mizan-space-3)}.lawyer-info-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--mizan-space-1)}
  .lawyer-info-action{min-height:50px;padding:var(--mizan-space-2);font-size:var(--mizan-font-size-xs)}
 }
