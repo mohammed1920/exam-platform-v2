@@ -1,0 +1,40 @@
+{
+  "categories": [
+    {
+      "id": "official",
+      "label": "مواقع رسمية",
+      "icon": "fa-landmark"
+    },
+    {
+      "id": "legal",
+      "label": "مواقع قانونية",
+      "icon": "fa-scale-balanced"
+    },
+    {
+      "id": "apps",
+      "label": "تطبيقات",
+      "icon": "fa-mobile-screen-button"
+    },
+    {
+      "id": "lawyer-tools",
+      "label": "أدوات المحامي",
+      "icon": "fa-toolbox"
+    },
+    {
+      "id": "research",
+      "label": "بحث ومراجع",
+      "icon": "fa-book-open"
+    },
+    {
+      "id": "learning",
+      "label": "تعليم وتدريب",
+      "icon": "fa-graduation-cap"
+    },
+    {
+      "id": "ai",
+      "label": "الذكاء الاصطناعي",
+      "icon": "fa-brain"
+    }
+  ],
+  "services": []
+}
