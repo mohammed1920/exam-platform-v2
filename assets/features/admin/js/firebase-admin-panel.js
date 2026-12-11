@@ -1722,9 +1722,11 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const summary='<div class="lawyer-image-audit-summary"><strong>نتيجة الفحص</strong><span>مجلدات: '+Number(data.scannedOwners||0)+'</span><span>ملفات مفحوصة: '+Number(data.scannedFiles||0)+'</span><span>صور غير مرتبطة: '+Number(data.orphanCount||0)+'</span></div>';
       const list=lawyerImageAuditCandidates.length?'<div class="lawyer-image-audit-list">'+lawyerImageAuditCandidates.map((item,index)=>'<article class="lawyer-image-audit-item"><img src="'+esc(item.url)+'" alt="" loading="lazy"><div><strong>'+esc(item.fileName||'صورة بلا اسم')+'</strong><small>'+esc(item.filePath||'')+' · '+Math.max(1,Math.round(Number(item.size||0)/1024))+' KB</small></div><button type="button" class="lawyer-image-audit-delete" data-lawyer-orphan-delete="'+index+'">حذف الصورة</button></article>').join('')+'</div>':'<p class="firebase-admin-list-state">لم يتم العثور على صور يتيمة ضمن مجلدات المحامين المعروفة.</p>';
       results.innerHTML=summary+list;
+      return true;
     }catch(error){
       console.error('Lawyer image audit failed:',error);
       results.innerHTML='<p class="firebase-admin-list-state is-error">'+esc(error.message||'تعذر فحص الصور.')+'</p>';
+      return false;
     }finally{button.disabled=false;button.innerHTML='<i class="fas fa-images" aria-hidden="true"></i> إعادة فحص الصور القديمة وغير المستخدمة';}
   }
 
@@ -1736,9 +1738,11 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     button.disabled=true;button.textContent='جارٍ الحذف...';
     try{
       await deleteLawyerImageFromImageKit(item.fileId,item.ownerUid,item.url);
-      lawyerImageAuditCandidates.splice(index,1);
-      setStatus('تم حذف الصورة غير المرتبطة من ImageKit.',false);
-      await runLawyerImageAudit();
+      const refreshed=await runLawyerImageAudit();
+      if(!refreshed)throw new Error('أرسل ImageKit طلب الحذف، لكن تعذر إكمال الفحص اللاحق؛ لم يتم تأكيد اختفاء الصورة من قائمة الملفات.');
+      const sameFileStillListed=lawyerImageAuditCandidates.some(candidate=>String(candidate.fileId)===String(item.fileId));
+      if(sameFileStillListed)throw new Error('لم تختفِ الصورة من فحص ImageKit بعد الحذف. أُوقف تأكيد النجاح.');
+      setStatus('تم حذف الصورة والتحقق من اختفائها من ImageKit.',false);
     }catch(error){
       console.error('Orphan lawyer image deletion failed:',error);
       button.disabled=false;button.textContent='تعذر الحذف — أعد المحاولة';
