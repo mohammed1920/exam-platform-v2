@@ -226,7 +226,7 @@ main.container{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:var(--mizan-space-4);
-  margin:var(--mizan-space-4) 0 var(--mizan-space-6);
+  margin:var(--mizan-space-4) 0 var(--mizan-space-2);
 }
 .home-feature-strip>div{
   position:relative;
@@ -435,7 +435,7 @@ main.container{
   border-top:0;
 }
 footer{
-  margin-top:42px;
+  margin-top:var(--mizan-space-2);
 }
 footer .container{
   max-width:1200px;
