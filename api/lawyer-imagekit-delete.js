@@ -183,9 +183,32 @@ module.exports = async function handler(req, res) {
 
     const deleteUrl = 'https://api.imagekit.io/v1/files/' + encodeURIComponent(fileId);
     const deletion = await fetch(deleteUrl, { method: 'DELETE', headers });
-    if (deletion.status === 404) return res.status(200).json({ deleted: true, alreadyMissing: true });
-    if (!deletion.ok) throw new Error('ImageKit could not delete the image.');
-    return res.status(200).json({ deleted: true });
+    if (deletion.status !== 404 && !deletion.ok) {
+      throw new Error('ImageKit could not delete the image.');
+    }
+
+    // A successful DELETE response alone is not proof that the object is gone.
+    // Verify the exact file ID against ImageKit before reporting success.
+    const alreadyMissing = deletion.status === 404;
+    const delays = alreadyMissing ? [] : [250, 600, 1200, 2000];
+    let confirmedMissing = alreadyMissing;
+    let lastLookupStatus = null;
+    for (const delay of delays) {
+      await new Promise(resolve => setTimeout(resolve, delay));
+      const verification = await fetch(deleteUrl, { headers });
+      lastLookupStatus = verification.status;
+      if (verification.status === 404) {
+        confirmedMissing = true;
+        break;
+      }
+      if (!verification.ok) {
+        throw new Error('ImageKit deletion was sent, but the file removal could not be verified.');
+      }
+    }
+    if (!confirmedMissing) {
+      throw new Error('ImageKit accepted the deletion request, but the image is still present. Retry after checking the file status.');
+    }
+    return res.status(200).json({ deleted: true, verified: true, alreadyMissing });
   } catch (error) {
     console.error('Lawyer ImageKit deletion failed:', error.message);
     const status = /authentication/i.test(error.message) ? 401 : 500;
