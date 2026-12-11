@@ -10,6 +10,7 @@
 main.container{
   width:100%;
   max-width:var(--mizan-content-width-wide);
+  padding-top:var(--mizan-space-2);
   box-sizing:border-box;
 }
 .home-hero{
@@ -47,7 +48,7 @@ main.container{
   max-width:100%;
   margin:0 0 var(--mizan-space-2);
   color:var(--mizan-home-hero-accent);
-  font-size:clamp(.62rem,3.15vw,1.05rem);
+  font-size:clamp(var(--mizan-font-size-micro),2.7vw,var(--mizan-font-size-xs));
   font-weight:800;
   line-height:1.5;
   white-space:nowrap;
@@ -214,7 +215,7 @@ main.container{
   height:43px;
   border-radius:var(--mizan-radius-13);
   font-size:var(--mizan-font-size-19);
-  margin-bottom:var(--mizan-space-4-5);
+  margin-bottom:var(--mizan-space-2);
   transition:transform var(--mizan-duration-medium) var(--mizan-ease-out),background var(--mizan-duration-medium) ease;
 }
 .home-category-card strong,
@@ -492,6 +493,44 @@ main.container{
 
 .platform-home + .view-section{
   border-top:0;
+}
+.footer-links{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:var(--mizan-space-2);
+  margin:0 auto var(--mizan-space-5);
+  text-align:center;
+}
+.footer-links button{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--mizan-space-2);
+  border:0;
+  padding:var(--mizan-space-0-75) var(--mizan-space-0-5);
+  background:transparent;
+  color:var(--mizan-footer-link);
+  font:inherit;
+  font-size:var(--mizan-font-size-2xs);
+  white-space:nowrap;
+  cursor:pointer;
+}
+.footer-links button:not(:last-child)::after{
+  content:"|";
+  color:var(--mizan-footer-link-hover);
+}
+.footer-links button:hover{color:var(--mizan-footer-link-hover)}
+@media(max-width:600px){
+  .footer-links{
+    display:grid;
+    grid-template-columns:repeat(3,max-content);
+    justify-content:center;
+    column-gap:var(--mizan-space-3);
+    row-gap:var(--mizan-space-2);
+  }
+  .footer-links button:not(:nth-child(3n)):not(:last-child)::after{content:"|"}
+  .footer-links button:nth-child(3n)::after{content:none}
 }
 footer{
   margin-top:var(--mizan-space-2);
