@@ -91,6 +91,13 @@
   });
   searchInput.addEventListener('input',()=>{
     state.query=searchInput.value||'';
+    if(!state.activeCategory){
+      const searching=!!state.query.trim();
+      categoryRoot.hidden=searching;
+      resultsRoot.hidden=!searching;
+      toolbarTitle.textContent=searching?'نتائج البحث':'استكشف الخدمات';
+      toolbarDescription.textContent=searching?'نتائج البحث في جميع أقسام بوابة الخدمات.':'مصادر وأدوات مختارة في مكان واحد.';
+    }
     renderServices();
   });
   backButton.addEventListener('click',()=>window.app?.navigateTo?.('home'));
