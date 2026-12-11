@@ -1611,8 +1611,8 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const db=window.publicAuth.firestore;
       const profileSnap=await db.collection('lawyerProfiles').doc(app.id).get();
       const imageFileId=String(app.logoFileId||'').trim(),imageUrl=String(app.logoUrl||'').trim(),ownerUid=String(app.applicantUid||'').trim();
-      await db.collection('lawyerApplications').doc(app.id).update({
-        status:'deleted',logoUrl:'',logoFileId:'',deletedAt:firebase.firestore.FieldValue.serverTimestamp(),
+      await db.collection('lawyerApplications').doc(app.id).set({
+        applicantUid:ownerUid,status:'deleted',logoUrl:'',logoFileId:'',deletedAt:firebase.firestore.FieldValue.serverTimestamp(),
         imageCleanupStatus:(!profileSnap.exists&&(imageFileId||imageUrl))?'pending':'not-required'
       });
       let cleanupWarning=false;
@@ -1660,7 +1660,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       };
       const deleteBatch=db.batch();
       deleteBatch.delete(db.collection('lawyerProfiles').doc(profile.id));
-      deleteBatch.set(db.collection('lawyerApplications').doc(applicationId),applicationArchive,{merge:true});
+      deleteBatch.set(db.collection('lawyerApplications').doc(applicationId),applicationArchive);
       await deleteBatch.commit();
       let cleanupWarning=false;
       if(!imageReferencedByPendingEdit&&(imageFileId||imageUrl)&&ownerUid){
