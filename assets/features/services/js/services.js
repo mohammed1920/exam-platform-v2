@@ -44,10 +44,10 @@
         const platformLabel=download.platform==='iOS'?'آيفون':'أندرويد';
         return '<a class="services-card-link" href="'+escapeHtml(downloadUrl)+'" target="_blank" rel="noopener noreferrer"><i class="fab '+icon+'" aria-hidden="true"></i><span>'+platformLabel+'</span></a>';
       }).join(''):'';
-      const imageUrl=safeUrl(service.image);
+      const logoUrl=safeUrl(service.logo);
       const fallbackIcon='<i class="fas '+escapeHtml(service.icon||'fa-link')+'" aria-hidden="true"></i>';
-      const appIcon=imageUrl?fallbackIcon+'<img src="'+escapeHtml(imageUrl)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':fallbackIcon;
-      return '<article class="services-card"><div class="services-card-head"><span class="services-card-icon'+(imageUrl?' has-image':'')+'">'+appIcon+'</span><h4>'+escapeHtml(service.name)+'</h4></div><p>'+escapeHtml(service.description)+'</p><div class="services-card-actions">'+primaryLink+downloads+'</div></article>';
+      const logoMarkup=logoUrl?fallbackIcon+'<img src="'+escapeHtml(logoUrl)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':fallbackIcon;
+      return '<article class="services-card"><div class="services-card-head"><span class="services-card-icon'+(logoUrl?' has-logo':'')+'">'+logoMarkup+'</span><h4>'+escapeHtml(service.name)+'</h4></div><p>'+escapeHtml(service.description)+'</p><div class="services-card-actions">'+primaryLink+downloads+'</div></article>';
     }).join('');
   }
   categoryRoot.addEventListener('click',event=>{
