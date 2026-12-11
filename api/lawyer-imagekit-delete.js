@@ -212,6 +212,6 @@ module.exports = async function handler(req, res) {
   } catch (error) {
     console.error('Lawyer ImageKit deletion failed:', error.message);
     const status = /authentication/i.test(error.message) ? 401 : 500;
-    return res.status(status).json({ error: 'Unable to safely delete the lawyer image.' });
+    return res.status(status).json({ error: status === 401 ? 'انتهت جلسة الإدارة أو تعذر التحقق منها.' : (error.message || 'تعذر حذف الصورة والتحقق من اختفائها من ImageKit.') });
   }
 };
