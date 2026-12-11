@@ -144,7 +144,7 @@ module.exports = async function handler(req, res) {
     if (fileId) {
       const lookupUrl = 'https://api.imagekit.io/v1/files/' + encodeURIComponent(fileId);
       const lookup = await fetch(lookupUrl, { headers });
-      if (lookup.status === 404) return res.status(200).json({ deleted: true, alreadyMissing: true });
+      if (lookup.status === 404) return res.status(200).json({ deleted: true, verified: true, alreadyMissing: true });
       if (!lookup.ok) throw new Error('Unable to inspect ImageKit file.');
       fileRecord = await lookup.json();
     } else {
@@ -168,7 +168,7 @@ module.exports = async function handler(req, res) {
           && item.filePath.startsWith(folder + '/')) || match;
         if (match || page.length < 1000) break;
       }
-      if (!match) return res.status(200).json({ deleted: true, alreadyMissing: true, unresolvedLegacyImage: true });
+      if (!match) return res.status(409).json({ error: 'تعذر تحديد معرّف الصورة القديمة في ImageKit؛ لم يتم تأكيد حذفها.' });
       fileRecord = match;
       fileId = String(match.fileId || '');
     }
