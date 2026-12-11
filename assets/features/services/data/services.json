@@ -17,7 +17,7 @@
     },
     {
       "id": "apps",
-      "label": "تطبيقات حكومية",
+      "label": "التطبيقات الخدمية",
       "icon": "fa-mobile-screen-button"
     },
     {
@@ -150,66 +150,6 @@
         "قبول"
       ],
       "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.mohesr.gov.iq&sz=128"
-    },
-    {
-      "id": "ayn-iraq",
-      "name": "عين العراق – تطبيق وزارة الداخلية",
-      "description": "التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات والخدمات الأمنية والمدنية. اختر متجر جهازك لتحميل التطبيق مباشرة.",
-      "category": "apps",
-      "icon": "fa-mobile-screen-button",
-      "url": "https://ur.gov.iq/index/show-eservice/51660/18/org",
-      "downloads": [
-        {
-          "label": "تحميل للأندرويد",
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=com.moi.ayniq"
-        },
-        {
-          "label": "تحميل للآيفون",
-          "platform": "iOS",
-          "url": "https://apps.apple.com/iq/app/%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-ayniq/id6740897723"
-        }
-      ],
-      "tags": [
-        "وزارة الداخلية",
-        "طوارئ 911",
-        "بلاغات",
-        "غرامات مرورية",
-        "بطاقة وطنية",
-        "جواز",
-        "Android",
-        "iOS"
-      ],
-      "logo": "https://play-lh.googleusercontent.com/OOYpiW-Mawt9FCB7fA3VqAIfai4NS0xfRI7MRUGD3fhp5sMUVSpE_6nWdINMvY1Hoz6LwwteNCamftAtIR8_NoA=w240-h480"
-    },
-    {
-      "id": "ration-card-app",
-      "name": "تطبيق البطاقة التموينية",
-      "description": "تطبيق حكومي لإدارة بيانات البطاقة التموينية والأسرة، والتدقيق الذاتي ومتابعة التحديثات ومواعيد تجهيز المواد وتقديم الشكاوى. روابط المتاجر أدناه.",
-      "category": "apps",
-      "icon": "fa-id-card",
-      "url": "https://ur.gov.iq/index/show-eservice/51393/1000/cat",
-      "downloads": [
-        {
-          "label": "تحميل للأندرويد",
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=com.ht.iq"
-        },
-        {
-          "label": "تحميل للآيفون",
-          "platform": "iOS",
-          "url": "https://apps.apple.com/us/app/%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%86%D9%8A%D8%A9/id6447293797"
-        }
-      ],
-      "tags": [
-        "البطاقة التموينية",
-        "وزارة التجارة",
-        "تحديث بيانات الأسرة",
-        "الحصة الغذائية",
-        "Android",
-        "iOS"
-      ],
-      "logo": "https://play-lh.googleusercontent.com/xaH6odbCAdJzU7fYxjZigA1w6Erii2uV7852YOeoHzQyWpdbfP8rrekEsODN6tXKeOQo309fJ1Mt-1XVAqb7tw=w240-h480"
     },
     {
       "id": "social-protection-mazallati",
@@ -489,35 +429,6 @@
       "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fpe-gate.mohesr.gov.iq&sz=128"
     },
     {
-      "id": "hepiq-app",
-      "name": "تطبيق HEPIQ – منصة التعليم العالي",
-      "description": "تطبيق مرتبط بمنظومة التعليم العالي العراقية لإدارة الخدمات والبيانات الجامعية للطلبة والتدريسيين. تأكد من تعليمات جامعتك وآلية التفعيل قبل استخدام الخدمات أو دفع أي رسوم.",
-      "category": "apps",
-      "icon": "fa-mobile-screen-button",
-      "url": "https://www.mohesr.gov.iq/ar/all_gates",
-      "downloads": [
-        {
-          "label": "تحميل للأندرويد",
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=iq.gov.mohesr.ums"
-        },
-        {
-          "label": "تحميل للآيفون",
-          "platform": "iOS",
-          "url": "https://apps.apple.com/iq/app/hepiq/id6737806530"
-        }
-      ],
-      "tags": [
-        "HEPIQ",
-        "التعليم العالي",
-        "الجامعات",
-        "الطلبة",
-        "Android",
-        "iOS"
-      ],
-      "logo": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/4d/a7/374da74b-b24f-23aa-48e7-a4e58f6a934f/AppIcon-production-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp"
-    },
-    {
       "id": "company-registration-single-window",
       "name": "التسجيل الإلكتروني للشركات – النافذة الواحدة",
       "description": "خدمة وزارة التجارة لتأسيس الشركات إلكترونياً؛ تشمل حجز الاسم التجاري والتقديم لدائرة تسجيل الشركات والحصول على أرقام تعريف مرتبطة بالضرائب والضمان ومتابعة ملف التأسيس.",
@@ -548,29 +459,6 @@
         "الخدمات البريدية"
       ],
       "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fpost.iq&sz=128"
-    },
-    {
-      "id": "iraqi-post-app",
-      "name": "تطبيق بريد العراق",
-      "description": "التطبيق الرسمي للشركة العامة للبريد والتوفير لتتبع الشحنات والطرود والتعرف على أقرب مكتب بريدي والاستفادة من الخدمات البريدية المتاحة. رابط Android متاح حالياً.",
-      "category": "apps",
-      "icon": "fa-mobile-screen-button",
-      "url": "https://post.iq/",
-      "downloads": [
-        {
-          "label": "تحميل للأندرويد",
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=com.iraqpost.app"
-        }
-      ],
-      "tags": [
-        "بريد العراق",
-        "تتبع الشحنات",
-        "الطرود",
-        "مكاتب البريد",
-        "Android"
-      ],
-      "logo": "https://play-lh.googleusercontent.com/E7uvqIgIsh3xVApjh0zJVH5-HZX8jLZyEC67mtGqqZWG4C0d3vwcIkUqdd3BMLP1SXsUrUPBzoIIYzTuqVoJm0k=w240-h480"
     },
     {
       "id": "citizen-voice-pmo",
@@ -639,36 +527,6 @@
       "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.mot.gov.iq&sz=128"
     },
     {
-      "id": "ameen-platform-app",
-      "name": "تطبيق أمين – مكافحة الابتزاز الإلكتروني",
-      "description": "التطبيق الحكومي الرسمي التابع لجهاز الأمن الوطني العراقي لتقديم البلاغات بشأن الابتزاز الإلكتروني والجرائم السيبرانية، ومتابعة الحالات بالتنسيق مع الجهات المختصة. يتعامل مع بيانات شخصية وحساسة؛ راجع سياسة الخصوصية قبل تقديم البلاغ.",
-      "category": "apps",
-      "icon": "fa-shield-halved",
-      "url": "https://ameen.gov.iq/ar",
-      "downloads": [
-        {
-          "label": "تحميل للأندرويد",
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=com.ameen.gov.iq"
-        },
-        {
-          "label": "تحميل للآيفون",
-          "platform": "iOS",
-          "url": "https://apps.apple.com/iq/app/%D9%85%D9%86%D8%B5%D8%A9-%D8%A7%D9%85%D9%8A%D9%86/id6751911077"
-        }
-      ],
-      "tags": [
-        "أمين",
-        "الأمن الوطني",
-        "الابتزاز الإلكتروني",
-        "الجرائم السيبرانية",
-        "البلاغات",
-        "Android",
-        "iOS"
-      ],
-      "logo": "https://play-lh.googleusercontent.com/4pKhgz8nS_J7cPuYW68Ef3WhD_HHO7XkWrb4FgIRsP5ipNPI5wNVWLALEsoWfP-2CXhcg0Dp2UsZ-D2PloD5=w240-h480"
-    },
-    {
       "id": "mawareeth-app",
       "name": "تطبيق المواريث",
       "description": "أداة إلكترونية لحساب مسائل الميراث وتنظيم أنصبة الورثة وفق المذهبين الجعفري والحنفي المعمول بهما في العراق، مع بيان المستحقين وأسباب الحجب والحصص، وإمكانية حفظ النتائج وطباعتها ومشاركتها. أداة حسابية مساعدة وليست حكماً قضائياً أو وثيقة رسمية.",
@@ -699,6 +557,148 @@
         "Android",
         "iOS"
       ]
+    },
+    {
+      "id": "ameen-platform-app",
+      "name": "تطبيق أمين – مكافحة الابتزاز الإلكتروني",
+      "description": "التطبيق الحكومي الرسمي التابع لجهاز الأمن الوطني العراقي لتقديم البلاغات بشأن الابتزاز الإلكتروني والجرائم السيبرانية، ومتابعة الحالات بالتنسيق مع الجهات المختصة. يتعامل مع بيانات شخصية وحساسة؛ راجع سياسة الخصوصية قبل تقديم البلاغ.",
+      "category": "apps",
+      "icon": "fa-shield-halved",
+      "url": "https://ameen.gov.iq/ar",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.ameen.gov.iq"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/iq/app/%D9%85%D9%86%D8%B5%D8%A9-%D8%A7%D9%85%D9%8A%D9%86/id6751911077"
+        }
+      ],
+      "tags": [
+        "أمين",
+        "الأمن الوطني",
+        "الابتزاز الإلكتروني",
+        "الجرائم السيبرانية",
+        "البلاغات",
+        "Android",
+        "iOS"
+      ],
+      "logo": "https://play-lh.googleusercontent.com/4pKhgz8nS_J7cPuYW68Ef3WhD_HHO7XkWrb4FgIRsP5ipNPI5wNVWLALEsoWfP-2CXhcg0Dp2UsZ-D2PloD5=w240-h480"
+    },
+    {
+      "id": "ayn-iraq",
+      "name": "عين العراق – تطبيق وزارة الداخلية",
+      "description": "التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات والخدمات الأمنية والمدنية. اختر متجر جهازك لتحميل التطبيق مباشرة.",
+      "category": "apps",
+      "icon": "fa-mobile-screen-button",
+      "url": "https://ur.gov.iq/index/show-eservice/51660/18/org",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.moi.ayniq"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/iq/app/%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-ayniq/id6740897723"
+        }
+      ],
+      "tags": [
+        "وزارة الداخلية",
+        "طوارئ 911",
+        "بلاغات",
+        "غرامات مرورية",
+        "بطاقة وطنية",
+        "جواز",
+        "Android",
+        "iOS"
+      ],
+      "logo": "https://play-lh.googleusercontent.com/OOYpiW-Mawt9FCB7fA3VqAIfai4NS0xfRI7MRUGD3fhp5sMUVSpE_6nWdINMvY1Hoz6LwwteNCamftAtIR8_NoA=w240-h480"
+    },
+    {
+      "id": "ration-card-app",
+      "name": "تطبيق البطاقة التموينية",
+      "description": "تطبيق حكومي لإدارة بيانات البطاقة التموينية والأسرة، والتدقيق الذاتي ومتابعة التحديثات ومواعيد تجهيز المواد وتقديم الشكاوى. روابط المتاجر أدناه.",
+      "category": "apps",
+      "icon": "fa-id-card",
+      "url": "https://ur.gov.iq/index/show-eservice/51393/1000/cat",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.ht.iq"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/us/app/%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%86%D9%8A%D8%A9/id6447293797"
+        }
+      ],
+      "tags": [
+        "البطاقة التموينية",
+        "وزارة التجارة",
+        "تحديث بيانات الأسرة",
+        "الحصة الغذائية",
+        "Android",
+        "iOS"
+      ],
+      "logo": "https://play-lh.googleusercontent.com/xaH6odbCAdJzU7fYxjZigA1w6Erii2uV7852YOeoHzQyWpdbfP8rrekEsODN6tXKeOQo309fJ1Mt-1XVAqb7tw=w240-h480"
+    },
+    {
+      "id": "hepiq-app",
+      "name": "تطبيق HEPIQ – منصة التعليم العالي",
+      "description": "تطبيق مرتبط بمنظومة التعليم العالي العراقية لإدارة الخدمات والبيانات الجامعية للطلبة والتدريسيين. تأكد من تعليمات جامعتك وآلية التفعيل قبل استخدام الخدمات أو دفع أي رسوم.",
+      "category": "apps",
+      "icon": "fa-mobile-screen-button",
+      "url": "https://www.mohesr.gov.iq/ar/all_gates",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=iq.gov.mohesr.ums"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/iq/app/hepiq/id6737806530"
+        }
+      ],
+      "tags": [
+        "HEPIQ",
+        "التعليم العالي",
+        "الجامعات",
+        "الطلبة",
+        "Android",
+        "iOS"
+      ],
+      "logo": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/4d/a7/374da74b-b24f-23aa-48e7-a4e58f6a934f/AppIcon-production-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp"
+    },
+    {
+      "id": "iraqi-post-app",
+      "name": "تطبيق بريد العراق",
+      "description": "التطبيق الرسمي للشركة العامة للبريد والتوفير لتتبع الشحنات والطرود والتعرف على أقرب مكتب بريدي والاستفادة من الخدمات البريدية المتاحة. رابط Android متاح حالياً.",
+      "category": "apps",
+      "icon": "fa-mobile-screen-button",
+      "url": "https://post.iq/",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.iraqpost.app"
+        }
+      ],
+      "tags": [
+        "بريد العراق",
+        "تتبع الشحنات",
+        "الطرود",
+        "مكاتب البريد",
+        "Android"
+      ],
+      "logo": "https://play-lh.googleusercontent.com/E7uvqIgIsh3xVApjh0zJVH5-HZX8jLZyEC67mtGqqZWG4C0d3vwcIkUqdd3BMLP1SXsUrUPBzoIIYzTuqVoJm0k=w240-h480"
     }
   ]
 }
