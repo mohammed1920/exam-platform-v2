@@ -380,7 +380,7 @@
       form.authorSpecialization.value = article.authorSpecialization || '';
       const heading = modal.querySelector('.mizan-modal-head h3'), help = modal.querySelector('[data-mizan-submit-help]'), submit = form.querySelector('button[type="submit"]');
       if (heading) heading.textContent = 'تعديل المشاركة';
-      if (help) help.textContent = article.status === 'published' ? 'سيظهر تعديلك مباشرة على المقال المنشور، دون تغيير رابط المقال أو حالة نشره.' : 'سيتم حفظ التعديلات مع الاحتفاظ بحالة المشاركة الحالية.';
+      if (help) help.textContent = article.status === 'published' ? 'سيُعاد المقال إلى المراجعة بعد حفظ التعديلات، ولن يظهر للعامة حتى تعتمده الإدارة مجدداً.' : 'سيتم حفظ التعديلات مع الاحتفاظ بحالة المشاركة الحالية.';
       if (submit) submit.textContent = 'حفظ التعديلات';
       openMizanModal(modal);
     } catch (error) {
@@ -558,13 +558,14 @@
       if (editId) {
         const ref = db.collection(COLLECTION).doc(editId), current = await ref.get();
         if (!current.exists || current.data()?.authorUid !== user.uid) throw new Error('not-owner');
-        await ref.update({...editable, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+        const wasPublished = current.data()?.status === 'published';
+        await ref.update({...editable, ...(wasPublished ? { status: 'pending' } : {}), updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
         articleHtmlCache.delete(editId);
         articleRequests.delete(editId);
         publishedArticlesCache = null;
         delete form.dataset.editArticleId;
         closeMizanModal(document.getElementById('mizan-submit-modal'));
-        window.app?.showHomeNotice?.('تم تحديث المشاركة', current.data()?.status === 'published' ? 'تم حفظ التعديلات وظهرت مباشرة على المقال المنشور.' : 'تم حفظ التعديلات مع الاحتفاظ بحالة المشاركة الحالية.');
+        window.app?.showHomeNotice?.('تم تحديث المشاركة', current.data()?.status === 'published' ? 'تم حفظ التعديلات وإعادتها إلى المراجعة. لن يظهر المقال للعامة حتى تعتمده الإدارة مجدداً.' : 'تم حفظ التعديلات مع الاحتفاظ بحالة المشاركة الحالية.');
         await loadMyArticles();
         await loadPublished();
       } else {

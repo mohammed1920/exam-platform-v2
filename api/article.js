@@ -1,4 +1,5 @@
-const sanitizeHtml = require('sanitize-html');\n\nconst FIRESTORE_PROJECT = 'iraq-law-test';
+const sanitizeHtml = require('sanitize-html');
+const ARTICLE_SHARE_SCRIPT = '<script src="/assets/shared/js/article-share.js" defer></script>';\n\nconst FIRESTORE_PROJECT = 'iraq-law-test';
 const FIREBASE_API_KEY = 'AIzaSyDDZNWGjUfcuyXHyWtILZ06hnOWW-ZxGIM';
 const SITE_URL = 'https://www.mizan-iraq.com';
 

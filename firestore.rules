@@ -98,9 +98,17 @@ service cloud.firestore {
                       signedIn()
                       && resource.data.authorUid == request.auth.uid
                       && request.resource.data.authorUid == resource.data.authorUid
-                      && request.resource.data.status == resource.data.status
                       && request.resource.data.diff(resource.data).affectedKeys()
-                           .hasOnly(['title', 'type', 'excerpt', 'content', 'updatedAt'])
+                           .hasOnly(['title', 'type', 'excerpt', 'content', 'updatedAt', 'status'])
+                      && (
+                        resource.data.status == 'published'
+                          ? (
+                            request.resource.data.status == 'pending'
+                            && request.resource.data.diff(resource.data).affectedKeys()
+                                 .hasAny(['title', 'type', 'excerpt', 'content'])
+                          )
+                          : request.resource.data.status == resource.data.status
+                      )
                     );
 
       allow delete: if isAdmin()
