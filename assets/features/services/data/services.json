@@ -1,104 +1,85 @@
 {
   "categories": [
-    {
-      "id": "official",
-      "label": "مواقع رسمية",
-      "icon": "fa-landmark"
-    },
-    {
-      "id": "legal",
-      "label": "مواقع قانونية",
-      "icon": "fa-scale-balanced"
-    },
-    {
-      "id": "apps",
-      "label": "تطبيقات",
-      "icon": "fa-mobile-screen-button"
-    },
-    {
-      "id": "lawyer-tools",
-      "label": "أدوات المحامي",
-      "icon": "fa-toolbox"
-    },
-    {
-      "id": "research",
-      "label": "بحث ومراجع",
-      "icon": "fa-book-open"
-    },
-    {
-      "id": "learning",
-      "label": "تعليم وتدريب",
-      "icon": "fa-graduation-cap"
-    },
-    {
-      "id": "ai",
-      "label": "الذكاء الاصطناعي",
-      "icon": "fa-brain"
-    }
+    {"id":"official","label":"مواقع رسمية","icon":"fa-landmark"},
+    {"id":"legal","label":"مواقع قانونية","icon":"fa-scale-balanced"},
+    {"id":"apps","label":"تطبيقات","icon":"fa-mobile-screen-button"},
+    {"id":"lawyer-tools","label":"أدوات المحامي","icon":"fa-toolbox"},
+    {"id":"research","label":"بحث ومراجع","icon":"fa-book-open"},
+    {"id":"learning","label":"تعليم وتدريب","icon":"fa-graduation-cap"},
+    {"id":"ai","label":"الذكاء الاصطناعي","icon":"fa-brain"}
   ],
   "services": [
     {
-      "id": "ur-portal",
-      "name": "بوابة أور للخدمات الحكومية",
-      "description": "البوابة الإلكترونية الموحدة للخدمات الحكومية العراقية؛ ابحث عن خدمات الوزارات والدوائر وقدّم الطلبات الإلكترونية المتاحة.",
-      "category": "official",
-      "icon": "fa-building-columns",
-      "url": "https://ur.gov.iq/",
-      "tags": ["حكومة", "خدمات إلكترونية", "معاملات", "وزارات"]
+      "id":"ur-portal",
+      "name":"بوابة أور للخدمات الحكومية",
+      "description":"البوابة الإلكترونية الموحدة للخدمات الحكومية العراقية؛ ابحث عن خدمات الوزارات والدوائر وقدّم الطلبات الإلكترونية المتاحة.",
+      "category":"official",
+      "icon":"fa-building-columns",
+      "url":"https://ur.gov.iq/",
+      "tags":["حكومة","خدمات إلكترونية","معاملات","وزارات"]
     },
     {
-      "id": "supreme-judicial-council",
-      "name": "مجلس القضاء الأعلى",
-      "description": "الموقع الرسمي لمجلس القضاء الأعلى، ويضم بوابات وخدمات قضائية ومعلومات المحاكم والخدمات العدلية الإلكترونية.",
-      "category": "legal",
-      "icon": "fa-scale-balanced",
-      "url": "https://www.sjc.iq/",
-      "tags": ["قضاء", "محاكم", "خدمات قضائية", "دليل المحامين"]
+      "id":"supreme-judicial-council",
+      "name":"مجلس القضاء الأعلى",
+      "description":"الموقع الرسمي لمجلس القضاء الأعلى، ويضم بوابات وخدمات قضائية ومعلومات المحاكم والخدمات العدلية الإلكترونية.",
+      "category":"legal",
+      "icon":"fa-scale-balanced",
+      "url":"https://www.sjc.iq/",
+      "tags":["قضاء","محاكم","خدمات قضائية","دليل المحامين"]
     },
     {
-      "id": "central-bank-iraq",
-      "name": "البنك المركزي العراقي",
-      "description": "الموقع الرسمي للبنك المركزي؛ للاطلاع على الأخبار والبيانات والتعليمات والتوعية المصرفية وحماية المستهلك المالي.",
-      "category": "official",
-      "icon": "fa-building-columns",
-      "url": "https://cbi.iq/",
-      "tags": ["مصارف", "تعليمات", "حماية المستهلك", "توعية مالية"]
+      "id":"electronic-judiciary-portal",
+      "name":"بوابة القضاء العراقي الإلكترونية",
+      "description":"بوابة الخدمات القضائية الإلكترونية لحجز المواعيد وتقديم طلبات الحجج والمعاملات الشرعية، ومنها معاملات عقود الزواج، وفق الخدمات المتاحة في البوابة.",
+      "category":"legal",
+      "icon":"fa-file-signature",
+      "url":"https://e-court.sjc.iq/arguments",
+      "tags":["حجز الحجج","عقود الزواج","حجج شرعية","مواعيد","معاملات قضائية","مجلس القضاء الأعلى"]
     },
     {
-      "id": "iraqi-gazette",
-      "name": "الوقائع العراقية",
-      "description": "الجريدة الرسمية لجمهورية العراق؛ لمتابعة أعداد الوقائع والقوانين والأنظمة والقرارات المنشورة رسمياً.",
-      "category": "legal",
-      "icon": "fa-book-open",
-      "url": "https://www.moj.gov.iq/iraqmag/",
-      "tags": ["الجريدة الرسمية", "قوانين", "تشريعات", "أنظمة", "قرارات"]
+      "id":"central-bank-iraq",
+      "name":"البنك المركزي العراقي",
+      "description":"الموقع الرسمي للبنك المركزي؛ للاطلاع على الأخبار والبيانات والتعليمات والتوعية المصرفية وحماية المستهلك المالي.",
+      "category":"official",
+      "icon":"fa-building-columns",
+      "url":"https://cbi.iq/",
+      "tags":["مصارف","تعليمات","حماية المستهلك","توعية مالية"]
     },
     {
-      "id": "ministry-of-justice",
-      "name": "وزارة العدل العراقية",
-      "description": "الموقع الرسمي لوزارة العدل؛ لمتابعة أخبار الوزارة وإعلاناتها وخدماتها ودوائرها العدلية.",
-      "category": "legal",
-      "icon": "fa-landmark",
-      "url": "https://www.moj.gov.iq/",
-      "tags": ["وزارة العدل", "دوائر عدلية", "إعلانات", "خدمات"]
+      "id":"iraqi-gazette",
+      "name":"الوقائع العراقية",
+      "description":"الجريدة الرسمية لجمهورية العراق؛ لمتابعة أعداد الوقائع والقوانين والأنظمة والقرارات المنشورة رسمياً.",
+      "category":"legal",
+      "icon":"fa-book-open",
+      "url":"https://www.moj.gov.iq/iraqmag/",
+      "tags":["الجريدة الرسمية","قوانين","تشريعات","أنظمة","قرارات"]
     },
     {
-      "id": "ministry-higher-education",
-      "name": "وزارة التعليم العالي والبحث العلمي",
-      "description": "الموقع الرسمي للوزارة؛ لمتابعة أخبار التعليم الجامعي والجامعات والضوابط والإعلانات والمنح.",
-      "category": "learning",
-      "icon": "fa-graduation-cap",
-      "url": "https://www.mohesr.gov.iq/ar/home",
-      "tags": ["جامعات", "تعليم", "منح", "ضوابط", "قبول"]
+      "id":"ministry-of-justice",
+      "name":"وزارة العدل العراقية",
+      "description":"الموقع الرسمي لوزارة العدل؛ لمتابعة أخبار الوزارة وإعلاناتها وخدماتها ودوائرها العدلية.",
+      "category":"legal",
+      "icon":"fa-landmark",
+      "url":"https://www.moj.gov.iq/",
+      "tags":["وزارة العدل","دوائر عدلية","إعلانات","خدمات"]
     },
     {
-      "id": "ayn-iraq",
-      "name": "عين العراق – تطبيق وزارة الداخلية",
-      "description": "التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات وبعض الخدمات المدنية والمرورية، ومنها الاستعلام عن الغرامات. صفحة أور الرسمية توضّح التطبيق وروابط الوصول إليه على Android وiOS.",
-      "category": "apps",
-      "icon": "fa-mobile-screen-button",
-      "url": "https://ur.gov.iq/index/show-eservice/51660/18/org",
-      "tags": ["وزارة الداخلية", "طوارئ 911", "بلاغات", "غرامات مرورية", "بطاقة وطنية", "جواز"]
+      "id":"ministry-higher-education",
+      "name":"وزارة التعليم العالي والبحث العلمي",
+      "description":"الموقع الرسمي للوزارة؛ لمتابعة أخبار التعليم الجامعي والجامعات والضوابط والإعلانات والمنح.",
+      "category":"learning",
+      "icon":"fa-graduation-cap",
+      "url":"https://www.mohesr.gov.iq/ar/home",
+      "tags":["جامعات","تعليم","منح","ضوابط","قبول"]
+    },
+    {
+      "id":"ayn-iraq",
+      "name":"عين العراق – تطبيق وزارة الداخلية",
+      "description":"التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات وبعض الخدمات المدنية والمرورية، ومنها الاستعلام عن الغرامات. صفحة أور الرسمية توضّح التطبيق وروابط الوصول إليه على Android وiOS.",
+      "category":"apps",
+      "icon":"fa-mobile-screen-button",
+      "url":"https://ur.gov.iq/index/show-eservice/51660/18/org",
+      "tags":["وزارة الداخلية","طوارئ 911","بلاغات","غرامات مرورية","بطاقة وطنية","جواز"]
     }
   ]
 }
