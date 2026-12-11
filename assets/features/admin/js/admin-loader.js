@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const ADMIN_PANEL_SCRIPT = 'assets/features/admin/js/firebase-admin-panel.js?v=2.66';
+  const ADMIN_PANEL_SCRIPT = 'assets/features/admin/js/firebase-admin-panel.js?v=2.67';
   const ADMIN_PANEL_STYLESHEET = 'assets/features/admin/css/lawyer-image-editor.css?v=1.0';
 
   let checkPromise = null;
