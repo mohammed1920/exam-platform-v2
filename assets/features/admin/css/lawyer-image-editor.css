@@ -13,3 +13,19 @@
 .lawyer-admin-image-status{color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.7}
 .lawyer-admin-image-status.is-error{color:var(--mizan-danger)}
 @media(prefers-reduced-motion:no-preference){.lawyer-admin-image-picker{transition:border-color var(--mizan-duration-fast) var(--mizan-ease-standard),background var(--mizan-duration-fast) var(--mizan-ease-standard)}.lawyer-admin-image-picker:hover{border-color:var(--mizan-primary-600);background:var(--mizan-accent-tile-bg)}}
+
+
+/* ImageKit orphan audit results: bounded previews and mobile-safe rows. */
+.lawyer-image-audit-results{width:100%;max-width:100%;overflow:hidden}
+.lawyer-image-audit-summary{min-width:0}
+.lawyer-image-audit-list{width:100%;min-width:0}
+.lawyer-image-audit-item{display:grid;grid-template-columns:clamp(3.25rem,12vw,4.5rem) minmax(0,1fr) auto;align-items:center;gap:var(--mizan-space-3);width:100%;min-width:0;max-width:100%;padding:var(--mizan-space-2);border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-md);background:var(--mizan-card)}
+.lawyer-image-audit-item img{display:block;width:100%;height:clamp(3.25rem,12vw,4.5rem);max-width:4.5rem;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:var(--mizan-radius-sm);background:var(--mizan-bg)}
+.lawyer-image-audit-item>div{display:grid;gap:var(--mizan-space-1);min-width:0}
+.lawyer-image-audit-item strong,.lawyer-image-audit-item small{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.lawyer-image-audit-delete{min-height:var(--mizan-control-min-height);max-width:100%;white-space:normal}
+@media(max-width:36rem){
+  .lawyer-image-audit-item{grid-template-columns:3.5rem minmax(0,1fr);gap:var(--mizan-space-2)}
+  .lawyer-image-audit-item img{width:3.5rem;height:3.5rem}
+  .lawyer-image-audit-item button{grid-column:1/-1;justify-self:start}
+}
