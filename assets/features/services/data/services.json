@@ -1,265 +1,606 @@
 {
   "categories": [
-    {"id":"official","label":"مواقع رسمية","icon":"fa-landmark"},
-    {"id":"ministries","label":"مواقع الوزارات","icon":"fa-building-columns"},
-    {"id":"legal","label":"مواقع قانونية","icon":"fa-scale-balanced"},
-    {"id":"apps","label":"تطبيقات حكومية","icon":"fa-mobile-screen-button"},
-    {"id":"lawyer-tools","label":"أدوات المحامي","icon":"fa-toolbox"},
-    {"id":"research","label":"بحث ومراجع","icon":"fa-book-open"},
-    {"id":"learning","label":"تعليم وتدريب","icon":"fa-graduation-cap"},
-    {"id":"ai","label":"الذكاء الاصطناعي","icon":"fa-brain"}
+    {
+      "id": "official",
+      "label": "مواقع رسمية",
+      "icon": "fa-landmark"
+    },
+    {
+      "id": "ministries",
+      "label": "مواقع الوزارات",
+      "icon": "fa-building-columns"
+    },
+    {
+      "id": "legal",
+      "label": "مواقع قانونية",
+      "icon": "fa-scale-balanced"
+    },
+    {
+      "id": "apps",
+      "label": "تطبيقات حكومية",
+      "icon": "fa-mobile-screen-button"
+    },
+    {
+      "id": "lawyer-tools",
+      "label": "أدوات المحامي",
+      "icon": "fa-toolbox"
+    },
+    {
+      "id": "research",
+      "label": "بحث ومراجع",
+      "icon": "fa-book-open"
+    },
+    {
+      "id": "learning",
+      "label": "تعليم وتدريب",
+      "icon": "fa-graduation-cap"
+    },
+    {
+      "id": "ai",
+      "label": "الذكاء الاصطناعي",
+      "icon": "fa-brain"
+    }
   ],
   "services": [
     {
-      "id":"ur-portal",
-      "name":"بوابة أور للخدمات الحكومية",
-      "description":"البوابة الإلكترونية الموحدة للخدمات الحكومية العراقية؛ ابحث عن خدمات الوزارات والدوائر وقدّم الطلبات الإلكترونية المتاحة.",
-      "category":"official",
-      "icon":"fa-building-columns",
-      "url":"https://ur.gov.iq/",
-      "tags":["حكومة","خدمات إلكترونية","معاملات","وزارات"]
+      "id": "ur-portal",
+      "name": "بوابة أور للخدمات الحكومية",
+      "description": "البوابة الإلكترونية الموحدة للخدمات الحكومية العراقية؛ ابحث عن خدمات الوزارات والدوائر وقدّم الطلبات الإلكترونية المتاحة.",
+      "category": "official",
+      "icon": "fa-building-columns",
+      "url": "https://ur.gov.iq/",
+      "tags": [
+        "حكومة",
+        "خدمات إلكترونية",
+        "معاملات",
+        "وزارات"
+      ]
     },
     {
-      "id":"supreme-judicial-council",
-      "name":"مجلس القضاء الأعلى",
-      "description":"الموقع الرسمي لمجلس القضاء الأعلى، ويضم بوابات وخدمات قضائية ومعلومات المحاكم والخدمات العدلية الإلكترونية.",
-      "category":"legal",
-      "icon":"fa-scale-balanced",
-      "url":"https://www.sjc.iq/",
-      "tags":["قضاء","محاكم","خدمات قضائية","دليل المحامين"]
+      "id": "supreme-judicial-council",
+      "name": "مجلس القضاء الأعلى",
+      "description": "الموقع الرسمي لمجلس القضاء الأعلى، ويضم بوابات وخدمات قضائية ومعلومات المحاكم والخدمات العدلية الإلكترونية.",
+      "category": "legal",
+      "icon": "fa-scale-balanced",
+      "url": "https://www.sjc.iq/",
+      "tags": [
+        "قضاء",
+        "محاكم",
+        "خدمات قضائية",
+        "دليل المحامين"
+      ]
     },
     {
-      "id":"electronic-judiciary-portal",
-      "name":"بوابة القضاء العراقي الإلكترونية",
-      "description":"بوابة الخدمات القضائية الإلكترونية لحجز المواعيد وتقديم طلبات الحجج والمعاملات الشرعية، ومنها معاملات عقود الزواج، وفق الخدمات المتاحة في البوابة.",
-      "category":"legal",
-      "icon":"fa-file-signature",
-      "url":"https://e-court.sjc.iq/arguments",
-      "tags":["حجز الحجج","عقود الزواج","حجج شرعية","مواعيد","معاملات قضائية","مجلس القضاء الأعلى"]
+      "id": "electronic-judiciary-portal",
+      "name": "بوابة القضاء العراقي الإلكترونية",
+      "description": "بوابة الخدمات القضائية الإلكترونية لحجز المواعيد وتقديم طلبات الحجج والمعاملات الشرعية، ومنها معاملات عقود الزواج، وفق الخدمات المتاحة في البوابة.",
+      "category": "legal",
+      "icon": "fa-file-signature",
+      "url": "https://e-court.sjc.iq/arguments",
+      "tags": [
+        "حجز الحجج",
+        "عقود الزواج",
+        "حجج شرعية",
+        "مواعيد",
+        "معاملات قضائية",
+        "مجلس القضاء الأعلى"
+      ]
     },
     {
-      "id":"central-bank-iraq",
-      "name":"البنك المركزي العراقي",
-      "description":"الموقع الرسمي للبنك المركزي؛ للاطلاع على الأخبار والبيانات والتعليمات والتوعية المصرفية وحماية المستهلك المالي.",
-      "category":"official",
-      "icon":"fa-building-columns",
-      "url":"https://cbi.iq/",
-      "tags":["مصارف","تعليمات","حماية المستهلك","توعية مالية"]
+      "id": "central-bank-iraq",
+      "name": "البنك المركزي العراقي",
+      "description": "الموقع الرسمي للبنك المركزي؛ للاطلاع على الأخبار والبيانات والتعليمات والتوعية المصرفية وحماية المستهلك المالي.",
+      "category": "official",
+      "icon": "fa-building-columns",
+      "url": "https://cbi.iq/",
+      "tags": [
+        "مصارف",
+        "تعليمات",
+        "حماية المستهلك",
+        "توعية مالية"
+      ]
     },
     {
-      "id":"iraqi-gazette",
-      "name":"الوقائع العراقية",
-      "description":"الجريدة الرسمية لجمهورية العراق؛ لمتابعة أعداد الوقائع والقوانين والأنظمة والقرارات المنشورة رسمياً.",
-      "category":"legal",
-      "icon":"fa-book-open",
-      "url":"https://www.moj.gov.iq/iraqmag/",
-      "tags":["الجريدة الرسمية","قوانين","تشريعات","أنظمة","قرارات"]
+      "id": "iraqi-gazette",
+      "name": "الوقائع العراقية",
+      "description": "الجريدة الرسمية لجمهورية العراق؛ لمتابعة أعداد الوقائع والقوانين والأنظمة والقرارات المنشورة رسمياً.",
+      "category": "legal",
+      "icon": "fa-book-open",
+      "url": "https://www.moj.gov.iq/iraqmag/",
+      "tags": [
+        "الجريدة الرسمية",
+        "قوانين",
+        "تشريعات",
+        "أنظمة",
+        "قرارات"
+      ]
     },
     {
-      "id":"ministry-of-justice",
-      "name":"وزارة العدل العراقية",
-      "description":"الموقع الرسمي لوزارة العدل؛ لمتابعة أخبار الوزارة وإعلاناتها وخدماتها ودوائرها العدلية.",
-      "category":"ministries",
-      "icon":"fa-landmark",
-      "url":"https://www.moj.gov.iq/",
-      "tags":["وزارة العدل","دوائر عدلية","إعلانات","خدمات"]
+      "id": "ministry-of-justice",
+      "name": "وزارة العدل العراقية",
+      "description": "الموقع الرسمي لوزارة العدل؛ لمتابعة أخبار الوزارة وإعلاناتها وخدماتها ودوائرها العدلية.",
+      "category": "ministries",
+      "icon": "fa-landmark",
+      "url": "https://www.moj.gov.iq/",
+      "tags": [
+        "وزارة العدل",
+        "دوائر عدلية",
+        "إعلانات",
+        "خدمات"
+      ]
     },
     {
-      "id":"ministry-higher-education",
-      "name":"وزارة التعليم العالي والبحث العلمي",
-      "description":"الموقع الرسمي للوزارة؛ لمتابعة أخبار التعليم الجامعي والجامعات والضوابط والإعلانات والمنح.",
-      "category":"ministries",
-      "icon":"fa-graduation-cap",
-      "url":"https://www.mohesr.gov.iq/ar/home",
-      "tags":["جامعات","تعليم","منح","ضوابط","قبول"]
+      "id": "ministry-higher-education",
+      "name": "وزارة التعليم العالي والبحث العلمي",
+      "description": "الموقع الرسمي للوزارة؛ لمتابعة أخبار التعليم الجامعي والجامعات والضوابط والإعلانات والمنح.",
+      "category": "ministries",
+      "icon": "fa-graduation-cap",
+      "url": "https://www.mohesr.gov.iq/ar/home",
+      "tags": [
+        "جامعات",
+        "تعليم",
+        "منح",
+        "ضوابط",
+        "قبول"
+      ]
     },
     {
-      "id":"ayn-iraq",
-      "name":"عين العراق – تطبيق وزارة الداخلية",
-      "description":"التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات والخدمات الأمنية والمدنية. اختر متجر جهازك لتحميل التطبيق مباشرة.",
-      "category":"apps",
-      "icon":"fa-mobile-screen-button",
-      "url":"https://ur.gov.iq/index/show-eservice/51660/18/org",
-      "downloads":[
-        {"label":"تحميل للأندرويد","platform":"Android","url":"https://play.google.com/store/apps/details?id=com.moi.ayniq"},
-        {"label":"تحميل للآيفون","platform":"iOS","url":"https://apps.apple.com/iq/app/%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-ayniq/id6740897723"}
+      "id": "ayn-iraq",
+      "name": "عين العراق – تطبيق وزارة الداخلية",
+      "description": "التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات والخدمات الأمنية والمدنية. اختر متجر جهازك لتحميل التطبيق مباشرة.",
+      "category": "apps",
+      "icon": "fa-mobile-screen-button",
+      "url": "https://ur.gov.iq/index/show-eservice/51660/18/org",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.moi.ayniq"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/iq/app/%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-ayniq/id6740897723"
+        }
       ],
-      "tags":["وزارة الداخلية","طوارئ 911","بلاغات","غرامات مرورية","بطاقة وطنية","جواز","Android","iOS"]
+      "tags": [
+        "وزارة الداخلية",
+        "طوارئ 911",
+        "بلاغات",
+        "غرامات مرورية",
+        "بطاقة وطنية",
+        "جواز",
+        "Android",
+        "iOS"
+      ]
     },
     {
-      "id":"ration-card-app",
-      "name":"تطبيق البطاقة التموينية",
-      "description":"تطبيق حكومي لإدارة بيانات البطاقة التموينية والأسرة، والتدقيق الذاتي ومتابعة التحديثات ومواعيد تجهيز المواد وتقديم الشكاوى. روابط المتاجر أدناه.",
-      "category":"apps",
-      "icon":"fa-id-card",
-      "url":"https://ur.gov.iq/index/show-eservice/51393/1000/cat",
-      "downloads":[
-        {"label":"تحميل للأندرويد","platform":"Android","url":"https://play.google.com/store/apps/details?id=com.ht.iq"},
-        {"label":"تحميل للآيفون","platform":"iOS","url":"https://apps.apple.com/us/app/%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%86%D9%8A%D8%A9/id6447293797"}
+      "id": "ration-card-app",
+      "name": "تطبيق البطاقة التموينية",
+      "description": "تطبيق حكومي لإدارة بيانات البطاقة التموينية والأسرة، والتدقيق الذاتي ومتابعة التحديثات ومواعيد تجهيز المواد وتقديم الشكاوى. روابط المتاجر أدناه.",
+      "category": "apps",
+      "icon": "fa-id-card",
+      "url": "https://ur.gov.iq/index/show-eservice/51393/1000/cat",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.ht.iq"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/us/app/%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%86%D9%8A%D8%A9/id6447293797"
+        }
       ],
-      "tags":["البطاقة التموينية","وزارة التجارة","تحديث بيانات الأسرة","الحصة الغذائية","Android","iOS"]
+      "tags": [
+        "البطاقة التموينية",
+        "وزارة التجارة",
+        "تحديث بيانات الأسرة",
+        "الحصة الغذائية",
+        "Android",
+        "iOS"
+      ]
     },
     {
-      "id":"social-protection-mazallati",
-      "name":"منصة مظلتي – هيئة الحماية الاجتماعية",
-      "description":"منصة خدمات الحماية الاجتماعية للاستعلام عن بيانات المستفيدين ومتابعة خدمات الرعاية والتحديثات والطلبات المتاحة.",
-      "category":"official",
-      "icon":"fa-hand-holding-heart",
-      "url":"https://spa.gov.iq/umbrella/",
-      "tags":["الرعاية الاجتماعية","الحماية الاجتماعية","المستفيدون","البحث","تحديث البيانات"]
+      "id": "social-protection-mazallati",
+      "name": "منصة مظلتي – هيئة الحماية الاجتماعية",
+      "description": "منصة خدمات الحماية الاجتماعية للاستعلام عن بيانات المستفيدين ومتابعة خدمات الرعاية والتحديثات والطلبات المتاحة.",
+      "category": "official",
+      "icon": "fa-hand-holding-heart",
+      "url": "https://spa.gov.iq/umbrella/",
+      "tags": [
+        "الرعاية الاجتماعية",
+        "الحماية الاجتماعية",
+        "المستفيدون",
+        "البحث",
+        "تحديث البيانات"
+      ]
     },
     {
-      "id":"national-retirement-authority",
-      "name":"هيأة التقاعد الوطنية",
-      "description":"الموقع الرسمي للهيأة لمتابعة أخبارها وخدماتها، ومن بينها الاستعلام الإلكتروني عن المعاملات التقاعدية والخدمات المخصصة للمتقاعدين.",
-      "category":"official",
-      "icon":"fa-person-cane",
-      "url":"https://itd.mof.gov.iq/",
-      "tags":["التقاعد","المتقاعدون","المعاملات التقاعدية","وزارة المالية"]
+      "id": "national-retirement-authority",
+      "name": "هيأة التقاعد الوطنية",
+      "description": "الموقع الرسمي للهيأة لمتابعة أخبارها وخدماتها، ومن بينها الاستعلام الإلكتروني عن المعاملات التقاعدية والخدمات المخصصة للمتقاعدين.",
+      "category": "official",
+      "icon": "fa-person-cane",
+      "url": "https://itd.mof.gov.iq/",
+      "tags": [
+        "التقاعد",
+        "المتقاعدون",
+        "المعاملات التقاعدية",
+        "وزارة المالية"
+      ]
     },
     {
-      "id":"ministry-interior",
-      "name":"وزارة الداخلية",
-      "description":"الموقع الرسمي لوزارة الداخلية العراقية للأخبار والإعلانات والتعليمات والخدمات الأمنية والمدنية.",
-      "category":"ministries",
-      "icon":"fa-shield-halved",
-      "url":"https://moi.gov.iq/",
-      "tags":["الداخلية","الأمن","الجنسية","الجوازات"]
+      "id": "ministry-interior",
+      "name": "وزارة الداخلية",
+      "description": "الموقع الرسمي لوزارة الداخلية العراقية للأخبار والإعلانات والتعليمات والخدمات الأمنية والمدنية.",
+      "category": "ministries",
+      "icon": "fa-shield-halved",
+      "url": "https://moi.gov.iq/",
+      "tags": [
+        "الداخلية",
+        "الأمن",
+        "الجنسية",
+        "الجوازات"
+      ]
     },
     {
-      "id":"ministry-defense",
-      "name":"وزارة الدفاع",
-      "description":"الموقع الرسمي لوزارة الدفاع العراقية للأخبار والبيانات والإعلانات الرسمية.",
-      "category":"ministries",
-      "icon":"fa-shield",
-      "url":"https://www.mod.mil.iq/",
-      "tags":["الدفاع","القوات المسلحة","بيانات رسمية"]
+      "id": "ministry-defense",
+      "name": "وزارة الدفاع",
+      "description": "الموقع الرسمي لوزارة الدفاع العراقية للأخبار والبيانات والإعلانات الرسمية.",
+      "category": "ministries",
+      "icon": "fa-shield",
+      "url": "https://www.mod.mil.iq/",
+      "tags": [
+        "الدفاع",
+        "القوات المسلحة",
+        "بيانات رسمية"
+      ]
     },
     {
-      "id":"ministry-foreign-affairs",
-      "name":"وزارة الخارجية",
-      "description":"الموقع الرسمي لوزارة الخارجية؛ لمتابعة الشؤون الدبلوماسية والخدمات القنصلية والإعلانات.",
-      "category":"ministries",
-      "icon":"fa-globe",
-      "url":"https://mofa.gov.iq/",
-      "tags":["الخارجية","قنصلية","سفارات","جوازات"]
+      "id": "ministry-foreign-affairs",
+      "name": "وزارة الخارجية",
+      "description": "الموقع الرسمي لوزارة الخارجية؛ لمتابعة الشؤون الدبلوماسية والخدمات القنصلية والإعلانات.",
+      "category": "ministries",
+      "icon": "fa-globe",
+      "url": "https://mofa.gov.iq/",
+      "tags": [
+        "الخارجية",
+        "قنصلية",
+        "سفارات",
+        "جوازات"
+      ]
     },
     {
-      "id":"ministry-labor",
-      "name":"وزارة العمل والشؤون الاجتماعية",
-      "description":"الموقع الرسمي للوزارة لأخبار العمل والرعاية الاجتماعية والتدريب والحماية الاجتماعية.",
-      "category":"ministries",
-      "icon":"fa-people-group",
-      "url":"https://molsa.gov.iq/",
-      "tags":["العمل","الرعاية الاجتماعية","الضمان","التوظيف"]
+      "id": "ministry-labor",
+      "name": "وزارة العمل والشؤون الاجتماعية",
+      "description": "الموقع الرسمي للوزارة لأخبار العمل والرعاية الاجتماعية والتدريب والحماية الاجتماعية.",
+      "category": "ministries",
+      "icon": "fa-people-group",
+      "url": "https://molsa.gov.iq/",
+      "tags": [
+        "العمل",
+        "الرعاية الاجتماعية",
+        "الضمان",
+        "التوظيف"
+      ]
     },
     {
-      "id":"ministry-health",
-      "name":"وزارة الصحة",
-      "description":"الموقع الرسمي لوزارة الصحة العراقية للأخبار والتعليمات والإعلانات الصحية.",
-      "category":"ministries",
-      "icon":"fa-heart-pulse",
-      "url":"https://moh.gov.iq/",
-      "tags":["الصحة","المستشفيات","التعليمات الصحية"]
+      "id": "ministry-health",
+      "name": "وزارة الصحة",
+      "description": "الموقع الرسمي لوزارة الصحة العراقية للأخبار والتعليمات والإعلانات الصحية.",
+      "category": "ministries",
+      "icon": "fa-heart-pulse",
+      "url": "https://moh.gov.iq/",
+      "tags": [
+        "الصحة",
+        "المستشفيات",
+        "التعليمات الصحية"
+      ]
     },
     {
-      "id":"ministry-finance",
-      "name":"وزارة المالية",
-      "description":"الموقع الرسمي لوزارة المالية العراقية للأخبار والبيانات والتعليمات المالية والدوائر التابعة.",
-      "category":"ministries",
-      "icon":"fa-coins",
-      "url":"https://mof.gov.iq/",
-      "tags":["المالية","الضرائب","التقاعد","الموازنة"]
+      "id": "ministry-finance",
+      "name": "وزارة المالية",
+      "description": "الموقع الرسمي لوزارة المالية العراقية للأخبار والبيانات والتعليمات المالية والدوائر التابعة.",
+      "category": "ministries",
+      "icon": "fa-coins",
+      "url": "https://mof.gov.iq/",
+      "tags": [
+        "المالية",
+        "الضرائب",
+        "التقاعد",
+        "الموازنة"
+      ]
     },
     {
-      "id":"ministry-electricity",
-      "name":"وزارة الكهرباء",
-      "description":"الموقع الرسمي لوزارة الكهرباء للأخبار والتعليمات وخدمات قطاع الطاقة الكهربائية.",
-      "category":"ministries",
-      "icon":"fa-bolt",
-      "url":"https://www.moelc.gov.iq/",
-      "tags":["الكهرباء","الطاقة","التجهيز"]
+      "id": "ministry-electricity",
+      "name": "وزارة الكهرباء",
+      "description": "الموقع الرسمي لوزارة الكهرباء للأخبار والتعليمات وخدمات قطاع الطاقة الكهربائية.",
+      "category": "ministries",
+      "icon": "fa-bolt",
+      "url": "https://www.moelc.gov.iq/",
+      "tags": [
+        "الكهرباء",
+        "الطاقة",
+        "التجهيز"
+      ]
     },
     {
-      "id":"ministry-oil",
-      "name":"وزارة النفط",
-      "description":"الموقع الرسمي لوزارة النفط العراقية للأخبار والبيانات والقرارات المتعلقة بقطاع النفط والغاز.",
-      "category":"ministries",
-      "icon":"fa-oil-well",
-      "url":"https://www.oil.gov.iq/",
-      "tags":["النفط","الغاز","الطاقة"]
+      "id": "ministry-oil",
+      "name": "وزارة النفط",
+      "description": "الموقع الرسمي لوزارة النفط العراقية للأخبار والبيانات والقرارات المتعلقة بقطاع النفط والغاز.",
+      "category": "ministries",
+      "icon": "fa-oil-well",
+      "url": "https://www.oil.gov.iq/",
+      "tags": [
+        "النفط",
+        "الغاز",
+        "الطاقة"
+      ]
     },
     {
-      "id":"ministry-communications",
-      "name":"وزارة الاتصالات",
-      "description":"الموقع الرسمي لوزارة الاتصالات للأخبار والتعليمات ومشاريع الاتصالات والبريد.",
-      "category":"ministries",
-      "icon":"fa-tower-broadcast",
-      "url":"https://moc.gov.iq/",
-      "tags":["الاتصالات","الإنترنت","البريد"]
+      "id": "ministry-communications",
+      "name": "وزارة الاتصالات",
+      "description": "الموقع الرسمي لوزارة الاتصالات للأخبار والتعليمات ومشاريع الاتصالات والبريد.",
+      "category": "ministries",
+      "icon": "fa-tower-broadcast",
+      "url": "https://moc.gov.iq/",
+      "tags": [
+        "الاتصالات",
+        "الإنترنت",
+        "البريد"
+      ]
     },
     {
-      "id":"ministry-water-resources",
-      "name":"وزارة الموارد المائية",
-      "description":"الموقع الرسمي لوزارة الموارد المائية للأخبار والبيانات المتعلقة بالمياه والري والسدود.",
-      "category":"ministries",
-      "icon":"fa-water",
-      "url":"https://mowr.gov.iq/",
-      "tags":["المياه","الري","السدود"]
+      "id": "ministry-water-resources",
+      "name": "وزارة الموارد المائية",
+      "description": "الموقع الرسمي لوزارة الموارد المائية للأخبار والبيانات المتعلقة بالمياه والري والسدود.",
+      "category": "ministries",
+      "icon": "fa-water",
+      "url": "https://mowr.gov.iq/",
+      "tags": [
+        "المياه",
+        "الري",
+        "السدود"
+      ]
     },
     {
-      "id":"ministry-youth-sports",
-      "name":"وزارة الشباب والرياضة",
-      "description":"الموقع الرسمي لوزارة الشباب والرياضة للأخبار والأنشطة والبرامج الشبابية والرياضية.",
-      "category":"ministries",
-      "icon":"fa-futbol",
-      "url":"https://moys.gov.iq/ar",
-      "tags":["الشباب","الرياضة","الأنشطة"]
+      "id": "ministry-youth-sports",
+      "name": "وزارة الشباب والرياضة",
+      "description": "الموقع الرسمي لوزارة الشباب والرياضة للأخبار والأنشطة والبرامج الشبابية والرياضية.",
+      "category": "ministries",
+      "icon": "fa-futbol",
+      "url": "https://moys.gov.iq/ar",
+      "tags": [
+        "الشباب",
+        "الرياضة",
+        "الأنشطة"
+      ]
     },
     {
-      "id":"ministry-agriculture",
-      "name":"وزارة الزراعة",
-      "description":"الموقع الرسمي لوزارة الزراعة للأخبار والإرشادات والقرارات الزراعية.",
-      "category":"ministries",
-      "icon":"fa-wheat-awn",
-      "url":"https://www.zeraa.gov.iq/",
-      "tags":["الزراعة","الثروة الحيوانية","الإرشاد الزراعي"]
+      "id": "ministry-agriculture",
+      "name": "وزارة الزراعة",
+      "description": "الموقع الرسمي لوزارة الزراعة للأخبار والإرشادات والقرارات الزراعية.",
+      "category": "ministries",
+      "icon": "fa-wheat-awn",
+      "url": "https://www.zeraa.gov.iq/",
+      "tags": [
+        "الزراعة",
+        "الثروة الحيوانية",
+        "الإرشاد الزراعي"
+      ]
     },
     {
-      "id":"ministry-construction-housing",
-      "name":"وزارة الإعمار والإسكان والبلديات والأشغال العامة",
-      "description":"الموقع الرسمي للوزارة لمتابعة مشاريع الإعمار والإسكان والبلديات والأشغال العامة.",
-      "category":"ministries",
-      "icon":"fa-city",
-      "url":"https://www.moch.gov.iq/",
-      "tags":["الإعمار","الإسكان","البلديات","الطرق"]
+      "id": "ministry-construction-housing",
+      "name": "وزارة الإعمار والإسكان والبلديات والأشغال العامة",
+      "description": "الموقع الرسمي للوزارة لمتابعة مشاريع الإعمار والإسكان والبلديات والأشغال العامة.",
+      "category": "ministries",
+      "icon": "fa-city",
+      "url": "https://www.moch.gov.iq/",
+      "tags": [
+        "الإعمار",
+        "الإسكان",
+        "البلديات",
+        "الطرق"
+      ]
     },
     {
-      "id":"ministry-industry",
-      "name":"وزارة الصناعة والمعادن",
-      "description":"الموقع الرسمي لوزارة الصناعة والمعادن للأخبار والأنشطة والقرارات الصناعية.",
-      "category":"ministries",
-      "icon":"fa-industry",
-      "url":"https://industry.gov.iq/",
-      "tags":["الصناعة","المعادن","الشركات العامة"]
+      "id": "ministry-industry",
+      "name": "وزارة الصناعة والمعادن",
+      "description": "الموقع الرسمي لوزارة الصناعة والمعادن للأخبار والأنشطة والقرارات الصناعية.",
+      "category": "ministries",
+      "icon": "fa-industry",
+      "url": "https://industry.gov.iq/",
+      "tags": [
+        "الصناعة",
+        "المعادن",
+        "الشركات العامة"
+      ]
     },
     {
-      "id":"ministry-transport",
-      "name":"وزارة النقل",
-      "description":"الموقع الرسمي لوزارة النقل للأخبار والإعلانات ومؤسسات النقل التابعة لها.",
-      "category":"ministries",
-      "icon":"fa-truck",
-      "url":"https://www.motrans.gov.iq/",
-      "tags":["النقل","الطيران","السكك","الموانئ"]
+      "id": "ministry-transport",
+      "name": "وزارة النقل",
+      "description": "الموقع الرسمي لوزارة النقل للأخبار والإعلانات ومؤسسات النقل التابعة لها.",
+      "category": "ministries",
+      "icon": "fa-truck",
+      "url": "https://www.motrans.gov.iq/",
+      "tags": [
+        "النقل",
+        "الطيران",
+        "السكك",
+        "الموانئ"
+      ]
     },
     {
-      "id":"ministry-culture",
-      "name":"وزارة الثقافة والسياحة والآثار",
-      "description":"الموقع الرسمي للوزارة للأخبار والأنشطة الثقافية والسياحية والآثارية.",
-      "category":"ministries",
-      "icon":"fa-landmark",
-      "url":"https://mocul.gov.iq/",
-      "tags":["الثقافة","السياحة","الآثار"]
+      "id": "ministry-culture",
+      "name": "وزارة الثقافة والسياحة والآثار",
+      "description": "الموقع الرسمي للوزارة للأخبار والأنشطة الثقافية والسياحية والآثارية.",
+      "category": "ministries",
+      "icon": "fa-landmark",
+      "url": "https://mocul.gov.iq/",
+      "tags": [
+        "الثقافة",
+        "السياحة",
+        "الآثار"
+      ]
+    },
+    {
+      "id": "qaddam-admission-platform",
+      "name": "منصة قدّم للتقديم الجامعي",
+      "description": "منصة وزارة التعليم العالي للتقديم الإلكتروني إلى الجامعات والكليات الحكومية والأهلية، واستعراض خيارات القبول ومتابعة الطلبات وفق قنوات وضوابط التقديم المعلنة.",
+      "category": "learning",
+      "icon": "fa-graduation-cap",
+      "url": "https://pe-gate.mohesr.gov.iq/",
+      "tags": [
+        "قدّم",
+        "التقديم الجامعي",
+        "القبول المركزي",
+        "الجامعات",
+        "وزارة التعليم العالي"
+      ]
+    },
+    {
+      "id": "hepiq-app",
+      "name": "تطبيق HEPIQ – منصة التعليم العالي",
+      "description": "تطبيق مرتبط بمنظومة التعليم العالي العراقية لإدارة الخدمات والبيانات الجامعية للطلبة والتدريسيين. تأكد من تعليمات جامعتك وآلية التفعيل قبل استخدام الخدمات أو دفع أي رسوم.",
+      "category": "apps",
+      "icon": "fa-mobile-screen-button",
+      "url": "https://www.mohesr.gov.iq/ar/all_gates",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=iq.gov.mohesr.ums"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/iq/app/hepiq/id6737806530"
+        }
+      ],
+      "tags": [
+        "HEPIQ",
+        "التعليم العالي",
+        "الجامعات",
+        "الطلبة",
+        "Android",
+        "iOS"
+      ]
+    },
+    {
+      "id": "company-registration-single-window",
+      "name": "التسجيل الإلكتروني للشركات – النافذة الواحدة",
+      "description": "خدمة وزارة التجارة لتأسيس الشركات إلكترونياً؛ تشمل حجز الاسم التجاري والتقديم لدائرة تسجيل الشركات والحصول على أرقام تعريف مرتبطة بالضرائب والضمان ومتابعة ملف التأسيس.",
+      "category": "official",
+      "icon": "fa-file-signature",
+      "url": "https://ur.gov.iq/index/show-eservice/20111/19/org",
+      "tags": [
+        "تسجيل الشركات",
+        "وزارة التجارة",
+        "حجز الاسم التجاري",
+        "تأسيس شركة",
+        "النافذة الواحدة"
+      ]
+    },
+    {
+      "id": "iraqi-post-website",
+      "name": "البريد العراقي",
+      "description": "الموقع الرسمي للشركة العامة للبريد والتوفير؛ للاستعلامات الإلكترونية وحجز الصناديق البريدية وحاسبة الأسعار والخدمات البريدية.",
+      "category": "official",
+      "icon": "fa-envelope",
+      "url": "https://post.iq/",
+      "tags": [
+        "البريد",
+        "الطرود",
+        "الصناديق البريدية",
+        "الشحن",
+        "الخدمات البريدية"
+      ]
+    },
+    {
+      "id": "iraqi-post-app",
+      "name": "تطبيق بريد العراق",
+      "description": "التطبيق الرسمي للشركة العامة للبريد والتوفير لتتبع الشحنات والطرود والتعرف على أقرب مكتب بريدي والاستفادة من الخدمات البريدية المتاحة. رابط Android متاح حالياً.",
+      "category": "apps",
+      "icon": "fa-mobile-screen-button",
+      "url": "https://post.iq/",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.iraqpost.app"
+        }
+      ],
+      "tags": [
+        "بريد العراق",
+        "تتبع الشحنات",
+        "الطرود",
+        "مكاتب البريد",
+        "Android"
+      ]
+    },
+    {
+      "id": "citizen-voice-pmo",
+      "name": "صوت المواطن – مكتب رئيس الوزراء",
+      "description": "المنصة الوطنية لتقديم الشكاوى والبلاغات عن مشكلات الخدمات الحكومية مثل الكهرباء والماء والطرق والصحة والتعليم والأمن، مع إحالة الشكوى للجهة المعنية ومتابعة معالجتها.",
+      "category": "official",
+      "icon": "fa-bullhorn",
+      "url": "https://ca.pmo.gov.iq/",
+      "tags": [
+        "الشكاوى",
+        "مكتب رئيس الوزراء",
+        "الكهرباء",
+        "الماء",
+        "الطرق",
+        "الصحة",
+        "التعليم"
+      ]
+    },
+    {
+      "id": "hajj-umrah-authority",
+      "name": "الهيئة العليا للحج والعمرة",
+      "description": "الموقع الرسمي للهيئة لمتابعة أخبار الحج والعمرة والتعليمات والإرشادات وإعلانات القرعة وأسماء شركات العمرة المعتمدة.",
+      "category": "official",
+      "icon": "fa-kaaba",
+      "url": "https://hajj.gov.iq/",
+      "tags": [
+        "الحج",
+        "العمرة",
+        "قرعة الحج",
+        "الحجاج",
+        "شركات العمرة"
+      ]
+    },
+    {
+      "id": "ministry-migration-displacement",
+      "name": "وزارة الهجرة والمهجرين",
+      "description": "الموقع الرسمي للوزارة، ويضم خدمات للعائدين والنازحين والعراقيين المقيمين في الخارج، ومنها الاستعلامات والحجز الإلكتروني وإصدار وثائق تأييد العودة أو النزوح وشكاوى الفئات المشمولة.",
+      "category": "ministries",
+      "icon": "fa-people-arrows-left-right",
+      "url": "https://momd.gov.iq/pages/ur.html",
+      "tags": [
+        "الهجرة",
+        "النازحون",
+        "العائدون",
+        "تأييد العودة",
+        "تأييد النزوح",
+        "العراقيون في الخارج"
+      ]
+    },
+    {
+      "id": "ministry-trade",
+      "name": "وزارة التجارة",
+      "description": "الموقع الرسمي لوزارة التجارة العراقية لمتابعة الأخبار والإعلانات والقرارات والخدمات المرتبطة بالتجارة والتموين وتسجيل الشركات.",
+      "category": "ministries",
+      "icon": "fa-store",
+      "url": "https://www.mot.gov.iq/",
+      "tags": [
+        "التجارة",
+        "البطاقة التموينية",
+        "تسجيل الشركات",
+        "التاجر الإلكتروني"
+      ]
     }
   ]
 }
