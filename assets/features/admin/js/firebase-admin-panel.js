@@ -1462,7 +1462,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       body:JSON.stringify({fileId,ownerUid,fileUrl})
     });
     const result=await response.json().catch(()=>({}));
-    if(!response.ok||result.deleted!==true)throw new Error(result.error||'تعذر حذف الصورة من ImageKit.');
+    if(!response.ok||result.deleted!==true||result.verified!==true)throw new Error(result.error||'لم يتم تأكيد اختفاء الصورة من ImageKit؛ لم تُسجّل عملية الحذف كناجحة.');
     return result;
   }
 
