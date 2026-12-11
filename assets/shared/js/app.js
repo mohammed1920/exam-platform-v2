@@ -1291,6 +1291,9 @@ class ExamApp {
         this.currentBook = null;
         this.currentChapter = null;
         this.navigateTo('home', {}, false);
+      } else if (view === 'services') {
+        this.navigateTo('services', {}, false);
+        window.mizanServices?.restoreHistoryState?.(state);
       } else if (view === 'mizan-pulpit') {
         this.navigateTo('mizan-pulpit', {}, false);
         if (typeof window.loadMizanPulpit === 'function') {
