@@ -1628,10 +1628,13 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     try{
       const db=window.publicAuth.firestore;
       const imageFileId=String(profile.logoFileId||'').trim(),imageUrl=String(profile.logoUrl||'').trim();
-      const ownerUid=String(profile.applicantUid||profile.uid||'').trim();
       const applicationId=String(profile.applicationId||profile.id);
-      const pendingEdits=await db.collection('lawyerEditRequests').where('profileId','==',profile.id).where('status','==','pending').get();
+      const applicationSnap=await db.collection('lawyerApplications').doc(applicationId).get();
+      const applicationData=applicationSnap.exists?applicationSnap.data()||{}:{};
+      const ownerUid=String(profile.applicantUid||profile.uid||applicationData.applicantUid||'').trim();
+      const pendingEdits=await db.collection('lawyerEditRequests').where('profileId','==',profile.id).get();
       const imageReferencedByPendingEdit=pendingEdits.docs.some(doc=>{
+        if(String(doc.data()?.status||'').toLowerCase()!=='pending')return false;
         const data=doc.data()?.data||{};
         return (imageFileId&&String(data.logoFileId||'')===imageFileId)||(imageUrl&&String(data.logoUrl||'')===imageUrl);
       });
