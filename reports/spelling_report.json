@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 20:39:14",
+  "generated_at": "2026-12-11 07:41:12",
   "items": [
     {
       "question_id": 935,
@@ -300,6 +300,66 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_5210f14914184a1c24d9"
+    },
+    {
+      "question_id": 955,
+      "field": "option_2",
+      "flagged_word": "الحياري",
+      "original": "الرهن التأميني و الحياري",
+      "corrected": "الرهن التأميني و الحيازي",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_47252fa29ffa7f0388fc"
+    },
+    {
+      "question_id": 956,
+      "field": "question",
+      "flagged_word": "غ لة",
+      "original": "الشخص الذي يلتزم باجراء المقاصة بين غ لة المرهون والدين المضمون هو",
+      "corrected": "الشخص الذي يلتزم باجراء المقاصة بين غلة المرهون والدين المضمون هو",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_9cbfb3f6922d7551309f"
+    },
+    {
+      "question_id": 957,
+      "field": "question",
+      "flagged_word": "ألنه",
+      "original": "خالف المشرع العراقي القواعد العامة في المقاصة التي تجرى بين غلة المرهون والدين:المضمون ألنه",
+      "corrected": "خالف المشرع العراقي القواعد العامة في المقاصة التي تجرى بين غلة المرهون والدين:المضمون لأنه",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_abdac198fab32f9b2658"
+    },
+    {
+      "question_id": 957,
+      "field": "option_0",
+      "flagged_word": "مستحقي",
+      "original": "اشترط ان يكون كل من الدينين مستحقي",
+      "corrected": "اشترط ان يكون كل من الدينين مستحقين",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_abdac198fab32f9b2658"
+    },
+    {
+      "question_id": 957,
+      "field": "option_1",
+      "flagged_word": "األداء",
+      "original": "األداء",
+      "corrected": "الأداء",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_abdac198fab32f9b2658"
+    },
+    {
+      "question_id": 959,
+      "field": "option_0",
+      "flagged_word": "الدينا",
+      "original": "حصول الدينا",
+      "corrected": "حصول الدين",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_2d7752dbcd15e40dc0e2"
     }
   ],
   "reports": {
