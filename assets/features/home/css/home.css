@@ -155,7 +155,11 @@ main.container{
 .home-group--study{margin-top:0}
 .home-section-heading--group{margin-top:0}
 .home-category-grid--study .home-category-card{min-height:var(--mizan-home-study-card-height)}
-.home-category-grid--legal .home-category-card{min-height:var(--mizan-home-service-card-height)}
+.home-category-grid--legal .home-category-card{
+  min-height:var(--mizan-home-service-card-height);
+  padding:var(--mizan-space-3) var(--mizan-space-4);
+}
+.home-category-grid--legal .home-category-card small{min-height:0}
 .home-category-grid--tools{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-category-grid--tools .home-category-card{
   display:grid;
