@@ -816,51 +816,11 @@ footer{
     flex-basis:35px;
   }
 }
-/* Home section identities are owned by mizan-colors.css. */
+/* Home cards share one image-free surface from the central theme. */
 .home-category-card[data-home-action]{
-  background-color:var(--mizan-card);
-  background-image:var(--mizan-home-card-overlay),var(--card-artwork),var(--card-gradient);
-  background-size:cover,cover,cover;
-  background-position:center,left center,center;
-  background-repeat:no-repeat;
+  background:var(--mizan-card);
   border-color:var(--mizan-home-card-border);
   color:var(--mizan-home-card-fg);
-}
-.home-category-card[data-home-action="books"]{
-  --card-artwork:var(--mizan-home-card-books-image);
-  --card-gradient:var(--mizan-home-card-books-bg);
-}
-.home-category-card[data-home-action="petitions"]{
-  --card-artwork:var(--mizan-home-card-petitions-image);
-  --card-gradient:var(--mizan-home-card-petitions-bg);
-}
-.home-category-card[data-home-action="lawyers"]{
-  --card-artwork:var(--mizan-home-card-lawyers-image);
-  --card-gradient:var(--mizan-home-card-lawyers-bg);
-}
-.home-category-card[data-home-action="mizan-pulpit"]{
-  --card-artwork:var(--mizan-home-card-pulpit-image);
-  --card-gradient:var(--mizan-home-card-pulpit-bg);
-}
-.home-category-card[data-home-action="random"]{
-  --card-artwork:var(--mizan-home-card-random-image);
-  --card-gradient:var(--mizan-home-card-random-bg);
-}
-.home-category-card[data-home-action="judicial"]{
-  --card-artwork:var(--mizan-home-card-judicial-image);
-  --card-gradient:var(--mizan-home-card-judicial-bg);
-}
-.home-category-card[data-home-action="laws"]{
-  --card-artwork:var(--mizan-home-card-laws-image);
-  --card-gradient:var(--mizan-home-card-laws-bg);
-}
-.home-category-card[data-home-action="procedures"]{
-  --card-artwork:var(--mizan-home-card-procedures-image);
-  --card-gradient:var(--mizan-home-card-procedures-bg);
-}
-.home-category-card[data-home-action="documents"]{
-  --card-artwork:var(--mizan-home-card-documents-image);
-  --card-gradient:var(--mizan-home-card-documents-bg);
 }
 .home-category-card[data-home-action]:focus-visible{
   outline:var(--mizan-focus-ring-width) solid var(--mizan-focus-ring);
