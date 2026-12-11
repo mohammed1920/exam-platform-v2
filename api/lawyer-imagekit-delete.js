@@ -48,6 +48,58 @@ async function verifyAdmin(uid, token) {
   return fields.role?.stringValue === 'admin' && fields.enabled?.booleanValue !== false;
 }
 
+async function listFirestoreCollection(name, token) {
+  const rows = [];
+  let pageToken = '';
+  do {
+    const url = new URL('https://firestore.googleapis.com/v1/projects/' + PROJECT_ID
+      + '/databases/(default)/documents/' + name);
+    url.searchParams.set('pageSize', '1000');
+    url.searchParams.set('key', FIREBASE_API_KEY);
+    if (pageToken) url.searchParams.set('pageToken', pageToken);
+    const response = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
+    if (!response.ok) throw new Error('Unable to verify active lawyer image references.');
+    const body = await response.json();
+    rows.push(...(body.documents || []));
+    pageToken = body.nextPageToken || '';
+    if (rows.length > 20000) throw new Error('Image reference check exceeded its safety limit.');
+  } while (pageToken);
+  return rows;
+}
+
+function fieldString(fields, key) { return String(fields?.[key]?.stringValue || '').trim(); }
+function sameImageUrl(left, right) {
+  if (!left || !right) return false;
+  try {
+    const a = new URL(left), b = new URL(right);
+    return a.origin === b.origin && a.pathname === b.pathname;
+  } catch (_) { return left === right; }
+}
+
+async function hasActiveImageReference(fileId, imageUrl, token) {
+  const [profiles, applications, edits] = await Promise.all([
+    listFirestoreCollection('lawyerProfiles', token),
+    listFirestoreCollection('lawyerApplications', token),
+    listFirestoreCollection('lawyerEditRequests', token)
+  ]);
+  const matches = fields => {
+    const id = fieldString(fields, 'logoFileId');
+    const url = fieldString(fields, 'logoUrl');
+    return Boolean((fileId && id === fileId) || (imageUrl && sameImageUrl(url, imageUrl)));
+  };
+  if (profiles.some(doc => matches(doc.fields || {}))) return true;
+  if (applications.some(doc => {
+    const fields = doc.fields || {};
+    const status = fieldString(fields, 'status').toLowerCase();
+    return !['rejected', 'deleted'].includes(status) && matches(fields);
+  })) return true;
+  return edits.some(doc => {
+    const fields = doc.fields || {};
+    if (fieldString(fields, 'status').toLowerCase() !== 'pending') return false;
+    return matches(fields.data?.mapValue?.fields || {});
+  });
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -115,6 +167,10 @@ module.exports = async function handler(req, res) {
     const expectedPrefix = '/lawyers/' + ownerUid + '/';
     if (!fileId || typeof fileRecord?.filePath !== 'string' || !fileRecord.filePath.startsWith(expectedPrefix)) {
       return res.status(403).json({ error: 'Image does not belong to the specified lawyer folder.' });
+    }
+
+    if (isAdmin && await hasActiveImageReference(fileId, fileRecord.url || fileUrl, token)) {
+      return res.status(409).json({ error: 'لا يمكن حذف الصورة لأنها ما زالت مرتبطة بملف محامٍ أو طلب تعديل نشط.' });
     }
 
     const deleteUrl = 'https://api.imagekit.io/v1/files/' + encodeURIComponent(fileId);
