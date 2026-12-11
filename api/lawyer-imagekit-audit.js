@@ -40,6 +40,16 @@ async function verifyAdmin(uid, token) {
 }
 
 function readString(fields, key) { return String(fields?.[key]?.stringValue || '').trim(); }
+function normalizeImageUrl(value) {
+  if (!value) return '';
+  try {
+    const url = new URL(String(value));
+    if (!['https:', 'http:'].includes(url.protocol)) return '';
+    return url.origin + url.pathname;
+  } catch (_) {
+    return String(value).trim();
+  }
+}
 
 async function listFirestoreCollection(name, token) {
   const rows = [];
@@ -108,7 +118,7 @@ module.exports = async function handler(req, res) {
       const id = readString(fields, 'logoFileId');
       const url = readString(fields, 'logoUrl');
       if (id) referencedIds.add(id);
-      if (url) referencedUrls.add(url);
+      if (url) referencedUrls.add(normalizeImageUrl(url));
     };
     for (const doc of profiles) {
       const fields = doc.fields || {};
@@ -141,7 +151,7 @@ module.exports = async function handler(req, res) {
       for (const file of files) {
         if (!file?.fileId || typeof file.filePath !== 'string'
           || !file.filePath.startsWith(folder + '/') || typeof file.url !== 'string') continue;
-        if (!referencedIds.has(String(file.fileId)) && !referencedUrls.has(file.url)) {
+        if (!referencedIds.has(String(file.fileId)) && !referencedUrls.has(normalizeImageUrl(file.url))) {
           candidates.push({
             fileId: String(file.fileId),
             ownerUid,
