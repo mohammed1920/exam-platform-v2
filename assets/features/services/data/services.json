@@ -667,6 +667,38 @@
         "iOS"
       ],
       "logo": "https://play-lh.googleusercontent.com/4pKhgz8nS_J7cPuYW68Ef3WhD_HHO7XkWrb4FgIRsP5ipNPI5wNVWLALEsoWfP-2CXhcg0Dp2UsZ-D2PloD5=w240-h480"
+    },
+    {
+      "id": "mawareeth-app",
+      "name": "تطبيق المواريث",
+      "description": "أداة إلكترونية لحساب مسائل الميراث وتنظيم أنصبة الورثة وفق المذهبين الجعفري والحنفي المعمول بهما في العراق، مع بيان المستحقين وأسباب الحجب والحصص، وإمكانية حفظ النتائج وطباعتها ومشاركتها. أداة حسابية مساعدة وليست حكماً قضائياً أو وثيقة رسمية.",
+      "category": "apps",
+      "icon": "fa-scale-balanced",
+      "logo": "https://play-lh.googleusercontent.com/cNy1JO4DKxX3g3sGGpq-zuML4datRtiQEm-NuBv7etmJIvrny144EgF6Kc5PBzSnJMGQ7vQ875Koj-Id7WbhaA=w240-h480",
+      "url": "https://play.google.com/store/apps/details?id=com.arsd.is_inher",
+      "downloads": [
+        {
+          "label": "تحميل للأندرويد",
+          "platform": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.arsd.is_inher"
+        },
+        {
+          "label": "تحميل للآيفون",
+          "platform": "iOS",
+          "url": "https://apps.apple.com/app/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D9%8A%D8%AB/id6796505144"
+        }
+      ],
+      "tags": [
+        "المواريث",
+        "الميراث",
+        "التركة",
+        "الورثة",
+        "الفرائض",
+        "المذهب الجعفري",
+        "المذهب الحنفي",
+        "Android",
+        "iOS"
+      ]
     }
   ]
 }
