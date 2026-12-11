@@ -363,7 +363,6 @@ main.container{
   .home-category-grid--study [data-home-action="judicial"] strong{
     white-space:nowrap;
     font-size:var(--mizan-font-size-2xs);
-    letter-spacing:-.25px;
   }
   .home-feature-strip{
     grid-template-columns:repeat(2,minmax(0,1fr));
