@@ -75,11 +75,15 @@
     {
       "id":"ayn-iraq",
       "name":"عين العراق – تطبيق وزارة الداخلية",
-      "description":"التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات وبعض الخدمات المدنية والمرورية، ومنها الاستعلام عن الغرامات. صفحة أور الرسمية توضّح التطبيق وروابط الوصول إليه على Android وiOS.",
+      "description":"التطبيق الرسمي لوزارة الداخلية لخدمات الطوارئ والبلاغات والخدمات الأمنية والمدنية. اختر متجر جهازك لتحميل التطبيق مباشرة.",
       "category":"apps",
       "icon":"fa-mobile-screen-button",
       "url":"https://ur.gov.iq/index/show-eservice/51660/18/org",
-      "tags":["وزارة الداخلية","طوارئ 911","بلاغات","غرامات مرورية","بطاقة وطنية","جواز"]
+      "downloads":[
+        {"label":"تحميل للأندرويد","platform":"Android","icon":"fa-brands fa-google-play","url":"https://play.google.com/store/apps/details?id=com.moi.ayniq"},
+        {"label":"تحميل للآيفون","platform":"iOS","icon":"fa-brands fa-apple","url":"https://apps.apple.com/iq/app/%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-ayniq/id6740897723"}
+      ],
+      "tags":["وزارة الداخلية","طوارئ 911","بلاغات","غرامات مرورية","بطاقة وطنية","جواز","Android","iOS"]
     }
   ]
 }
