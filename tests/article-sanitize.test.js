@@ -27,9 +27,9 @@ const payloads = [
 test('production sanitizer neutralizes malformed XSS payloads', () => {
   for (const payload of payloads) {
     const output = sanitize(payload);
-    assert.doesNotMatch(output, /\son[a-z]+\s*=/i, payload);
-    assert.doesNotMatch(output, /javascript\s*:/i, payload);
-    assert.doesNotMatch(output, /<(?:img|svg|script|iframe|style|math|a)\b/i, payload);
+    assert.doesNotMatch(output, /\\son[a-z]+\\s*=/i, payload);
+    assert.doesNotMatch(output, /javascript\\s*:/i, payload);
+    assert.doesNotMatch(output, /<(?:img|svg|script|iframe|style|math|a)\\b/i, payload);
   }
 });
 
@@ -47,19 +47,19 @@ test('approved styles survive and other style values are removed', () => {
 });
 
 test('plain text is escaped and newlines become br elements', () => {
-  assert.equal(sanitize('literal <angle> & text\nnext'), 'literal &lt;angle&gt; &amp; text<br>next');
+  assert.equal(sanitize('literal <angle> & text\\nnext'), 'literal &lt;angle&gt; &amp; text<br>next');
 });
 
 test('encoded HTML entities stay inert', () => {
   const output = sanitize('&#x3C;script&#x3E;alert(1)&#x3C;/script&#x3E;');
-  assert.doesNotMatch(output, /<script\b/i);
+  assert.doesNotMatch(output, /<script\\b/i);
 });
 
 test('full article page template with hostile content has no active attributes or URLs', () => {
   const clean = sanitize('<img src=x onerror=alert(1)<p onclick=alert(2)>safe</p><svg onload=alert(3)');
   const html = '<!doctype html><html><head><script src="/assets/shared/js/article-share.js" defer></script><link rel="stylesheet" href="/assets/features/forum/css/article-page.css"></head><body><div class="content">' + clean + '</div></body></html>';
-  assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
-  assert.doesNotMatch(html, /javascript\s*:/i);
-  assert.doesNotMatch(html, /<(?:img|svg|iframe|style|math)\b/i);
-  assert.match(html, /<script src="\/assets\/shared\/js\/article-share\.js"/);
+  assert.doesNotMatch(html, /\\son[a-z]+\\s*=/i);
+  assert.doesNotMatch(html, /javascript\\s*:/i);
+  assert.doesNotMatch(html, /<(?:img|svg|iframe|style|math)\\b/i);
+  assert.match(html, /<script src="\\/assets\\/shared\\/js\\/article-share\\.js"/);
 });

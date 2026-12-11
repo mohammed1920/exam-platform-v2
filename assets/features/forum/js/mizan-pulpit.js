@@ -558,14 +558,14 @@
       if (editId) {
         const ref = db.collection(COLLECTION).doc(editId), current = await ref.get();
         if (!current.exists || current.data()?.authorUid !== user.uid) throw new Error('not-owner');
-        const wasPublished = current.data()?.status === 'published';
-        await ref.update({...editable, ...(wasPublished ? { status: 'pending' } : {}), updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+        const previousStatus = current.data()?.status;
+        await ref.update({...editable, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
         articleHtmlCache.delete(editId);
         articleRequests.delete(editId);
         publishedArticlesCache = null;
         delete form.dataset.editArticleId;
         closeMizanModal(document.getElementById('mizan-submit-modal'));
-        window.app?.showHomeNotice?.('تم تحديث المشاركة', current.data()?.status === 'published' ? 'تم حفظ التعديلات وإعادتها إلى المراجعة. لن يظهر المقال للعامة حتى تعتمده الإدارة مجدداً.' : 'تم حفظ التعديلات مع الاحتفاظ بحالة المشاركة الحالية.');
+        window.app?.showHomeNotice?.('تم تحديث المشاركة', previousStatus === 'published' ? 'تم حفظ التعديلات. ستتم مراجعتها قبل إعادة نشر المقال، وقد لا يظهر للعامة أثناء المراجعة.' : 'تم حفظ التعديلات مع الاحتفاظ بحالة المشاركة الحالية.');
         await loadMyArticles();
         await loadPublished();
       } else {
