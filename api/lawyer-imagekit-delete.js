@@ -60,9 +60,11 @@ module.exports = async function handler(req, res) {
     const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
     const user = await verifyFirebaseToken(token);
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const fileId = String(body.fileId || '').trim();
+    let fileId = String(body.fileId || '').trim();
+    const fileUrl = String(body.fileUrl || '').trim();
     const ownerUid = String(body.ownerUid || '').trim();
-    if (!fileId || !ownerUid || fileId.length > 180 || ownerUid.length > 128) {
+    if ((!fileId && !fileUrl) || fileId.length > 180 || fileUrl.length > 2048
+      || !/^[A-Za-z0-9_-]{1,128}$/.test(ownerUid)) {
       return res.status(400).json({ error: 'Invalid image reference.' });
     }
 
@@ -78,17 +80,45 @@ module.exports = async function handler(req, res) {
 
     const credentials = Buffer.from(privateKey + ':').toString('base64');
     const headers = { Authorization: 'Basic ' + credentials, Accept: 'application/json' };
-    const fileUrl = 'https://api.imagekit.io/v1/files/' + encodeURIComponent(fileId);
-    const lookup = await fetch(fileUrl, { headers });
-    if (lookup.status === 404) return res.status(200).json({ deleted: true, alreadyMissing: true });
-    if (!lookup.ok) throw new Error('Unable to inspect ImageKit file.');
-    const file = await lookup.json();
+    let fileRecord = null;
+    if (fileId) {
+      const lookupUrl = 'https://api.imagekit.io/v1/files/' + encodeURIComponent(fileId);
+      const lookup = await fetch(lookupUrl, { headers });
+      if (lookup.status === 404) return res.status(200).json({ deleted: true, alreadyMissing: true });
+      if (!lookup.ok) throw new Error('Unable to inspect ImageKit file.');
+      fileRecord = await lookup.json();
+    } else {
+      const endpoint = new URL(process.env.IMAGEKIT_URL_ENDPOINT);
+      const suppliedUrl = new URL(fileUrl);
+      if (suppliedUrl.origin !== endpoint.origin || !suppliedUrl.pathname.startsWith(endpoint.pathname.replace(/\\/$/, '') + '/')) {
+        return res.status(403).json({ error: 'Image URL does not belong to this ImageKit endpoint.' });
+      }
+      const folder = '/lawyers/' + ownerUid;
+      let match = null;
+      for (let skip = 0; skip < 10000; skip += 1000) {
+        const listUrl = new URL('https://api.imagekit.io/v1/files');
+        listUrl.searchParams.set('path', folder);
+        listUrl.searchParams.set('limit', '1000');
+        listUrl.searchParams.set('skip', String(skip));
+        const listing = await fetch(listUrl, { headers });
+        if (!listing.ok) throw new Error('Unable to resolve the legacy ImageKit image.');
+        const page = await listing.json();
+        if (!Array.isArray(page)) throw new Error('Unexpected ImageKit file listing.');
+        match = page.find(item => item.url === fileUrl && typeof item.filePath === 'string'
+          && item.filePath.startsWith(folder + '/')) || match;
+        if (match || page.length < 1000) break;
+      }
+      if (!match) return res.status(200).json({ deleted: true, alreadyMissing: true, unresolvedLegacyImage: true });
+      fileRecord = match;
+      fileId = String(match.fileId || '');
+    }
     const expectedPrefix = '/lawyers/' + ownerUid + '/';
-    if (typeof file.filePath !== 'string' || !file.filePath.startsWith(expectedPrefix)) {
+    if (!fileId || typeof fileRecord?.filePath !== 'string' || !fileRecord.filePath.startsWith(expectedPrefix)) {
       return res.status(403).json({ error: 'Image does not belong to the specified lawyer folder.' });
     }
 
-    const deletion = await fetch(fileUrl, { method: 'DELETE', headers });
+    const deleteUrl = 'https://api.imagekit.io/v1/files/' + encodeURIComponent(fileId);
+    const deletion = await fetch(deleteUrl, { method: 'DELETE', headers });
     if (deletion.status === 404) return res.status(200).json({ deleted: true, alreadyMissing: true });
     if (!deletion.ok) throw new Error('ImageKit could not delete the image.');
     return res.status(200).json({ deleted: true });
