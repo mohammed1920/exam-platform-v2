@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 07:45:04",
+  "generated_at": "2026-12-11 08:51:00",
   "items": [
     {
       "question_id": 935,
@@ -400,6 +400,96 @@
       "book_id": "law__ofreal_rights",
       "chapter": 10,
       "question_uid": "q_f17a79845ddc626bded9"
+    },
+    {
+      "question_id": 971,
+      "field": "option_0",
+      "flagged_word": "األكثر",
+      "original": "تخصص احداها األكثر قيمة",
+      "corrected": "تخصص احداها الأكثر قيمة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_784010e2e9cd17ab95f2"
+    },
+    {
+      "question_id": 971,
+      "field": "option_1",
+      "flagged_word": "األقل",
+      "original": "تخصص احداها األقل قيمة",
+      "corrected": "تخصص احداها الأقل قيمة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_784010e2e9cd17ab95f2"
+    },
+    {
+      "question_id": 971,
+      "field": "option_2",
+      "flagged_word": "األقل",
+      "original": "تخصص احداها األقل او األكثر قيمة",
+      "corrected": "تخصص احداها الأقل او األكثر قيمة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_784010e2e9cd17ab95f2"
+    },
+    {
+      "question_id": 971,
+      "field": "option_2",
+      "flagged_word": "األكثر",
+      "original": "تخصص احداها األقل او األكثر قيمة",
+      "corrected": "تخصص احداها األقل او الأكثر قيمة",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_784010e2e9cd17ab95f2"
+    },
+    {
+      "question_id": 972,
+      "field": "question",
+      "flagged_word": "رهنا",
+      "original": "يترتب على عدم توافر تخصيص الرهن أو عدم دقة البيانات الواجب ذكرها في رهن المنقول المادي رهنا حيازيا",
+      "corrected": "يترتب على عدم توافر تخصيص الرهن أو عدم دقة البيانات الواجب ذكرها في رهن المنقول المادي رهناً حيازيا",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_cc73d3bc74d33c34c195"
+    },
+    {
+      "question_id": 972,
+      "field": "question",
+      "flagged_word": "حيازيا",
+      "original": "يترتب على عدم توافر تخصيص الرهن أو عدم دقة البيانات الواجب ذكرها في رهن المنقول المادي رهنا حيازيا",
+      "corrected": "يترتب على عدم توافر تخصيص الرهن أو عدم دقة البيانات الواجب ذكرها في رهن المنقول المادي رهنا حيازياً",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_cc73d3bc74d33c34c195"
+    },
+    {
+      "question_id": 972,
+      "field": "option_1",
+      "flagged_word": "فيمواجهة",
+      "original": "عدم نفاذ الرهن فيمواجهة الغير",
+      "corrected": "عدم نفاذ الرهن في مواجهة الغير",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_cc73d3bc74d33c34c195"
+    },
+    {
+      "question_id": 973,
+      "field": "option_0",
+      "flagged_word": "األصلي",
+      "original": "عند انشاء الدين األصلي",
+      "corrected": "عند انشاء الدين الأصلي",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_d7a40e895ad718b80003"
+    },
+    {
+      "question_id": 974,
+      "field": "question",
+      "flagged_word": "رهنا",
+      "original": "ان رهن الديون الثابتة بسندات المر تتم عن طريق التظهير التي أصدرتها بما يفيد رهنا وحتى تكون نافذه بحق الغير",
+      "corrected": "ان رهن الديون الثابتة بسندات المر تتم عن طريق التظهير التي أصدرتها بما يفيد رهناً وحتى تكون نافذه بحق الغير",
+      "book_id": "law__ofreal_rights",
+      "chapter": 10,
+      "question_uid": "q_73778a4cb3e6fe8b99be"
     }
   ],
   "reports": {
