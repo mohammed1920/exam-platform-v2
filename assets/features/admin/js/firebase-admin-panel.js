@@ -1596,7 +1596,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         }
       }
       await loadLawyerEditRequests();
-      setStatus(cleanupWarning?'تم رفض التعديل، لكن تعذر حذف الصورة المرفوضة من ImageKit.':'تم رفض طلب التعديل وحذف الصورة الجديدة غير المعتمدة من ImageKit.',cleanupWarning);
+      setStatus(cleanupWarning?'تم رفض التعديل، لكن تعذر حذف الصورة المرفوضة من ImageKit.':'تم رفض طلب التعديل'+(rejectedImageChanged?' وحذف الصورة الجديدة غير المعتمدة من ImageKit.':'.'),cleanupWarning);
     }catch(e){console.error(e);setStatus('تعذر رفض التعديل.',true);}
   }
 
@@ -1606,13 +1606,23 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const db=window.publicAuth.firestore;
       const profileSnap=await db.collection('lawyerProfiles').doc(app.id).get();
       const imageFileId=String(app.logoFileId||'').trim(),imageUrl=String(app.logoUrl||'').trim(),ownerUid=String(app.applicantUid||'').trim();
-      await db.collection('lawyerApplications').doc(app.id).delete();
+      await db.collection('lawyerApplications').doc(app.id).update({
+        status:'deleted',logoUrl:'',logoFileId:'',deletedAt:firebase.firestore.FieldValue.serverTimestamp(),
+        imageCleanupStatus:(!profileSnap.exists&&(imageFileId||imageUrl))?'pending':'not-required'
+      });
       let cleanupWarning=false;
       if(!profileSnap.exists&&(imageFileId||imageUrl)&&ownerUid){
-        try{await deleteLawyerImageFromImageKit(imageFileId,ownerUid,imageUrl);}catch(error){cleanupWarning=true;console.warn('Deleted application image cleanup deferred:',error);}
+        try{
+          await deleteLawyerImageFromImageKit(imageFileId,ownerUid,imageUrl);
+          await db.collection('lawyerApplications').doc(app.id).update({imageCleanupStatus:'deleted',imageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});
+        }catch(error){
+          cleanupWarning=true;
+          await db.collection('lawyerApplications').doc(app.id).update({imageCleanupStatus:'pending',imageCleanupError:String(error.message||error).slice(0,240)}).catch(()=>{});
+          console.warn('Deleted application image cleanup deferred:',error);
+        }
       }
       await loadLawyerApplications();
-      setStatus(cleanupWarning?'تم حذف الطلب، لكن تعذر حذف صورته من ImageKit. ستظهر ضمن فحص الصور غير المستخدمة.':'تم حذف طلب المحامي'+(!profileSnap.exists&&imageFileId?' وصورته غير المرتبطة.':'.'),cleanupWarning);
+      setStatus(cleanupWarning?'أُزيل الطلب من قائمة الإدارة، لكن تعذر حذف صورته من ImageKit. ستظهر ضمن فحص الصور غير المستخدمة.':'تم حذف الطلب من قائمة الإدارة'+(!profileSnap.exists&&imageFileId?' وصورته غير المرتبطة.':'.'),cleanupWarning);
     }catch(e){console.error(e);setStatus('تعذر حذف الطلب.',true);}
   }
 
@@ -1639,10 +1649,22 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         return (imageFileId&&String(data.logoFileId||'')===imageFileId)||(imageUrl&&String(data.logoUrl||'')===imageUrl);
       });
       await db.collection('lawyerProfiles').doc(profile.id).delete();
-      if(applicationId)await db.collection('lawyerApplications').doc(applicationId).delete();
+      const applicationArchive={
+        applicantUid:ownerUid,status:'deleted',logoUrl:'',logoFileId:'',
+        deletedAt:firebase.firestore.FieldValue.serverTimestamp(),
+        imageCleanupStatus:imageReferencedByPendingEdit?'retained-for-pending-edit':((imageFileId||imageUrl)?'pending':'not-required')
+      };
+      await db.collection('lawyerApplications').doc(applicationId).set(applicationArchive,{merge:true});
       let cleanupWarning=false;
       if(!imageReferencedByPendingEdit&&(imageFileId||imageUrl)&&ownerUid){
-        try{await deleteLawyerImageFromImageKit(imageFileId,ownerUid,imageUrl);}catch(error){cleanupWarning=true;console.warn('Deleted profile image cleanup deferred:',error);}
+        try{
+          await deleteLawyerImageFromImageKit(imageFileId,ownerUid,imageUrl);
+          await db.collection('lawyerApplications').doc(applicationId).update({imageCleanupStatus:'deleted',imageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});
+        }catch(error){
+          cleanupWarning=true;
+          await db.collection('lawyerApplications').doc(applicationId).update({imageCleanupStatus:'pending',imageCleanupError:String(error.message||error).slice(0,240)}).catch(()=>{});
+          console.warn('Deleted profile image cleanup deferred:',error);
+        }
       }
       await loadLawyerManagement();if(window.lawyerDirectory?.load)window.lawyerDirectory.load();
       setStatus(imageReferencedByPendingEdit?'حُذف ملف المحامي، لكن بقيت صورة مرتبطة بطلب تعديل معلّق؛ لم نحذفها لحماية الطلب.':cleanupWarning?'حُذف الملف، لكن تعذر حذف الصورة من ImageKit. ستظهر ضمن فحص الصور غير المستخدمة.':'تم حذف ملف المحامي وطلبه وصورته المرتبطة.',imageReferencedByPendingEdit||cleanupWarning);
@@ -1663,10 +1685,15 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     try{
       const db=window.publicAuth.firestore;
       const profileSnap=await db.collection('lawyerProfiles').doc(app.id).get();
-      await db.collection('lawyerApplications').doc(app.id).update({status:'rejected',rejectedBy:window.publicAuth.user.uid,rejectedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      const imageFileId=String(app.logoFileId||''),imageUrl=String(app.logoUrl||''),ownerUid=String(app.applicantUid||'');
+      await db.collection('lawyerApplications').doc(app.id).update({
+        status:'rejected',logoUrl:'',logoFileId:'',rejectedBy:window.publicAuth.user.uid,
+        rejectedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+        imageCleanupStatus:(!profileSnap.exists&&(imageFileId||imageUrl))?'pending':'not-required'
+      });
       let cleanupWarning=false;
-      if(!profileSnap.exists&&(app.logoFileId||app.logoUrl)&&app.applicantUid){
-        try{await deleteLawyerImageFromImageKit(String(app.logoFileId||''),String(app.applicantUid),String(app.logoUrl||''));await db.collection('lawyerApplications').doc(app.id).update({imageCleanupStatus:'deleted',imageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});}
+      if(!profileSnap.exists&&(imageFileId||imageUrl)&&ownerUid){
+        try{await deleteLawyerImageFromImageKit(imageFileId,ownerUid,imageUrl);await db.collection('lawyerApplications').doc(app.id).update({imageCleanupStatus:'deleted',imageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});}
         catch(error){cleanupWarning=true;await db.collection('lawyerApplications').doc(app.id).update({imageCleanupStatus:'pending',imageCleanupError:String(error.message||error).slice(0,240)}).catch(()=>{});console.warn('Rejected application image cleanup deferred:',error);}
       }
       await loadLawyerApplications();setStatus(cleanupWarning?'تم رفض الطلب، لكن تعذر حذف صورته من ImageKit. ستظهر ضمن فحص الصور القديمة.':'تم رفض الطلب'+(!profileSnap.exists&&app.logoFileId?' وحذف صورته غير المعتمدة.':'.'),cleanupWarning);
