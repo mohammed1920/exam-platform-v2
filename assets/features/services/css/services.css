@@ -235,3 +235,16 @@
   .services-search{max-width:none;flex-basis:100%}
   .services-categories{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Official application identity marks */
+.services-card-icon.has-image{
+  overflow:hidden;
+  background:var(--mizan-section-card-icon-bg);
+}
+.services-card-icon img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:inherit;
+}
