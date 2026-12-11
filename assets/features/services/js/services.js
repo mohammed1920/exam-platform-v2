@@ -7,7 +7,12 @@
   const resultsRoot=document.getElementById('services-results');
   const searchInput=document.getElementById('services-search-input');
   const backButton=document.getElementById('services-back');
-  if(!categoryRoot||!resultsRoot||!searchInput||!backButton)return;
+  const toolbar=document.querySelector('.services-toolbar');
+  const toolbarTitle=toolbar?.querySelector('h3');
+  const toolbarDescription=toolbar?.querySelector('p');
+  const searchLabel=searchInput?.closest('.services-search');
+  if(!categoryRoot||!resultsRoot||!searchInput||!backButton||!toolbar||!toolbarTitle||!toolbarDescription)return;
+  let categoryBackButton=null;
 
   function escapeHtml(value){
     return String(value==null?'':value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -16,16 +21,14 @@
     try{const url=new URL(String(value||''),window.location.href);return ['http:','https:'].includes(url.protocol)?url.href:'';}catch(_){return '';}
   }
   function renderCategories(){
-    const all=[{id:'all',label:'كل الخدمات',icon:'fa-layer-group'}].concat(state.categories);
-    categoryRoot.innerHTML=all.map(category=>{
-      const active=state.activeCategory===category.id?' is-active':'';
-      return '<button type="button" class="services-category'+active+'" data-services-category="'+escapeHtml(category.id)+'" aria-pressed="'+(state.activeCategory===category.id)+'"><i class="fas '+escapeHtml(category.icon||'fa-link')+'" aria-hidden="true"></i><span>'+escapeHtml(category.label)+'</span></button>';
+    categoryRoot.innerHTML=state.categories.map(category=>{
+      return '<button type="button" class="services-category" data-services-category="'+escapeHtml(category.id)+'" aria-label="فتح '+escapeHtml(category.label)+'"><i class="fas '+escapeHtml(category.icon||'fa-link')+'" aria-hidden="true"></i><span>'+escapeHtml(category.label)+'</span></button>';
     }).join('');
   }
   function renderServices(){
     const query=state.query.toLocaleLowerCase('ar').trim();
     const visible=state.services.filter(service=>{
-      const categoryMatch=state.activeCategory==='all'||service.category===state.activeCategory;
+      const categoryMatch=!state.activeCategory||service.category===state.activeCategory;
       const haystack=[service.name,service.description,service.category,...(Array.isArray(service.tags)?service.tags:[])].join(' ').toLocaleLowerCase('ar');
       return categoryMatch&&(!query||haystack.includes(query));
     });
@@ -50,12 +53,41 @@
       return '<article class="services-card"><div class="services-card-head"><span class="services-card-icon'+(logoUrl?' has-logo':'')+'">'+logoMarkup+'</span><h4>'+escapeHtml(service.name)+'</h4></div><p>'+escapeHtml(service.description)+'</p><div class="services-card-actions">'+primaryLink+downloads+'</div></article>';
     }).join('');
   }
+  function restoreCategory(categoryId, updateHistory=false){
+    const category=state.categories.find(item=>item.id===categoryId);
+    state.activeCategory=category?category.id:null;
+    categoryRoot.hidden=!!category;
+    resultsRoot.hidden=!category;
+    toolbarTitle.textContent=category?category.label:'استكشف الخدمات';
+    toolbarDescription.textContent=category?'تصفح الخدمات المتاحة ضمن هذا القسم.':'مصادر وأدوات مختارة في مكان واحد.';
+    if(searchLabel)searchLabel.hidden=false;
+    if(category){
+      if(!categoryBackButton){
+        categoryBackButton=document.createElement('button');
+        categoryBackButton.type='button';
+        categoryBackButton.className='services-back services-category-back';
+        categoryBackButton.innerHTML='<i class="fas fa-arrow-right" aria-hidden="true"></i> العودة إلى التصنيفات';
+        categoryBackButton.addEventListener('click',()=>history.back());
+        toolbar.parentElement.insertBefore(categoryBackButton,toolbar);
+      }
+      categoryBackButton.hidden=false;
+      searchInput.placeholder='ابحث داخل '+category.label;
+    }else{
+      if(categoryBackButton)categoryBackButton.hidden=true;
+      searchInput.placeholder='ابحث عن موقع أو تطبيق أو خدمة';
+      state.query='';
+      searchInput.value='';
+    }
+    renderServices();
+    if(updateHistory){
+      const current=history.state&&typeof history.state==='object'?history.state:{};
+      history.pushState({...current,view:'services',servicesCategory:category?category.id:null},'',window.location.href);
+    }
+  }
   categoryRoot.addEventListener('click',event=>{
     const button=event.target.closest('[data-services-category]');
     if(!button)return;
-    state.activeCategory=button.dataset.servicesCategory||'all';
-    renderCategories();
-    renderServices();
+    restoreCategory(button.dataset.servicesCategory,true);
   });
   searchInput.addEventListener('input',()=>{
     state.query=searchInput.value||'';
@@ -75,9 +107,10 @@
       state.services=[];
     }
     renderCategories();
-    renderServices();
+    const savedCategory=history.state?.view==='services'?history.state.servicesCategory:null;
+    restoreCategory(savedCategory,false);
   }
-  window.mizanServices={refresh:init};
+  window.mizanServices={refresh:init,restoreHistoryState:state=>restoreCategory(state?.servicesCategory||null,false)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
