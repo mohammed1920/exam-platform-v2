@@ -547,4 +547,14 @@
   --mizan-section-card-padding:var(--mizan-card-padding);
   --mizan-section-card-disabled-opacity:.8;
   --mizan-section-content-bottom-safe:calc(var(--mizan-mobile-nav-safe-space) + env(safe-area-inset-bottom,0px));
+
+  /* Homepage information architecture and responsive card geometry. */
+  --mizan-home-intro-margin:var(--mizan-space-3);
+  --mizan-home-group-gap:var(--mizan-space-5);
+  --mizan-home-section-heading-gap:var(--mizan-space-5);
+  --mizan-home-card-gap:var(--mizan-space-3);
+  --mizan-home-study-card-height:clamp(148px,18vw,184px);
+  --mizan-home-service-card-height:clamp(132px,15vw,156px);
+  --mizan-home-tool-card-height:112px;
+  --mizan-home-tool-icon-size:var(--mizan-icon-tile-size);
 }
