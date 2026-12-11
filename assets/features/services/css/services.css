@@ -252,3 +252,14 @@
   object-fit:contain;
   border-radius:inherit;
 }
+
+.services-category-back{
+  margin-block-end:var(--mizan-space-2);
+}
+.services-category-back[hidden],
+.services-category[hidden],
+.services-results[hidden],
+.services-categories[hidden],
+.services-search[hidden]{
+  display:none;
+}
