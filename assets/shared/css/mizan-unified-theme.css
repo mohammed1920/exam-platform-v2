@@ -700,14 +700,6 @@ html body{
   color:var(--mizan-text);
   border-color:var(--mizan-border);
 }
-.home-category-card[data-home-action="books"]{background-color:var(--mizan-home-card-books-bg)}
-.home-category-card[data-home-action="petitions"]{background-color:var(--mizan-home-card-petitions-bg)}
-.home-category-card[data-home-action="lawyers"]{background-color:var(--mizan-home-card-lawyers-bg)}
-.home-category-card[data-home-action="mizan-pulpit"]{background-color:var(--mizan-home-card-pulpit-bg)}
-.home-category-card[data-home-action="random"]{background-color:var(--mizan-home-card-random-bg)}
-.home-category-card[data-home-action="judicial"]{background-color:var(--mizan-home-card-judicial-bg)}
-.home-category-card[data-home-action="laws"]{background-color:var(--mizan-home-card-laws-bg)}
-.home-category-card[data-home-action="procedures"]{background-color:var(--mizan-home-card-procedures-bg)}
 .home-feature-strip>div{background-color:var(--mizan-card)}
 .home-category-card[data-home-action],
 .home-feature-strip>div{
