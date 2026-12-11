@@ -54,7 +54,8 @@
         "خدمات إلكترونية",
         "معاملات",
         "وزارات"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fur.gov.iq&sz=128"
     },
     {
       "id": "supreme-judicial-council",
@@ -68,7 +69,8 @@
         "محاكم",
         "خدمات قضائية",
         "دليل المحامين"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.sjc.iq&sz=128"
     },
     {
       "id": "electronic-judiciary-portal",
@@ -84,7 +86,8 @@
         "مواعيد",
         "معاملات قضائية",
         "مجلس القضاء الأعلى"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fe-court.sjc.iq&sz=128"
     },
     {
       "id": "central-bank-iraq",
@@ -98,7 +101,8 @@
         "تعليمات",
         "حماية المستهلك",
         "توعية مالية"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fcbi.iq&sz=128"
     },
     {
       "id": "iraqi-gazette",
@@ -113,7 +117,8 @@
         "تشريعات",
         "أنظمة",
         "قرارات"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.moj.gov.iq&sz=128"
     },
     {
       "id": "ministry-of-justice",
@@ -127,7 +132,8 @@
         "دوائر عدلية",
         "إعلانات",
         "خدمات"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.moj.gov.iq&sz=128"
     },
     {
       "id": "ministry-higher-education",
@@ -142,7 +148,8 @@
         "منح",
         "ضوابط",
         "قبول"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.mohesr.gov.iq&sz=128"
     },
     {
       "id": "ayn-iraq",
@@ -173,7 +180,7 @@
         "Android",
         "iOS"
       ],
-      "image": "https://play-lh.googleusercontent.com/OOYpiW-Mawt9FCB7fA3VqAIfai4NS0xfRI7MRUGD3fhp5sMUVSpE_6nWdINMvY1Hoz6LwwteNCamftAtIR8_NoA=w240-h480"
+      "logo": "https://play-lh.googleusercontent.com/OOYpiW-Mawt9FCB7fA3VqAIfai4NS0xfRI7MRUGD3fhp5sMUVSpE_6nWdINMvY1Hoz6LwwteNCamftAtIR8_NoA=w240-h480"
     },
     {
       "id": "ration-card-app",
@@ -202,7 +209,7 @@
         "Android",
         "iOS"
       ],
-      "image": "https://play-lh.googleusercontent.com/xaH6odbCAdJzU7fYxjZigA1w6Erii2uV7852YOeoHzQyWpdbfP8rrekEsODN6tXKeOQo309fJ1Mt-1XVAqb7tw=w240-h480"
+      "logo": "https://play-lh.googleusercontent.com/xaH6odbCAdJzU7fYxjZigA1w6Erii2uV7852YOeoHzQyWpdbfP8rrekEsODN6tXKeOQo309fJ1Mt-1XVAqb7tw=w240-h480"
     },
     {
       "id": "social-protection-mazallati",
@@ -217,7 +224,8 @@
         "المستفيدون",
         "البحث",
         "تحديث البيانات"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fspa.gov.iq&sz=128"
     },
     {
       "id": "national-retirement-authority",
@@ -231,7 +239,8 @@
         "المتقاعدون",
         "المعاملات التقاعدية",
         "وزارة المالية"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fitd.mof.gov.iq&sz=128"
     },
     {
       "id": "ministry-interior",
@@ -245,7 +254,8 @@
         "الأمن",
         "الجنسية",
         "الجوازات"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmoi.gov.iq&sz=128"
     },
     {
       "id": "ministry-defense",
@@ -258,7 +268,8 @@
         "الدفاع",
         "القوات المسلحة",
         "بيانات رسمية"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.mod.mil.iq&sz=128"
     },
     {
       "id": "ministry-foreign-affairs",
@@ -272,7 +283,8 @@
         "قنصلية",
         "سفارات",
         "جوازات"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmofa.gov.iq&sz=128"
     },
     {
       "id": "ministry-labor",
@@ -286,7 +298,8 @@
         "الرعاية الاجتماعية",
         "الضمان",
         "التوظيف"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmolsa.gov.iq&sz=128"
     },
     {
       "id": "ministry-health",
@@ -299,7 +312,8 @@
         "الصحة",
         "المستشفيات",
         "التعليمات الصحية"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmoh.gov.iq&sz=128"
     },
     {
       "id": "ministry-finance",
@@ -313,7 +327,8 @@
         "الضرائب",
         "التقاعد",
         "الموازنة"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmof.gov.iq&sz=128"
     },
     {
       "id": "ministry-electricity",
@@ -326,7 +341,8 @@
         "الكهرباء",
         "الطاقة",
         "التجهيز"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.moelc.gov.iq&sz=128"
     },
     {
       "id": "ministry-oil",
@@ -339,7 +355,8 @@
         "النفط",
         "الغاز",
         "الطاقة"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.oil.gov.iq&sz=128"
     },
     {
       "id": "ministry-communications",
@@ -352,7 +369,8 @@
         "الاتصالات",
         "الإنترنت",
         "البريد"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmoc.gov.iq&sz=128"
     },
     {
       "id": "ministry-water-resources",
@@ -365,7 +383,8 @@
         "المياه",
         "الري",
         "السدود"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmowr.gov.iq&sz=128"
     },
     {
       "id": "ministry-youth-sports",
@@ -378,7 +397,8 @@
         "الشباب",
         "الرياضة",
         "الأنشطة"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmoys.gov.iq&sz=128"
     },
     {
       "id": "ministry-agriculture",
@@ -391,7 +411,8 @@
         "الزراعة",
         "الثروة الحيوانية",
         "الإرشاد الزراعي"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.zeraa.gov.iq&sz=128"
     },
     {
       "id": "ministry-construction-housing",
@@ -405,7 +426,8 @@
         "الإسكان",
         "البلديات",
         "الطرق"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.moch.gov.iq&sz=128"
     },
     {
       "id": "ministry-industry",
@@ -418,7 +440,8 @@
         "الصناعة",
         "المعادن",
         "الشركات العامة"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Findustry.gov.iq&sz=128"
     },
     {
       "id": "ministry-transport",
@@ -432,7 +455,8 @@
         "الطيران",
         "السكك",
         "الموانئ"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.motrans.gov.iq&sz=128"
     },
     {
       "id": "ministry-culture",
@@ -445,7 +469,8 @@
         "الثقافة",
         "السياحة",
         "الآثار"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmocul.gov.iq&sz=128"
     },
     {
       "id": "qaddam-admission-platform",
@@ -460,7 +485,8 @@
         "القبول المركزي",
         "الجامعات",
         "وزارة التعليم العالي"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fpe-gate.mohesr.gov.iq&sz=128"
     },
     {
       "id": "hepiq-app",
@@ -489,7 +515,7 @@
         "Android",
         "iOS"
       ],
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/4d/a7/374da74b-b24f-23aa-48e7-a4e58f6a934f/AppIcon-production-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp"
+      "logo": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/4d/a7/374da74b-b24f-23aa-48e7-a4e58f6a934f/AppIcon-production-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp"
     },
     {
       "id": "company-registration-single-window",
@@ -504,7 +530,8 @@
         "حجز الاسم التجاري",
         "تأسيس شركة",
         "النافذة الواحدة"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fur.gov.iq&sz=128"
     },
     {
       "id": "iraqi-post-website",
@@ -519,7 +546,8 @@
         "الصناديق البريدية",
         "الشحن",
         "الخدمات البريدية"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fpost.iq&sz=128"
     },
     {
       "id": "iraqi-post-app",
@@ -542,7 +570,7 @@
         "مكاتب البريد",
         "Android"
       ],
-      "image": "https://play-lh.googleusercontent.com/E7uvqIgIsh3xVApjh0zJVH5-HZX8jLZyEC67mtGqqZWG4C0d3vwcIkUqdd3BMLP1SXsUrUPBzoIIYzTuqVoJm0k=w240-h480"
+      "logo": "https://play-lh.googleusercontent.com/E7uvqIgIsh3xVApjh0zJVH5-HZX8jLZyEC67mtGqqZWG4C0d3vwcIkUqdd3BMLP1SXsUrUPBzoIIYzTuqVoJm0k=w240-h480"
     },
     {
       "id": "citizen-voice-pmo",
@@ -559,7 +587,8 @@
         "الطرق",
         "الصحة",
         "التعليم"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fca.pmo.gov.iq&sz=128"
     },
     {
       "id": "hajj-umrah-authority",
@@ -574,7 +603,8 @@
         "قرعة الحج",
         "الحجاج",
         "شركات العمرة"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fhajj.gov.iq&sz=128"
     },
     {
       "id": "ministry-migration-displacement",
@@ -590,7 +620,8 @@
         "تأييد العودة",
         "تأييد النزوح",
         "العراقيون في الخارج"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fmomd.gov.iq&sz=128"
     },
     {
       "id": "ministry-trade",
@@ -604,7 +635,8 @@
         "البطاقة التموينية",
         "تسجيل الشركات",
         "التاجر الإلكتروني"
-      ]
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.mot.gov.iq&sz=128"
     },
     {
       "id": "ameen-platform-app",
@@ -634,7 +666,7 @@
         "Android",
         "iOS"
       ],
-      "image": "https://play-lh.googleusercontent.com/4pKhgz8nS_J7cPuYW68Ef3WhD_HHO7XkWrb4FgIRsP5ipNPI5wNVWLALEsoWfP-2CXhcg0Dp2UsZ-D2PloD5=w240-h480"
+      "logo": "https://play-lh.googleusercontent.com/4pKhgz8nS_J7cPuYW68Ef3WhD_HHO7XkWrb4FgIRsP5ipNPI5wNVWLALEsoWfP-2CXhcg0Dp2UsZ-D2PloD5=w240-h480"
     }
   ]
 }
