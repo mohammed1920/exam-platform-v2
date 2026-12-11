@@ -556,5 +556,5 @@
   --mizan-home-study-card-height:clamp(148px,18vw,184px);
   --mizan-home-service-card-height:clamp(132px,15vw,156px);
   --mizan-home-tool-card-height:112px;
-  --mizan-home-tool-icon-size:var(--mizan-icon-tile-size);
+  --mizan-home-tool-icon-size:43px;
 }
