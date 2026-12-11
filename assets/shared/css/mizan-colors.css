@@ -690,34 +690,15 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
 }
 
 
-/* ===== Home category card artwork and theme-aware gradients =====
-   Single source of truth for card artwork, section gradients, borders and text.
+/* ===== Shared image-free home card colors =====
+   Homepage cards use one central surface; typography and accents remain theme-aware.
 */
 :root{
-  --mizan-home-card-books-image:url("../../../images/home-cards/law-books-burgundy.svg");
-  --mizan-home-card-petitions-image:url("../../../images/home-cards/petitions-teal.svg");
-  --mizan-home-card-lawyers-image:url("../../../images/home-cards/law-courthouse-blue.svg");
-  --mizan-home-card-pulpit-image:url("../../../images/home-cards/mizan-forum-green.svg");
-  --mizan-home-card-random-image:url("../../../images/home-cards/law-tests-purple.svg");
-  --mizan-home-card-judicial-image:none;
-  --mizan-home-card-laws-image:none;
-  --mizan-home-card-procedures-image:url("../../../images/home-cards/legal-writing-gold.svg");
-  --mizan-home-card-books-bg:linear-gradient(115deg,color-mix(in srgb,#102B50 90%,transparent),color-mix(in srgb,#1E40AF 82%,transparent));
-  --mizan-home-card-petitions-bg:linear-gradient(115deg,color-mix(in srgb,#0D3159 90%,transparent),color-mix(in srgb,#1D4F91 84%,transparent));
-  --mizan-home-card-lawyers-bg:linear-gradient(115deg,color-mix(in srgb,#102A4A 90%,transparent),color-mix(in srgb,#1B4678 84%,transparent));
-  --mizan-home-card-pulpit-bg:linear-gradient(115deg,color-mix(in srgb,#0B2B4F 90%,transparent),color-mix(in srgb,#164E86 84%,transparent));
-  --mizan-home-card-random-bg:linear-gradient(115deg,color-mix(in srgb,#132A4A 90%,transparent),color-mix(in srgb,#1D4B83 84%,transparent));
-  --mizan-home-card-judicial-bg:linear-gradient(115deg,color-mix(in srgb,#0B2443 90%,transparent),color-mix(in srgb,#1D5A9B 84%,transparent));
-  --mizan-home-card-laws-bg:linear-gradient(115deg,color-mix(in srgb,#102D54 90%,transparent),color-mix(in srgb,#2563EB 78%,transparent));
-  --mizan-home-card-procedures-bg:linear-gradient(115deg,color-mix(in srgb,#172E4A 90%,transparent),color-mix(in srgb,#35517A 84%,transparent));
-  --mizan-home-card-documents-image:none;
-  --mizan-home-card-documents-bg:linear-gradient(115deg,color-mix(in srgb,#102B50 90%,transparent),color-mix(in srgb,#0F766E 82%,transparent));
   --mizan-home-card-fg:var(--mizan-heading-dark);
   --mizan-home-card-muted:var(--mizan-ice);
   --mizan-home-card-border:color-mix(in srgb,var(--mizan-white) 12%,transparent);
   --mizan-home-card-action:var(--mizan-gold-light);
   --mizan-home-card-icon-bg:color-mix(in srgb,var(--mizan-white) 10%,transparent);
-  --mizan-home-card-overlay:linear-gradient(90deg,color-mix(in srgb,var(--mizan-bg-dark) 10%,transparent),color-mix(in srgb,var(--mizan-bg-dark) 38%,transparent));
   --mizan-home-hero-fg:var(--mizan-white);
   --mizan-home-hero-muted:var(--mizan-ice);
   --mizan-home-hero-accent:var(--mizan-warning-200);
@@ -727,21 +708,11 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
   --mizan-home-hero-secondary-hover:var(--mizan-glass-white-050);
 }
 html:is([data-theme="light"],[data-admin-theme="light"]){
-  --mizan-home-card-books-bg:linear-gradient(115deg,color-mix(in srgb,#DCEBFF 90%,transparent),color-mix(in srgb,#C6DCFA 88%,transparent));
-  --mizan-home-card-petitions-bg:linear-gradient(115deg,color-mix(in srgb,#E6F0FF 92%,transparent),color-mix(in srgb,#D0E3FC 90%,transparent));
-  --mizan-home-card-lawyers-bg:linear-gradient(115deg,color-mix(in srgb,#EAF2FF 92%,transparent),color-mix(in srgb,#D6E5FA 90%,transparent));
-  --mizan-home-card-pulpit-bg:linear-gradient(115deg,color-mix(in srgb,#E4F0FF 92%,transparent),color-mix(in srgb,#C8DDFC 90%,transparent));
-  --mizan-home-card-random-bg:linear-gradient(115deg,color-mix(in srgb,#E8F0FF 92%,transparent),color-mix(in srgb,#D0DFFC 90%,transparent));
-  --mizan-home-card-judicial-bg:linear-gradient(115deg,color-mix(in srgb,#E0ECFF 92%,transparent),color-mix(in srgb,#BDD5F8 90%,transparent));
-  --mizan-home-card-laws-bg:linear-gradient(115deg,color-mix(in srgb,#E5EFFF 92%,transparent),color-mix(in srgb,#C9DDFB 90%,transparent));
-  --mizan-home-card-procedures-bg:linear-gradient(115deg,color-mix(in srgb,#E8F0FF 92%,transparent),color-mix(in srgb,#CFDFFC 90%,transparent));
-  --mizan-home-card-documents-bg:linear-gradient(115deg,color-mix(in srgb,#E0F2FE 92%,transparent),color-mix(in srgb,#CCFBF1 90%,transparent));
   --mizan-home-card-fg:var(--mizan-heading-light);
   --mizan-home-card-muted:var(--mizan-heading-light);
   --mizan-home-card-border:color-mix(in srgb,var(--mizan-primary-900) 12%,transparent);
   --mizan-home-card-action:var(--mizan-primary-700);
   --mizan-home-card-icon-bg:color-mix(in srgb,var(--mizan-white) 66%,transparent);
-  --mizan-home-card-overlay:linear-gradient(90deg,color-mix(in srgb,var(--mizan-white) 8%,transparent),color-mix(in srgb,var(--mizan-white) 16%,transparent));
   --mizan-home-card-muted:var(--mizan-muted-strong-light);
   --mizan-home-hero-fg:var(--mizan-heading-light);
   --mizan-home-hero-muted:var(--mizan-text-light);
