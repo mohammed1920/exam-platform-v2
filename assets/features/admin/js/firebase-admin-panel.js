@@ -1451,7 +1451,8 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   }
 
   async function deleteLawyerImageFromImageKit(fileId,ownerUid,fileUrl=''){
-    if((!fileId&&!fileUrl)||!ownerUid)return {deleted:false,skipped:true};
+    if(!fileId&&!fileUrl)return {deleted:false,skipped:true};
+    if(!ownerUid)throw new Error('تعذر تحديد مجلد صاحب الصورة في ImageKit؛ لم يتم حذف أي ملف.');
     const user=window.publicAuth?.user;
     const token=await user?.getIdToken();
     if(!token)throw new Error('انتهت جلسة الإدارة. سجّل الدخول مجدداً.');
