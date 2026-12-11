@@ -87,6 +87,14 @@ async function listImageKitFolder(folder, headers) {
   throw new Error('An ImageKit lawyer folder exceeded the 10,000-file safety limit.');
 }
 
+async function confirmImageKitFileExists(fileId, headers) {
+  const response = await fetch('https://api.imagekit.io/v1/files/' + encodeURIComponent(fileId), { headers });
+  if (response.status === 404) return false;
+  if (!response.ok) throw new Error('تعذر التحقق من حالة أحد ملفات ImageKit؛ أوقف الفحص لحماية الصور.');
+  const record = await response.json();
+  return String(record.fileId || '') === String(fileId);
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -152,6 +160,10 @@ module.exports = async function handler(req, res) {
         if (!file?.fileId || typeof file.filePath !== 'string'
           || !file.filePath.startsWith(folder + '/') || typeof file.url !== 'string') continue;
         if (!referencedIds.has(String(file.fileId)) && !referencedUrls.has(normalizeImageUrl(file.url))) {
+          // The folder listing can briefly retain stale entries after deletion.
+          // Only show a candidate if the authoritative file-by-ID endpoint still finds it.
+          const stillExists = await confirmImageKitFileExists(String(file.fileId), headers);
+          if (!stillExists) continue;
           candidates.push({
             fileId: String(file.fileId),
             ownerUid,
