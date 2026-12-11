@@ -44,7 +44,9 @@
         const platformLabel=download.platform==='iOS'?'آيفون':'أندرويد';
         return '<a class="services-card-link" href="'+escapeHtml(downloadUrl)+'" target="_blank" rel="noopener noreferrer"><i class="fab '+icon+'" aria-hidden="true"></i><span>'+platformLabel+'</span></a>';
       }).join(''):'';
-      return '<article class="services-card"><div class="services-card-head"><span class="services-card-icon"><i class="fas '+escapeHtml(service.icon||'fa-link')+'" aria-hidden="true"></i></span><h4>'+escapeHtml(service.name)+'</h4></div><p>'+escapeHtml(service.description)+'</p><div class="services-card-actions">'+primaryLink+downloads+'</div></article>';
+      const imageUrl=safeUrl(service.image);
+      const appIcon=imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" loading="lazy" decoding="async" onerror="this.remove();this.parentElement.classList.remove(\'has-image\');this.parentElement.innerHTML=\'<i class=\\\'fas '+escapeHtml(service.icon||'fa-link')+'\\\' aria-hidden=\\\'true\\\'></i>\'">':'<i class="fas '+escapeHtml(service.icon||'fa-link')+'" aria-hidden="true"></i>';
+      return '<article class="services-card"><div class="services-card-head"><span class="services-card-icon'+(imageUrl?' has-image':'')+'">'+appIcon+'</span><h4>'+escapeHtml(service.name)+'</h4></div><p>'+escapeHtml(service.description)+'</p><div class="services-card-actions">'+primaryLink+downloads+'</div></article>';
     }).join('');
   }
   categoryRoot.addEventListener('click',event=>{
