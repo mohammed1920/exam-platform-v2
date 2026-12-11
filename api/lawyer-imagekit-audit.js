@@ -120,13 +120,15 @@ module.exports = async function handler(req, res) {
       const fields = doc.fields || {};
       const uid = readString(fields, 'applicantUid') || readString(fields, 'uid');
       if (uid) owners.add(uid);
-      addReference(fields);
+      if (readString(fields, 'status').toLowerCase() !== 'rejected') addReference(fields);
     }
     for (const doc of editRequests) {
       const fields = doc.fields || {};
       const uid = readString(fields, 'applicantUid');
       if (uid) owners.add(uid);
-      addReference(fields.data?.mapValue?.fields || {});
+      if (readString(fields, 'status').toLowerCase() === 'pending') {
+        addReference(fields.data?.mapValue?.fields || {});
+      }
     }
 
     const candidates = [];
