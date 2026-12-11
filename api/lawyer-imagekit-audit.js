@@ -120,7 +120,7 @@ module.exports = async function handler(req, res) {
       const fields = doc.fields || {};
       const uid = readString(fields, 'applicantUid') || readString(fields, 'uid');
       if (uid) owners.add(uid);
-      if (readString(fields, 'status').toLowerCase() !== 'rejected') addReference(fields);
+      if (!['rejected', 'deleted'].includes(readString(fields, 'status').toLowerCase())) addReference(fields);
     }
     for (const doc of editRequests) {
       const fields = doc.fields || {};
