@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   let isAdmin=false,panelOpen=false,mainViewState=[],els={};
-  let lawyerApplications=[],lawyerProfiles=[];
+  let lawyerApplications=[],lawyerProfiles=[],lawyerImageAuditCandidates=[];
   let petitionItems=[],activePetitionCategory='',activePetitionStatus='published',petitionCategoryCounts={};
   let procedureItems=[],activeProcedureAdminCategory='',activeProcedureAdminStatus='published',procedureCategoryCounts={};
   const procedureGrantCache=new Map(),petitionGrantCache=new Map();
@@ -135,7 +135,7 @@
         <div class="lawyer-admin-list-page"><div class="lawyer-admin-list-page-head"><div><span>مراجعة التغييرات</span><h3>طلبات تعديل بيانات المحامين</h3><p>تظهر هنا التعديلات المعلقة للمراجعة قبل تحديث الملف المنشور.</p></div></div><div id="fa-lawyer-edit-requests-body" class="firebase-admin-record-list lawyer-admin-record-list"><p class="firebase-admin-list-state">جارٍ التحميل...</p></div></div>
       </div>
       <div id="fa-lawyers-published-panel" hidden>
-        <div class="lawyer-admin-list-page"><div class="lawyer-admin-list-page-head"><div><span>دليل المحامين</span><h3>قائمة المحامين المنشورين</h3><p>إدارة ملفات المحامين المنشورة والتحكم في ظهورها وتحديث بياناتها.</p></div><span class="lawyer-admin-list-page-count"><i class="fas fa-users" aria-hidden="true"></i> <strong id="fa-lawyers-published-total">0</strong> ملف</span></div><div id="fa-lawyers-published-body" class="firebase-admin-record-list lawyer-admin-record-list"><p class="firebase-admin-list-state">جارٍ التحميل...</p></div></div>
+        <div class="lawyer-admin-list-page"><div class="lawyer-admin-list-page-head"><div><span>دليل المحامين</span><h3>قائمة المحامين المنشورين</h3><p>إدارة ملفات المحامين المنشورة والتحكم في ظهورها وتحديث بياناتها.</p></div><span class="lawyer-admin-list-page-count"><i class="fas fa-users" aria-hidden="true"></i> <strong id="fa-lawyers-published-total">0</strong> ملف</span></div><div class="lawyer-image-audit-tools"><button type="button" class="judicial-admin-secondary" id="fa-lawyer-image-audit"><i class="fas fa-images" aria-hidden="true"></i> فحص الصور القديمة وغير المستخدمة</button><p>يفحص مجلدات المحامين ويقارن الصور بسجلات الملفات والطلبات قبل إظهار أي صورة مرشحة للحذف.</p><div id="fa-lawyer-image-audit-results" class="lawyer-image-audit-results" hidden></div></div><div id="fa-lawyers-published-body" class="firebase-admin-record-list lawyer-admin-record-list"><p class="firebase-admin-list-state">جارٍ التحميل...</p></div></div>
       </div>
       <div id="fa-lawyer-edit" class="lawyer-admin-edit" hidden>
         <div class="firebase-admin-card-head"><h3 id="fa-lawyer-edit-title">تعديل بيانات المحامي</h3><button id="fa-lawyer-edit-close" type="button">×</button></div>
@@ -337,7 +337,7 @@
     els.refresh?.addEventListener('click',loadDashboard);els.back?.addEventListener('click',closePanel);els.navToggle?.addEventListener('click',()=>toggleMobileSidebar());els.sidebarBackdrop?.addEventListener('click',()=>toggleMobileSidebar(false));els.section.querySelector('#fa-admin-navigation')?.addEventListener('click',event=>{if(event.target.closest('.firebase-admin-nav-item'))toggleMobileSidebar(false);});document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleMobileSidebar(false);});
     els.section.querySelectorAll('[data-admin-view]').forEach(btn=>btn.addEventListener('click',()=>switchAdminView(btn.dataset.adminView)));
     els.section.querySelectorAll('[data-admin-home]').forEach(btn=>btn.addEventListener('click',showAdminHome));
-els.lawyerEditClose?.addEventListener('click',closeLawyerEdit);els.lawyerEditCancel?.addEventListener('click',closeLawyerEdit);els.lawyerEditForm?.addEventListener('submit',saveLawyerEdit);els.lawyerImageInput?.addEventListener('change',previewAdminLawyerImage);els.lawyerImageClear?.addEventListener('click',clearAdminLawyerImage);
+els.lawyerEditClose?.addEventListener('click',closeLawyerEdit);els.lawyerEditCancel?.addEventListener('click',closeLawyerEdit);els.lawyerEditForm?.addEventListener('submit',saveLawyerEdit);els.lawyerImageInput?.addEventListener('change',previewAdminLawyerImage);els.lawyerImageClear?.addEventListener('click',clearAdminLawyerImage);els.section.querySelector('#fa-lawyer-image-audit')?.addEventListener('click',runLawyerImageAudit);els.section.querySelector('#fa-lawyer-image-audit-results')?.addEventListener('click',handleLawyerImageAuditAction);
 els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventListener('click',()=>switchLawyerView(btn.dataset.lawyerView)));
      els.procedureForm?.addEventListener('submit',saveLegalProcedure);els.procedureReset?.addEventListener('click',resetLegalProcedure);els.petitionForm?.addEventListener('submit',savePetition);els.petitionReset?.addEventListener('click',()=>{resetPetition();setPetitionPanel('add');});
      els.petitionsHub?.addEventListener('click',handlePetitionHubClick);els.proceduresHub?.addEventListener('click',handleProcedureHubClick);els.judicialHub?.addEventListener('click',handleJudicialHubClick);els.judicialSubjectForm?.addEventListener('submit',saveJudicialSubject);els.judicialImportPreview?.addEventListener('click',previewJudicialImport);els.judicialImportConfirm?.addEventListener('click',confirmJudicialImport);els.judicialImportSample?.addEventListener('click',downloadJudicialImportSample);els.judicialAnswerForm?.addEventListener('submit',saveJudicialAnswer);els.judicialAnswerReset?.addEventListener('click',resetJudicialAnswer);els.judicialAnswersList?.addEventListener('click',handleJudicialAnswerAction);els.judicialAnswersLoadMore?.addEventListener('click',()=>loadJudicialAnswers(true));els.judicialAnswersSelectAll?.addEventListener('change',()=>{els.judicialAnswersList?.querySelectorAll('[data-judicial-answer-select]').forEach(box=>{box.checked=els.judicialAnswersSelectAll.checked;});updateJudicialAnswerBulkControls();});els.judicialAnswersList?.addEventListener('change',event=>{if(event.target.matches('[data-judicial-answer-select]'))updateJudicialAnswerBulkControls();});els.judicialAnswersBulkPublish?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'publish'));els.judicialAnswersBulkUnpublish?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'unpublish'));els.judicialAnswersBulkDelete?.addEventListener('click',()=>applyJudicialAnswerBatch([...els.judicialAnswersList.querySelectorAll('[data-judicial-answer-select]:checked')].map(box=>box.dataset.judicialAnswerSelect),'delete'));els.section.querySelectorAll('[data-judicial-answers-status]').forEach(button=>button.addEventListener('click',()=>setJudicialAnswersStatus(button.dataset.judicialAnswersStatus)));els.judicialAnswersSubjectFilter?.addEventListener('change',()=>{judicialAnswersSubjectId=els.judicialAnswersSubjectFilter.value||'';loadJudicialAnswers(false);});els.judicialSubjectsList?.addEventListener('click',handleJudicialAnswerAction);els.judicialAccessRequests?.addEventListener('click',handleJudicialAccessAction);els.section.querySelectorAll('[data-judicial-access-view]').forEach(button=>button.addEventListener('click',()=>{activeJudicialAccessView=button.dataset.judicialAccessView;els.section.querySelectorAll('[data-judicial-access-view]').forEach(item=>item.classList.toggle('active',item===button));loadJudicialAccessRequests();}));
@@ -1437,23 +1437,24 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       if(type==='profile'&&applicationId)await db.collection('lawyerApplications').doc(applicationId).update({...data,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
       let cleanupWarning=false;
       const oldFileId=String(f.dataset.oldLogoFileId||'');
-      if(uploadedImage&&oldFileId&&oldFileId!==uploadedImage.fileId&&ownerUid){
-        try{await deleteLawyerImageFromImageKit(oldFileId,ownerUid);}catch(error){cleanupWarning=true;console.warn('Old lawyer image cleanup deferred:',error);}
+      const oldImageUrl=String(f.dataset.oldLogoUrl||'');
+      if(uploadedImage&&ownerUid&&(oldFileId!==uploadedImage.fileId||oldImageUrl!==uploadedImage.url)&&(oldFileId||oldImageUrl)){
+        try{await deleteLawyerImageFromImageKit(oldFileId,ownerUid,oldImageUrl);}catch(error){cleanupWarning=true;console.warn('Old lawyer image cleanup deferred; it will appear in the unused-image audit:',error);}
       }
       closeLawyerEdit();await loadLawyerManagement();if(window.lawyerDirectory?.load)window.lawyerDirectory.load();setStatus(cleanupWarning?'تم حفظ الصورة الجديدة، لكن تعذر حذف الصورة القديمة من مخزن الصور.':'تم حفظ تعديلات المحامي'+(uploadedImage?' واستبدال صورته بنجاح.':'.'),cleanupWarning);
     }catch(error){console.error('Lawyer admin edit failed:',error);setStatus(error.message||'تعذر حفظ تعديلات المحامي. تحقق من الصلاحيات.',true);}
     finally{if(submit){submit.disabled=false;submit.textContent='حفظ التعديلات';}}
   }
 
-  async function deleteLawyerImageFromImageKit(fileId,ownerUid){
-    if(!fileId||!ownerUid)return {deleted:false,skipped:true};
+  async function deleteLawyerImageFromImageKit(fileId,ownerUid,fileUrl=''){
+    if((!fileId&&!fileUrl)||!ownerUid)return {deleted:false,skipped:true};
     const user=window.publicAuth?.user;
     const token=await user?.getIdToken();
     if(!token)throw new Error('انتهت جلسة الإدارة. سجّل الدخول مجدداً.');
     const response=await fetch('/api/lawyer-imagekit-delete',{
       method:'POST',
       headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({fileId,ownerUid})
+      body:JSON.stringify({fileId,ownerUid,fileUrl})
     });
     const result=await response.json().catch(()=>({}));
     if(!response.ok||result.deleted!==true)throw new Error(result.error||'تعذر حذف الصورة من ImageKit.');
@@ -1471,6 +1472,8 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       const applicationRef=db.collection('lawyerApplications').doc(applicationId);
       let oldImageFileId='';
       let newImageFileId='';
+      let oldImageUrl='';
+      let newImageUrl='';
       let imageOwnerUid='';
       await db.runTransaction(async transaction=>{
         const requestSnap=await transaction.get(requestRef);
@@ -1505,6 +1508,8 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         const submitted=freshRequest.data&&typeof freshRequest.data==='object'?freshRequest.data:{};
         oldImageFileId=String(profile.logoFileId||'').trim();
         newImageFileId=String(submitted.logoFileId||profile.logoFileId||'').trim();
+        oldImageUrl=String(profile.logoUrl||'').trim();
+        newImageUrl=String(submitted.logoUrl||profile.logoUrl||'').trim();
         imageOwnerUid=String(freshRequest.applicantUid||'').trim();
         const updateData={};
         const stringFields=['name','governorate','district','phone','office','address','workingHours','description','logoUrl','logoFileId'];
@@ -1548,9 +1553,9 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       });
 
       let cleanupWarning=false;
-      if(oldImageFileId&&newImageFileId&&oldImageFileId!==newImageFileId){
+      if((oldImageFileId||oldImageUrl)&&(oldImageFileId!==newImageFileId||oldImageUrl!==newImageUrl)){
         try{
-          await deleteLawyerImageFromImageKit(oldImageFileId,imageOwnerUid);
+          await deleteLawyerImageFromImageKit(oldImageFileId,imageOwnerUid,oldImageUrl);
           await requestRef.update({oldImageCleanupStatus:'deleted',oldImageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});
         }catch(cleanupError){
           cleanupWarning=true;
@@ -1570,14 +1575,19 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   async function rejectLawyerEditRequest(request){
     if(!request||!confirm('هل تريد رفض طلب تعديل بيانات هذا المحامي؟'))return;
     try{
-      const requestRef=window.publicAuth.firestore.collection('lawyerEditRequests').doc(request.id);
-      await requestRef.update({status:'rejected',reviewedBy:window.publicAuth.user.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      const db=window.publicAuth.firestore;
+      const requestRef=db.collection('lawyerEditRequests').doc(request.id);
       const submitted=request.data&&typeof request.data==='object'?request.data:{};
-      const rejectedFileId=String(submitted.logoFileId||'').trim();
+      const submittedFileId=String(submitted.logoFileId||'').trim();
+      const submittedImageUrl=String(submitted.logoUrl||'').trim();
+      const profileSnap=request.profileId?await db.collection('lawyerProfiles').doc(request.profileId).get():null;
+      const currentProfile=profileSnap?.exists?profileSnap.data()||{}:{};
+      const rejectedImageChanged=Boolean((submittedFileId&&submittedFileId!==String(currentProfile.logoFileId||''))||(submittedImageUrl&&submittedImageUrl!==String(currentProfile.logoUrl||'')));
+      await requestRef.update({status:'rejected',reviewedBy:window.publicAuth.user.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
       let cleanupWarning=false;
-      if(rejectedFileId){
+      if(rejectedImageChanged&&(submittedFileId||submittedImageUrl)){
         try{
-          await deleteLawyerImageFromImageKit(rejectedFileId,String(request.applicantUid||''));
+          await deleteLawyerImageFromImageKit(submittedFileId,String(request.applicantUid||''),submittedImageUrl);
           await requestRef.update({rejectedImageCleanupStatus:'deleted',rejectedImageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});
         }catch(cleanupError){
           cleanupWarning=true;
@@ -1592,8 +1602,18 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
 
   async function deleteLawyerApplication(app){
     if(!app||!confirm('سيتم حذف طلب المحامي نهائياً. هل أنت متأكد؟'))return;
-    try{await window.publicAuth.firestore.collection('lawyerApplications').doc(app.id).delete();await loadLawyerApplications();setStatus('تم حذف طلب المحامي.',false);}
-    catch(e){console.error(e);setStatus('تعذر حذف الطلب.',true);}
+    try{
+      const db=window.publicAuth.firestore;
+      const profileSnap=await db.collection('lawyerProfiles').doc(app.id).get();
+      const imageFileId=String(app.logoFileId||'').trim(),imageUrl=String(app.logoUrl||'').trim(),ownerUid=String(app.applicantUid||'').trim();
+      await db.collection('lawyerApplications').doc(app.id).delete();
+      let cleanupWarning=false;
+      if(!profileSnap.exists&&(imageFileId||imageUrl)&&ownerUid){
+        try{await deleteLawyerImageFromImageKit(imageFileId,ownerUid,imageUrl);}catch(error){cleanupWarning=true;console.warn('Deleted application image cleanup deferred:',error);}
+      }
+      await loadLawyerApplications();
+      setStatus(cleanupWarning?'تم حذف الطلب، لكن تعذر حذف صورته من ImageKit. ستظهر ضمن فحص الصور غير المستخدمة.':'تم حذف طلب المحامي'+(!profileSnap.exists&&imageFileId?' وصورته غير المرتبطة.':'.'),cleanupWarning);
+    }catch(e){console.error(e);setStatus('تعذر حذف الطلب.',true);}
   }
 
   async function toggleLawyerVisibility(profile){
@@ -1604,12 +1624,25 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
   }
 
   async function deleteLawyerProfile(profile){
-    if(!profile||!confirm('سيتم حذف ملف المحامي من الدليل. هل تريد حذف معلوماته نهائياً؟'))return;
+    if(!profile||!confirm('سيتم حذف ملف المحامي وطلبه المرتبط. هل تريد حذف معلوماته وصورته نهائياً؟'))return;
     try{
       const db=window.publicAuth.firestore;
+      const imageFileId=String(profile.logoFileId||'').trim(),imageUrl=String(profile.logoUrl||'').trim();
+      const ownerUid=String(profile.applicantUid||profile.uid||'').trim();
+      const applicationId=String(profile.applicationId||profile.id);
+      const pendingEdits=await db.collection('lawyerEditRequests').where('profileId','==',profile.id).where('status','==','pending').get();
+      const imageReferencedByPendingEdit=pendingEdits.docs.some(doc=>{
+        const data=doc.data()?.data||{};
+        return (imageFileId&&String(data.logoFileId||'')===imageFileId)||(imageUrl&&String(data.logoUrl||'')===imageUrl);
+      });
       await db.collection('lawyerProfiles').doc(profile.id).delete();
-      if(profile.applicationId)await db.collection('lawyerApplications').doc(profile.applicationId).delete();
-      await loadLawyerManagement();if(window.lawyerDirectory?.load)window.lawyerDirectory.load();setStatus('تم حذف معلومات المحامي وطلبه نهائياً.',false);
+      if(applicationId)await db.collection('lawyerApplications').doc(applicationId).delete();
+      let cleanupWarning=false;
+      if(!imageReferencedByPendingEdit&&(imageFileId||imageUrl)&&ownerUid){
+        try{await deleteLawyerImageFromImageKit(imageFileId,ownerUid,imageUrl);}catch(error){cleanupWarning=true;console.warn('Deleted profile image cleanup deferred:',error);}
+      }
+      await loadLawyerManagement();if(window.lawyerDirectory?.load)window.lawyerDirectory.load();
+      setStatus(imageReferencedByPendingEdit?'حُذف ملف المحامي، لكن بقيت صورة مرتبطة بطلب تعديل معلّق؛ لم نحذفها لحماية الطلب.':cleanupWarning?'حُذف الملف، لكن تعذر حذف الصورة من ImageKit. ستظهر ضمن فحص الصور غير المستخدمة.':'تم حذف ملف المحامي وطلبه وصورته المرتبطة.',imageReferencedByPendingEdit||cleanupWarning);
     }catch(e){console.error(e);setStatus('تعذر حذف معلومات المحامي.',true);}
   }
 
@@ -1617,16 +1650,65 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     if(!app||!confirm('هل تمت مراجعة بيانات المحامي وهوية النقابة المرسلة عبر واتساب/تلغرام والموافقة على نشر الملف؟'))return;
     try{
       const db=window.publicAuth.firestore;
-      await db.collection('lawyerProfiles').doc(app.id).set({name:app.name,governorate:app.governorate||'',district:app.district||'',phone:app.phone||'',office:app.office||'',address:app.address||'',specializations:Array.isArray(app.specializations)?app.specializations:[],workingHours:app.workingHours||'',description:app.description||'',logoUrl:app.logoUrl||'',published:true,applicationId:app.id,applicantUid:app.applicantUid||'',approvedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      await db.collection('lawyerProfiles').doc(app.id).set({name:app.name,governorate:app.governorate||'',district:app.district||'',phone:app.phone||'',office:app.office||'',address:app.address||'',specializations:Array.isArray(app.specializations)?app.specializations:[],workingHours:app.workingHours||'',description:app.description||'',logoUrl:app.logoUrl||'',logoFileId:app.logoFileId||'',logoCrop:app.logoCrop||null,published:true,applicationId:app.id,applicantUid:app.applicantUid||'',approvedAt:firebase.firestore.FieldValue.serverTimestamp()});
       await db.collection('lawyerApplications').doc(app.id).update({status:'approved',approvedBy:window.publicAuth.user.uid,approvedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
       await loadLawyerManagement();if(window.lawyerDirectory?.load)window.lawyerDirectory.load();setStatus('تم اعتماد المحامي ونشر بياناته العامة.',false);
     }catch(e){console.error(e);setStatus('تعذر اعتماد الطلب.',true);}
   }
   async function rejectLawyer(app){
-    if(!app||!confirm('هل تريد رفض هذا الطلب؟'))return;
-    try{await window.publicAuth.firestore.collection('lawyerApplications').doc(app.id).update({status:'rejected',rejectedBy:window.publicAuth.user.uid,rejectedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadLawyerApplications();setStatus('تم رفض الطلب ولم تُنشر بياناته.',false);}
-    catch(e){console.error(e);setStatus('تعذر رفض الطلب.',true);}
+    if(!app||!confirm('هل تريد رفض هذا الطلب؟ سيتم حذف الصورة المرفوعة للطلب إذا لم تكن مستخدمة في ملف منشور.'))return;
+    try{
+      const db=window.publicAuth.firestore;
+      const profileSnap=await db.collection('lawyerProfiles').doc(app.id).get();
+      await db.collection('lawyerApplications').doc(app.id).update({status:'rejected',rejectedBy:window.publicAuth.user.uid,rejectedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      let cleanupWarning=false;
+      if(!profileSnap.exists&&(app.logoFileId||app.logoUrl)&&app.applicantUid){
+        try{await deleteLawyerImageFromImageKit(String(app.logoFileId||''),String(app.applicantUid),String(app.logoUrl||''));await db.collection('lawyerApplications').doc(app.id).update({imageCleanupStatus:'deleted',imageCleanupAt:firebase.firestore.FieldValue.serverTimestamp()});}
+        catch(error){cleanupWarning=true;await db.collection('lawyerApplications').doc(app.id).update({imageCleanupStatus:'pending',imageCleanupError:String(error.message||error).slice(0,240)}).catch(()=>{});console.warn('Rejected application image cleanup deferred:',error);}
+      }
+      await loadLawyerApplications();setStatus(cleanupWarning?'تم رفض الطلب، لكن تعذر حذف صورته من ImageKit. ستظهر ضمن فحص الصور القديمة.':'تم رفض الطلب'+(!profileSnap.exists&&app.logoFileId?' وحذف صورته غير المعتمدة.':'.'),cleanupWarning);
+    }catch(e){console.error(e);setStatus('تعذر رفض الطلب.',true);}
   }
+  async function runLawyerImageAudit(){
+    const button=els.section?.querySelector('#fa-lawyer-image-audit');
+    const results=els.section?.querySelector('#fa-lawyer-image-audit-results');
+    if(!button||!results)return;
+    button.disabled=true;button.textContent='جارٍ فحص مجلدات المحامين...';results.hidden=false;
+    results.innerHTML='<p class="firebase-admin-list-state">تتم مقارنة ملفات ImageKit بسجلات المحامين وطلبات التعديل. لن يُحذف شيء تلقائياً.</p>';
+    try{
+      const token=await window.publicAuth?.user?.getIdToken();
+      if(!token)throw new Error('انتهت جلسة الإدارة. سجّل الدخول مجدداً.');
+      const response=await fetch('/api/lawyer-imagekit-audit',{method:'POST',headers:{Authorization:'Bearer '+token,Accept:'application/json'}});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||'تعذر فحص الصور.');
+      lawyerImageAuditCandidates=Array.isArray(data.candidates)?data.candidates:[];
+      const summary='<div class="lawyer-image-audit-summary"><strong>نتيجة الفحص</strong><span>مجلدات: '+Number(data.scannedOwners||0)+'</span><span>ملفات مفحوصة: '+Number(data.scannedFiles||0)+'</span><span>صور غير مرتبطة: '+Number(data.orphanCount||0)+'</span></div>';
+      const list=lawyerImageAuditCandidates.length?'<div class="lawyer-image-audit-list">'+lawyerImageAuditCandidates.map((item,index)=>'<article class="lawyer-image-audit-item"><img src="'+esc(item.url)+'" alt="" loading="lazy"><div><strong>'+esc(item.fileName||'صورة بلا اسم')+'</strong><small>'+esc(item.filePath||'')+' · '+Math.max(1,Math.round(Number(item.size||0)/1024))+' KB</small></div><button type="button" class="judicial-admin-danger" data-lawyer-orphan-delete="'+index+'">حذف الصورة</button></article>').join('')+'</div>':'<p class="firebase-admin-list-state">لم يتم العثور على صور يتيمة ضمن مجلدات المحامين المعروفة.</p>';
+      results.innerHTML=summary+list;
+    }catch(error){
+      console.error('Lawyer image audit failed:',error);
+      results.innerHTML='<p class="firebase-admin-list-state is-error">'+esc(error.message||'تعذر فحص الصور.')+'</p>';
+    }finally{button.disabled=false;button.innerHTML='<i class="fas fa-images" aria-hidden="true"></i> إعادة فحص الصور القديمة وغير المستخدمة';}
+  }
+
+  async function handleLawyerImageAuditAction(event){
+    const button=event.target.closest('[data-lawyer-orphan-delete]');
+    if(!button)return;
+    const index=Number(button.dataset.lawyerOrphanDelete),item=lawyerImageAuditCandidates[index];
+    if(!item||!confirm('تأكد الفحص أن هذه الصورة غير مرتبطة بأي ملف أو طلب محامٍ. هل تريد حذفها نهائياً من ImageKit؟'))return;
+    button.disabled=true;button.textContent='جارٍ الحذف...';
+    try{
+      await deleteLawyerImageFromImageKit(item.fileId,item.ownerUid,item.url);
+      lawyerImageAuditCandidates.splice(index,1);
+      setStatus('تم حذف الصورة غير المرتبطة من ImageKit.',false);
+      await runLawyerImageAudit();
+    }catch(error){
+      console.error('Orphan lawyer image deletion failed:',error);
+      button.disabled=false;button.textContent='تعذر الحذف — أعد المحاولة';
+      setStatus(error.message||'تعذر حذف الصورة.',true);
+    }
+  }
+
   async function syncAdminState(){
     buildUI();
     if(!window.publicAuth||!window.publicAuth.user){
