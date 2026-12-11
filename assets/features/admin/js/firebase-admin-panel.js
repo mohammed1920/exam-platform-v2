@@ -1433,8 +1433,12 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
       let uploadedImage=null;
       if(selectedImage){setAdminLawyerImageStatus('جارٍ قص الصورة ورفعها بأمان...');uploadedImage=await uploadAdminLawyerImage(selectedImage,ownerUid);data.logoUrl=uploadedImage.url;data.logoFileId=uploadedImage.fileId;data.logoCrop=uploadedImage.crop;}
       const target=type==='profile'?'lawyerProfiles':'lawyerApplications';
-      await db.collection(target).doc(id).update(data);
-      if(type==='profile'&&applicationId)await db.collection('lawyerApplications').doc(applicationId).update({...data,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      const saveBatch=db.batch();
+      saveBatch.update(db.collection(target).doc(id),data);
+      if(type==='profile'&&applicationId){
+        saveBatch.update(db.collection('lawyerApplications').doc(applicationId),{...data,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      }
+      await saveBatch.commit();
       let cleanupWarning=false;
       const oldFileId=String(f.dataset.oldLogoFileId||'');
       const oldImageUrl=String(f.dataset.oldLogoUrl||'');
@@ -1648,13 +1652,15 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
         const data=doc.data()?.data||{};
         return (imageFileId&&String(data.logoFileId||'')===imageFileId)||(imageUrl&&String(data.logoUrl||'')===imageUrl);
       });
-      await db.collection('lawyerProfiles').doc(profile.id).delete();
       const applicationArchive={
         applicantUid:ownerUid,status:'deleted',logoUrl:'',logoFileId:'',
         deletedAt:firebase.firestore.FieldValue.serverTimestamp(),
         imageCleanupStatus:imageReferencedByPendingEdit?'retained-for-pending-edit':((imageFileId||imageUrl)?'pending':'not-required')
       };
-      await db.collection('lawyerApplications').doc(applicationId).set(applicationArchive,{merge:true});
+      const deleteBatch=db.batch();
+      deleteBatch.delete(db.collection('lawyerProfiles').doc(profile.id));
+      deleteBatch.set(db.collection('lawyerApplications').doc(applicationId),applicationArchive,{merge:true});
+      await deleteBatch.commit();
       let cleanupWarning=false;
       if(!imageReferencedByPendingEdit&&(imageFileId||imageUrl)&&ownerUid){
         try{
