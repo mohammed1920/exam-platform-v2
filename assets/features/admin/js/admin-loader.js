@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  const ADMIN_PANEL_SCRIPT = 'assets/features/admin/js/firebase-admin-panel.js?v=2.68';
-  const ADMIN_PANEL_STYLESHEET = 'assets/features/admin/css/lawyer-image-editor.css?v=1.0';
+  const ADMIN_PANEL_SCRIPT = 'assets/features/admin/js/firebase-admin-panel.js?v=2.69';
+  const ADMIN_PANEL_STYLESHEET = 'assets/features/admin/css/lawyer-image-editor.css?v=1.1';
 
   let checkPromise = null;
   let modulesPromise = null;
