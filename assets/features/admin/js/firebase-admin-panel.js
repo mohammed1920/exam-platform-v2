@@ -1368,7 +1368,7 @@ els.section.querySelectorAll('[data-lawyer-view]').forEach(btn=>btn.addEventList
     const f=els.lawyerEditForm;
     f.elements.id.value=item.id||'';
     f.elements.name.value=item.name||'';f.elements.governorate.value=item.governorate||'';f.elements.district.value=item.district||'';f.elements.phone.value=item.phone||'';f.elements.office.value=item.office||'';f.elements.address.value=item.address||'';f.elements.specializations.value=Array.isArray(item.specializations)?item.specializations.join('، '):String(item.specializations||'');f.elements.workingHours.value=item.workingHours||'';f.elements.description.value=item.description||'';
-    f.dataset.ownerUid=String(item.applicantUid||item.uid||'');f.dataset.oldLogoUrl=String(item.logoUrl||'');f.dataset.oldLogoFileId=String(item.logoFileId||'');f.dataset.oldLogoOwnerUid=String(item.applicantUid||item.uid||'');
+    f.dataset.ownerUid=String(item.applicantUid||item.uid||'');f.dataset.oldLogoUrl=String(item.logoUrl||'');f.dataset.oldLogoFileId=String(item.logoFileId||'')
     if(els.lawyerImageInput)els.lawyerImageInput.value='';
     if(els.lawyerImagePreview){els.lawyerImagePreview.src=item.logoUrl||'';els.lawyerImageCurrent.hidden=!item.logoUrl;}
     clearAdminLawyerImage();setAdminLawyerImageStatus(item.logoUrl?'يمكنك اختيار صورة جديدة لاستبدال الصورة الحالية.':'لا توجد صورة حالية. اختر صورة لإضافتها إلى الملف.');
