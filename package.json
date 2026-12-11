@@ -3,7 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build:petition-editor": "node scripts/build-petition-editor.mjs"
+    "build:petition-editor": "node scripts/build-petition-editor.mjs",
+    "verify:quick": "node scripts/verify-project.mjs quick",
+    "verify": "node scripts/verify-project.mjs full",
+    "hooks:install": "node scripts/install-git-hooks.mjs"
   },
   "dependencies": {
     "@tiptap/core": "2.11.5",
