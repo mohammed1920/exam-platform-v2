@@ -68,12 +68,20 @@ async function listFirestoreCollection(name, token) {
 }
 
 function fieldString(fields, key) { return String(fields?.[key]?.stringValue || '').trim(); }
-function sameImageUrl(left, right) {
-  if (!left || !right) return false;
+function normalizeImageUrl(value) {
+  if (!value) return '';
   try {
-    const a = new URL(left), b = new URL(right);
-    return a.origin === b.origin && a.pathname === b.pathname;
-  } catch (_) { return left === right; }
+    const url = new URL(String(value));
+    if (!['https:', 'http:'].includes(url.protocol)) return '';
+    return url.origin + url.pathname;
+  } catch (_) {
+    return String(value).trim();
+  }
+}
+function sameImageUrl(left, right) {
+  const a = normalizeImageUrl(left);
+  const b = normalizeImageUrl(right);
+  return Boolean(a && b && a === b);
 }
 
 async function hasActiveImageReference(fileId, imageUrl, token) {
@@ -156,7 +164,7 @@ module.exports = async function handler(req, res) {
         if (!listing.ok) throw new Error('Unable to resolve the legacy ImageKit image.');
         const page = await listing.json();
         if (!Array.isArray(page)) throw new Error('Unexpected ImageKit file listing.');
-        match = page.find(item => item.url === fileUrl && typeof item.filePath === 'string'
+        match = page.find(item => sameImageUrl(item.url, fileUrl) && typeof item.filePath === 'string'
           && item.filePath.startsWith(folder + '/')) || match;
         if (match || page.length < 1000) break;
       }
