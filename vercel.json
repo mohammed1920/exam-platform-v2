@@ -53,7 +53,7 @@
       ]
     },
     {
-      "source": "/(?!pulpit/)(.*)",
+      "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
