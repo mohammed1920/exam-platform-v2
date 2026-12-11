@@ -90,7 +90,7 @@ module.exports = async function handler(req, res) {
     } else {
       const endpoint = new URL(process.env.IMAGEKIT_URL_ENDPOINT);
       const suppliedUrl = new URL(fileUrl);
-      if (suppliedUrl.origin !== endpoint.origin || !suppliedUrl.pathname.startsWith(endpoint.pathname.replace(/\\/$/, '') + '/')) {
+      if (suppliedUrl.origin !== endpoint.origin || !suppliedUrl.pathname.startsWith(endpoint.pathname.replace(/\/$/, '') + '/')) {
         return res.status(403).json({ error: 'Image URL does not belong to this ImageKit endpoint.' });
       }
       const folder = '/lawyers/' + ownerUid;
