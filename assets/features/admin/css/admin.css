@@ -406,3 +406,8 @@ body :is(input, textarea, select, option, [contenteditable="true"], [contentedit
 .lawyer-image-audit-item strong{font-size:var(--mizan-font-size-sm);color:var(--admin-text)}
 .lawyer-image-audit-item small{font-size:var(--mizan-font-size-2xs);color:var(--admin-muted)}
 @media(max-width:480px){.lawyer-image-audit-item{grid-template-columns:2.75rem minmax(0,1fr)}.lawyer-image-audit-item img{width:2.75rem;height:2.75rem}.lawyer-image-audit-item button{grid-column:1/-1;justify-self:start}}
+
+.lawyer-image-audit-button,.lawyer-image-audit-delete{display:inline-flex;align-items:center;justify-content:center;gap:var(--mizan-space-2);min-height:var(--mizan-control-height,2.75rem);padding:var(--mizan-space-2) var(--mizan-space-3);border:1px solid var(--admin-border);border-radius:var(--mizan-radius-sm);background:var(--admin-surface);color:var(--admin-text);font-weight:700}
+.lawyer-image-audit-button{justify-self:start;border-color:var(--admin-accent);color:var(--admin-accent)}
+.lawyer-image-audit-button:disabled,.lawyer-image-audit-delete:disabled{opacity:.6;cursor:wait}
+.lawyer-image-audit-delete{border-color:var(--admin-danger);color:var(--admin-danger);white-space:nowrap}
