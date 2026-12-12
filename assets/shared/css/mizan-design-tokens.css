@@ -82,8 +82,8 @@
   --mizan-header-tools-padding:4px 6px;
   --mizan-header-control-size:40px;
   --mizan-header-icon-size:20px;
-  --mizan-header-brand-min-height:88px;
-  --mizan-header-brand-gap:2px;
+  --mizan-header-brand-min-height:76px;
+  --mizan-header-brand-gap:0px;
   --mizan-header-logo-size:56px;
   --mizan-header-tagline-size:14px;
   --mizan-header-wordmark-size:clamp(1.45rem,2vw,1.75rem);
