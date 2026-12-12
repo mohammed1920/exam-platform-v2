@@ -308,9 +308,12 @@
     const displayOrder=['civil','family','criminal','administrative','agency','correspondence-contracts','acknowledgments-undertakings'];
     const displayNames={
       civil:'عرائض البداءة',
-      family:'أحوال شخصية',
-      criminal:'جزائية وتحقيق',
-      administrative:'إدارية'
+      family:'عرائض الاحوال الشخصية',
+      criminal:'عرائض جزائية وتحقيق',
+      administrative:'عرائض وطلبات ادارية',
+      agency:'الوكالات',
+      'correspondence-contracts':'المكاتبات والعقود',
+      'acknowledgments-undertakings':'الاقرارات والتعهدات'
     };
     const cards=displayOrder.map(id=>{
       const category=state.categories.find(item=>item.id===id);
@@ -318,7 +321,6 @@
       const count=state.petitionIndex.filter(item=>item.categoryId===id).length;
       return {
         title:displayNames[id]||category.name,
-        description:category.description,
         icon:category.icon,
         count,
         unit:'نموذج',
@@ -330,7 +332,6 @@
       '<section class="petition-tools-section"><h3>أدوات مساعدة</h3>'+
       window.MizanSectionCard.renderGrid([{
         title:'الجداول القانونية',
-        description:'إنشاء قوائم الأثاث والجداول القانونية وتنظيمها.',
         icon:'fas fa-table-cells-large',
         count:1,
         unit:'أداة',
