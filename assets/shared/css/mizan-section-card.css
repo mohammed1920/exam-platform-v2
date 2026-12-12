@@ -94,12 +94,22 @@ button.mizan-section-card:focus-visible{
   flex-direction:row;
   align-items:center;
   min-height:var(--mizan-section-card-wide-min-height);
+  padding:var(--mizan-section-card-wide-padding);
+}
+.mizan-section-card--wide .mizan-section-card__icon{
+  width:var(--mizan-section-card-wide-icon-size);
+  height:var(--mizan-section-card-wide-icon-size);
 }
 .mizan-section-card--wide .mizan-section-card__copy{
   flex:1 1 auto;
+  width:auto;
 }
 .mizan-section-card--wide .mizan-section-card__title{
   margin:0;
+  overflow:hidden;
+  font-size:var(--mizan-section-card-wide-title-size);
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .mizan-section-card--wide .mizan-section-card__badge{
   align-self:center;
