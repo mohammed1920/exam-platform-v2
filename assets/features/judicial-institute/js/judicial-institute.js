@@ -50,11 +50,11 @@
     questionCache.set(key,file.questions);
     return file.questions;
   }
-  function shell(content){
-    return '<div class="ji-shell" dir="rtl"><header class="ji-header mizan-section-hero ji-header-home">'+
-      '<div class="mizan-section-hero-heading"><h1>المعهد القضائي</h1></div>'+
-      '</header>'+content+
-      '</div>';
+  function shell(content,showHomeHeading){
+    const heading=showHomeHeading
+      ? '<header class="ji-header mizan-section-hero ji-header-home"><div class="mizan-section-hero-heading"><h1>المعهد القضائي</h1></div></header>'
+      : '';
+    return '<div class="ji-shell" dir="rtl">'+heading+content+'</div>';
   }
   function renderLanding(){
     const all=archiveYears();
@@ -83,7 +83,7 @@
         '<b class="ji-entry-count">'+savedCount+'</b>'+
         '<i class="fas fa-arrow-left ji-entry-arrow" aria-hidden="true"></i>'+
       '</button>'+
-      '</section>');
+      '</section>',true);
   }
   function catalogPage(content){
     return '<div class="ji-shell mizan-catalog-page" dir="rtl">'+content+'</div>';
@@ -130,7 +130,6 @@
     }).join('');
     return catalogPage(
       catalogBackBar('أرشيف الامتحانات')+
-      '<h2 class="mizan-catalog-title">سنوات الامتحانات</h2>'+
       '<div class="mizan-stat-list">'+statChip(filtered.length,'سنة')+statChip(questionTotal,'سؤالاً')+'</div>'+
       '<div class="mizan-range-select">'+
         '<label>من سنة<select data-ji-filter="from" aria-label="من سنة">'+fromOptions+'</select></label>'+
@@ -143,8 +142,8 @@
   function renderSubjects(){
     const entry=yearEntry(state.year), available=entry&&Array.isArray(entry.subjects)?entry.subjects:[], count=yearQuestionCount(entry);
     return shell(''+window.MizanSectionNavigation.render({section:'المعهد القضائي',trail:['أرشيف الامتحانات','امتحانات '+state.year],action:'years',actionAttribute:'data-ji-action'})+''+
-      '<section class="ji-intro ji-intro-compact mizan-section-hero"><div class="mizan-section-hero-heading"><h2>اختر المادة القانونية</h2></div><div class="ji-stats ji-stats-single"><div><strong>'+count+'</strong><span>سؤال متاح لهذه السنة</span></div><div><strong>'+available.length+'</strong><span>مواد متاحة لهذه السنة</span></div></div></section>'+
-      '<section class="ji-panel"><div class="ji-section-heading"><div><span class="ji-kicker">المواد الدراسية</span><h2>مواد المعهد القضائي</h2></div></div><div class="ji-subject-grid">'+available.map((item,i)=>{
+      '<section class="ji-intro ji-intro-compact mizan-section-hero"><div class="ji-stats ji-stats-single"><div><strong>'+count+'</strong><span>سؤال متاح لهذه السنة</span></div><div><strong>'+available.length+'</strong><span>مواد متاحة لهذه السنة</span></div></div></section>'+
+      '<section class="ji-panel"><div class="ji-subject-grid">'+available.map((item,i)=>{
         const s=subject(item.subjectId);if(!s)return '';
         const total=Number(item.questionCount||0);
         const description=String(s.description||'').trim();
@@ -179,7 +178,7 @@
     const all=subjectQuestions(s.id,state.year);
     const list=all.filter(q=>[q.question,q.text,...(Array.isArray(q.parts)?q.parts.map(p=>p.text):[])].filter(Boolean).join(' ').toLocaleLowerCase('ar').includes(state.query.toLocaleLowerCase('ar')));
     return shell(''+window.MizanSectionNavigation.render({section:'المعهد القضائي',trail:['أرشيف الامتحانات',String(state.year),s.name],action:'subjects',actionAttribute:'data-ji-action'})+''+
-      '<section class="ji-panel"><div class="ji-question-toolbar"><div><span class="ji-kicker">بنك الأسئلة</span><h2>أسئلة المادة</h2><span class="ji-count">'+list.length+' من '+all.length+' سؤال</span></div><label class="ji-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" data-ji-search placeholder="ابحث في نصوص الأسئلة..." value="'+esc(state.query)+'"></label></div>'+
+      '<section class="ji-panel"><div class="ji-question-toolbar"><div><span class="ji-count">'+list.length+' من '+all.length+' سؤال</span></div><label class="ji-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" data-ji-search placeholder="ابحث في نصوص الأسئلة..." value="'+esc(state.query)+'"></label></div>'+
       (list.length?'<div class="ji-question-list">'+list.map(questionCard).join('')+'</div>':emptyState(state.query?'لا توجد نتائج مطابقة':'لا توجد أسئلة مضافة لهذه المادة في هذه السنة بعد',state.query?'جرّب كلمات بحث أخرى.':'ستظهر الأسئلة بعد إضافة بياناتها الأصلية إلى ملف الأرشيف، دون إنشاء أسئلة افتراضية.'))+'</section>');
   }
   function readSavedRecords(){
@@ -347,7 +346,6 @@
       }).join('');
       return catalogPage(
         catalogBackBar('الأسئلة والحلول')+
-        '<h2 class="mizan-catalog-title">الأسئلة والحلول</h2>'+
         '<div class="mizan-stat-list">'+statChip(subjects.length,'مواد')+statChip(totalQuestions,'سؤالاً')+'</div>'+
         '<label class="mizan-catalog-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" data-ji-answer-search aria-label="ابحث عن مادة قانونية" placeholder="ابحث عن مادة قانونية…" value="'+esc(state.query)+'"></label>'+
         '<div class="mizan-subject-list">'+(rows||emptyState('لا توجد مواد مطابقة','جرّب البحث باسم مادة أخرى.'))+'</div>'
@@ -357,7 +355,7 @@
     const rows=judicialAnswersCache.get(selected)||[];
     const filtered=rows.filter(row=>[row.subjectId,current?.name,row.subject,row.question,row.answer,row.source].filter(Boolean).join(' ').toLocaleLowerCase('ar').includes(query));
     return shell(''+window.MizanSectionNavigation.render({section:'المعهد القضائي',trail:['الأسئلة والحلول',current?.name||'المادة القانونية'],action:'answer-subjects',actionAttribute:'data-ji-action'})+''+
-      '<section class="ji-panel ji-answer-library"><div class="ji-question-toolbar"><div><span class="ji-kicker">موسوعة مستقلة</span><h2>'+esc(current?.name||'الأسئلة والحلول')+'</h2><span class="ji-count">'+filtered.length+' سؤال وجواب</span></div><label class="ji-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" data-ji-answer-search placeholder="ابحث في الأسئلة والإجابات..." value="'+esc(state.query)+'"></label></div>'+
+      '<section class="ji-panel ji-answer-library"><div class="ji-question-toolbar"><div><span class="ji-count">'+filtered.length+' سؤال وجواب</span></div><label class="ji-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" data-ji-answer-search placeholder="ابحث في الأسئلة والإجابات..." value="'+esc(state.query)+'"></label></div>'+
       (filtered.length?'<div class="ji-question-list">'+filtered.map(row=>{return '<article class="ji-question-card ji-answer-library-card"><div class="ji-question-meta"><span>'+esc(current?.name||row.subject||'مادة غير محددة')+'</span><span>'+esc(row.type==='practical'?'واقعة عملية':row.type==='topic'?'موضوع قانوني':'سؤال نظري')+'</span></div><h3>'+esc(row.question)+'</h3><details class="ji-answer" open><summary><i class="fas fa-lightbulb" aria-hidden="true"></i> الإجابة والحل</summary><div class="ji-answer-content">'+esc(row.answer).replace(/\\n/g,'<br>')+'</div></details>'+(row.source?'<div class="ji-question-source">'+esc(row.source)+'</div>':'')+'</article>';}).join('')+'</div>':emptyState('لا توجد أسئلة منشورة لهذه المادة','ستظهر الأسئلة هنا فور نشرها من لوحة الإدارة.'))+'</section>');
   }
   function renderSaved(){
@@ -368,7 +366,7 @@
     });
     const list=ids.map(uid=>byId.get(String(uid))).filter(Boolean).map(item=>({...item.question,year:item.year||item.question.year}));
     const missing=ids.length-list.length;
-    return shell(''+window.MizanSectionNavigation.render({section:'المعهد القضائي',trail:['أرشيف الامتحانات','الأسئلة المحفوظة'],action:'years',actionAttribute:'data-ji-action'})+'<section class="ji-panel"><div class="ji-section-heading"><div><span class="ji-kicker">مكتبتك الخاصة</span><h2>الأسئلة المحفوظة</h2></div><span class="ji-count">'+list.length+' سؤال</span></div>'+
+    return shell(''+window.MizanSectionNavigation.render({section:'المعهد القضائي',trail:['أرشيف الامتحانات','الأسئلة المحفوظة'],action:'years',actionAttribute:'data-ji-action'})+'<section class="ji-panel"><div class="ji-section-heading"><span class="ji-count">'+list.length+' سؤال</span></div>'+
       (list.length?'<div class="ji-question-list">'+list.map(questionCard).join('')+'</div>':emptyState('لا توجد أسئلة محفوظة','استخدم زر «حفظ السؤال» في بنك الأسئلة لإضافته إلى هذه القائمة.'))+
       (missing?'<p class="ji-note">تعذر العثور على بيانات '+missing+' من الأسئلة المحفوظة القديمة في الأرشيف الحالي.</p>':'')+'</section>');
   }
