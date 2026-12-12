@@ -531,7 +531,10 @@
   --mizan-section-card-radius:var(--mizan-radius-card);
   --mizan-section-card-icon-radius:var(--mizan-radius-icon);
   --mizan-section-card-min-height:168px;
-  --mizan-section-card-wide-min-height:112px;
+  --mizan-section-card-wide-min-height:88px;
+  --mizan-section-card-wide-padding:var(--mizan-space-3);
+  --mizan-section-card-wide-icon-size:42px;
+  --mizan-section-card-wide-title-size:var(--mizan-font-size-md);
   --mizan-section-card-icon-size:48px;
   --mizan-judicial-subject-icon-size:44px;
   --mizan-judicial-entry-icon-size:48px;
