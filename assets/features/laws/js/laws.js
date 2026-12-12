@@ -76,21 +76,21 @@
   function renderLawCard(law) {
     const articles = Number.isInteger(law.articlesCount) ? formatCount(law.articlesCount) + ' مادة' : 'تشريع عراقي';
     const category = String(law.category || 'تشريع عراقي');
-    return \`
-      <button type="button" class="laws-card" data-law-id="\${escapeHtml(law.id)}">
-        <span class="laws-card-icon" aria-hidden="true"><i class="fas \${lawIcon(law)}"></i></span>
+    return `
+      <button type="button" class="laws-card" data-law-id="${escapeHtml(law.id)}">
+        <span class="laws-card-icon" aria-hidden="true"><i class="fas ${lawIcon(law)}"></i></span>
         <span class="laws-card-copy">
-          <strong>\${escapeHtml(law.name)}</strong>
-          <small>\${escapeHtml(category)} <span aria-hidden="true">·</span> \${articles}</small>
+          <strong>${escapeHtml(law.name)}</strong>
+          <small>${escapeHtml(category)} <span aria-hidden="true">·</span> ${articles}</small>
         </span>
         <span class="laws-card-arrow" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
-      </button>\`;
+      </button>`;
   }
 
   function renderLawList() {
     const target = section();
     if (!target) return;
-    target.innerHTML = \`
+    target.innerHTML = `
       <div class="laws-page">
         <section class="laws-landing-header" aria-labelledby="laws-page-title">
           <div class="laws-heading-copy">
@@ -109,7 +109,7 @@
         <div class="laws-list" data-laws-list aria-live="polite">
           <div class="laws-loading" role="status">جارٍ تحميل فهرس القوانين…</div>
         </div>
-      </div>\`;
+      </div>`;
 
     loadRegistry().then(data => {
       const list = target.querySelector('[data-laws-list]');
@@ -151,30 +151,30 @@
     const target = section();
     if (!target) return;
     const articleCount = Number.isInteger(meta.articlesCount) ? meta.articlesCount : 0;
-    target.innerHTML = \`
+    target.innerHTML = `
       <div class="laws-page laws-detail-page">
         <div class="laws-detail-toolbar">
-          <span class="laws-breadcrumb"><span>القوانين العراقية</span><i class="fas fa-chevron-left" aria-hidden="true"></i><strong>\${escapeHtml(meta.name)}</strong></span>
+          <span class="laws-breadcrumb"><span>القوانين العراقية</span><i class="fas fa-chevron-left" aria-hidden="true"></i><strong>${escapeHtml(meta.name)}</strong></span>
           <button type="button" class="laws-back-btn" data-laws-list-back><i class="fas fa-arrow-right" aria-hidden="true"></i> رجوع</button>
         </div>
         <header class="laws-detail-heading">
-          <h1>\${escapeHtml(meta.name)}</h1>
-          <span class="laws-detail-count">\${formatCount(articleCount)} مادة</span>
+          <h1>${escapeHtml(meta.name)}</h1>
+          <span class="laws-detail-count">${formatCount(articleCount)} مادة</span>
         </header>
         <form class="laws-article-search" data-law-search-form>
           <label class="laws-article-search-field" for="laws-article-number">
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-            <input id="laws-article-number" name="article" type="number" min="1" \${articleCount ? 'max="' + articleCount + '"' : ''} step="1" inputmode="numeric" placeholder="رقم المادة" required>
+            <input id="laws-article-number" name="article" type="number" min="1" ${articleCount ? 'max="' + articleCount + '"' : ''} step="1" inputmode="numeric" placeholder="رقم المادة" required>
           </label>
           <button type="submit" class="laws-search-submit">انتقال</button>
         </form>
-        <p class="laws-search-hint">\${articleCount ? 'أدخل رقماً من 1 إلى ' + formatCount(articleCount) : 'أدخل رقم المادة المطلوبة.'}</p>
+        <p class="laws-search-hint">${articleCount ? 'أدخل رقماً من 1 إلى ' + formatCount(articleCount) : 'أدخل رقم المادة المطلوبة.'}</p>
         <button type="button" class="laws-read-all" data-law-read>
           <span><i class="fas fa-book-open" aria-hidden="true"></i><strong>قراءة القانون كاملاً</strong></span>
           <i class="fas fa-chevron-left laws-read-arrow" aria-hidden="true"></i>
         </button>
         <div class="laws-content" data-law-content><div class="laws-loading" role="status">اختر قراءة القانون كاملاً أو ابحث عن رقم مادة.</div></div>
-      </div>\`;
+      </div>`;
 
     const backButton = target.querySelector('[data-laws-list-back]');
     backButton.addEventListener('click', renderLawList);
@@ -190,12 +190,12 @@
 
   function renderArticle(article) {
     const text = Array.isArray(article.paragraphs) ? article.paragraphs.join('\\n\\n') : (article.text || '');
-    return \`
-      <article class="law-article" id="law-article-\${Number(article.number)}">
-        <div class="law-article-heading"><span>المادة (\${Number(article.number)})</span><button type="button" data-copy-article="\${Number(article.number)}" aria-label="نسخ نص المادة"><i class="fas fa-copy"></i><span>نسخ</span></button></div>
-        \${article.title ? '<h3>' + escapeHtml(article.title) + '</h3>' : ''}
-        <div class="law-article-text">\${escapeHtml(text)}</div>
-      </article>\`;
+    return `
+      <article class="law-article" id="law-article-${Number(article.number)}">
+        <div class="law-article-heading"><span>المادة (${Number(article.number)})</span><button type="button" data-copy-article="${Number(article.number)}" aria-label="نسخ نص المادة"><i class="fas fa-copy"></i><span>نسخ</span></button></div>
+        ${article.title ? '<h3>' + escapeHtml(article.title) + '</h3>' : ''}
+        <div class="law-article-text">${escapeHtml(text)}</div>
+      </article>`;
   }
 
   function bindCopyButtons(target) {
