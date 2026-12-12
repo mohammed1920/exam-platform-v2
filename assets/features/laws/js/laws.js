@@ -7,13 +7,28 @@
   let registryPromise = null;
   const lawCache = new Map();
   let currentLaw = null;
-  let currentLawMeta = null;
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  function section() { return document.getElementById(sectionId); }
+  const formatCount = value => Math.max(0, Number(value) || 0).toLocaleString('en-US');
+
+  function normalizeSearch(value) {
+    return String(value ?? '')
+      .toLocaleLowerCase('ar')
+      .normalize('NFD')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+      .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+      .trim();
+  }
+
+  function section() {
+    return document.getElementById(sectionId);
+  }
 
   function loadRegistry() {
     if (!registryPromise) {
@@ -47,47 +62,85 @@
       });
   }
 
+  function lawIcon(meta) {
+    const identity = String(meta.id || '').toLowerCase();
+    const category = String(meta.category || '').toLowerCase();
+    const name = String(meta.name || '');
+    if (identity.includes('constitution') || category.includes('دستور')) return 'fa-landmark';
+    if (identity.includes('penal') || category.includes('جزائي')) return 'fa-shield-halved';
+    if (identity.includes('execution') || name.includes('التنفيذ')) return 'fa-gavel';
+    if (identity.includes('civil') || name.includes('المرافعات')) return 'fa-file-lines';
+    return 'fa-scale-balanced';
+  }
+
+  function renderLawCard(law) {
+    const articles = Number.isInteger(law.articlesCount) ? formatCount(law.articlesCount) + ' مادة' : 'تشريع عراقي';
+    const category = String(law.category || 'تشريع عراقي');
+    return \`
+      <button type="button" class="laws-card" data-law-id="\${escapeHtml(law.id)}">
+        <span class="laws-card-icon" aria-hidden="true"><i class="fas \${lawIcon(law)}"></i></span>
+        <span class="laws-card-copy">
+          <strong>\${escapeHtml(law.name)}</strong>
+          <small>\${escapeHtml(category)} <span aria-hidden="true">·</span> \${articles}</small>
+        </span>
+        <span class="laws-card-arrow" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
+      </button>\`;
+  }
+
   function renderLawList() {
     const target = section();
     if (!target) return;
-    target.innerHTML = `
+    target.innerHTML = \`
       <div class="laws-page">
-        <section class="mizan-section-hero">
-          <div class="mizan-section-hero-heading"><h1>القوانين العراقية</h1></div>
+        <section class="laws-landing-header" aria-labelledby="laws-page-title">
+          <div class="laws-heading-copy">
+            <h1 id="laws-page-title">القوانين العراقية</h1>
+            <p>نصوص التشريعات مع إمكانية البحث برقم المادة.</p>
+          </div>
+          <div class="laws-overview-stats" aria-label="إحصائيات مكتبة القوانين">
+            <span class="laws-stat"><strong data-laws-count>—</strong><span>قوانين</span></span>
+            <span class="laws-stat"><strong data-laws-articles>—</strong><span>مادة</span></span>
+          </div>
         </section>
-        <div class="laws-list-toolbar">
-          <div><h2>التشريعات المتاحة</h2></div>
-          <span class="laws-count" data-laws-count>—</span>
+        <label class="laws-search" for="laws-library-search">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="laws-library-search" type="search" data-laws-search placeholder="ابحث عن قانون..." autocomplete="off" aria-label="ابحث في القوانين العراقية">
+        </label>
+        <div class="laws-list" data-laws-list aria-live="polite">
+          <div class="laws-loading" role="status">جارٍ تحميل فهرس القوانين…</div>
         </div>
-        <div class="laws-list" data-laws-list><div class="laws-loading" role="status">جارٍ تحميل فهرس القوانين…</div></div>
-      </div>`;
+      </div>\`;
+
     loadRegistry().then(data => {
       const list = target.querySelector('[data-laws-list]');
+      const search = target.querySelector('[data-laws-search]');
       const count = target.querySelector('[data-laws-count]');
-      if (!list || !count) return;
-      count.textContent = String(data.laws.length) + ' قانون';
-      if (!data.laws.length) {
-        list.innerHTML = `
-          <div class="laws-empty-state">
-            <div class="laws-empty-icon"><i class="fas fa-book-open"></i></div>
-            <h3>مكتبة القوانين قيد التجهيز</h3>
-            <p>تم تجهيز القسم لاستقبال ملفات القوانين. سيظهر كل قانون هنا تلقائياً بعد إضافة بياناته إلى فهرس القوانين.</p>
-            <span>الخطوة التالية: إضافة دستور جمهورية العراق لعام 2005</span>
-          </div>`;
-        return;
-      }
-      list.innerHTML = data.laws.map(law => `
-        <button type="button" class="laws-card" data-law-id="${escapeHtml(law.id)}">
-          <span class="laws-card-icon"><i class="fas fa-scale-balanced"></i></span>
-          <span class="laws-card-copy"><strong>${escapeHtml(law.name)}</strong><small>${escapeHtml(law.category || 'تشريع عراقي')}${Number.isInteger(law.articlesCount) ? ' · ' + law.articlesCount + ' مادة' : ''}</small></span>
-          <span class="laws-card-arrow" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
-        </button>`).join('');
-      list.querySelectorAll('[data-law-id]').forEach(button => {
-        button.addEventListener('click', () => {
-          const meta = data.laws.find(item => item.id === button.dataset.lawId);
-          if (meta) openLaw(meta);
-        });
+      const articles = target.querySelector('[data-laws-articles]');
+      if (!list || !search || !count || !articles) return;
+
+      const laws = data.laws;
+      const articleTotal = laws.reduce((total, law) => total + (Number.isInteger(law.articlesCount) ? law.articlesCount : 0), 0);
+      count.textContent = formatCount(laws.length);
+      articles.textContent = formatCount(articleTotal);
+
+      const renderResults = query => {
+        const term = normalizeSearch(query);
+        const matches = term
+          ? laws.filter(law => normalizeSearch([law.name, law.category, law.description, law.id].join(' ')).includes(term))
+          : laws;
+        list.innerHTML = matches.length
+          ? matches.map(renderLawCard).join('')
+          : '<div class="laws-empty-state"><span class="laws-empty-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span><h2>لم نعثر على قانون مطابق</h2><p>جرّب البحث باسم القانون أو تصنيفه.</p></div>';
+      };
+
+      search.addEventListener('input', () => renderResults(search.value));
+      list.addEventListener('click', event => {
+        const button = event.target.closest('[data-law-id]');
+        if (!button || !list.contains(button)) return;
+        const meta = laws.find(item => item.id === button.dataset.lawId);
+        if (meta) openLaw(meta);
       });
+      renderResults('');
     }).catch(() => {
       const list = target.querySelector('[data-laws-list]');
       if (list) list.innerHTML = '<div class="laws-error" role="alert">تعذر تحميل فهرس القوانين. تحقق من الاتصال ثم أعد المحاولة.</div>';
@@ -95,45 +148,54 @@
   }
 
   function openLaw(meta) {
-    currentLawMeta = meta;
     const target = section();
     if (!target) return;
-    target.innerHTML = `
-      <div class="laws-page">
-        <div class="laws-top-actions"><button type="button" class="laws-back-btn" data-laws-list-back><i class="fas fa-arrow-right"></i> قائمة القوانين</button></div>
-        <header class="laws-detail-header mizan-section-hero">
-          <div class="mizan-section-hero-heading"><h1>${escapeHtml(meta.name)}</h1></div>
-        </header>
-        <div class="laws-choice-grid">
-          <button type="button" class="laws-choice-card" data-law-read><span><i class="fas fa-book-open"></i></span><strong>قراءة القانون كاملًا</strong><small>عرض الديباجة والمواد بالتسلسل</small></button>
-          <form class="laws-choice-card laws-search-form" data-law-search-form>
-            <label for="laws-article-number"><span><i class="fas fa-magnifying-glass"></i></span><strong>البحث برقم مادة</strong></label>
-            <small>انتقل مباشرةً إلى المادة المطلوبة</small>
-            <div class="laws-search-row"><input id="laws-article-number" name="article" type="number" min="1" step="1" inputmode="numeric" placeholder="رقم المادة" required><button type="submit">بحث</button></div>
-          </form>
+    const articleCount = Number.isInteger(meta.articlesCount) ? meta.articlesCount : 0;
+    target.innerHTML = \`
+      <div class="laws-page laws-detail-page">
+        <div class="laws-detail-toolbar">
+          <span class="laws-breadcrumb"><span>القوانين العراقية</span><i class="fas fa-chevron-left" aria-hidden="true"></i><strong>\${escapeHtml(meta.name)}</strong></span>
+          <button type="button" class="laws-back-btn" data-laws-list-back><i class="fas fa-arrow-right" aria-hidden="true"></i> رجوع</button>
         </div>
-        <div class="laws-content" data-law-content><div class="laws-loading" role="status">سيتم تحميل نص القانون عند اختيار القراءة أو البحث عن مادة.</div></div>
-      </div>`;
-    const backButton=target.querySelector('[data-laws-list-back]');
+        <header class="laws-detail-heading">
+          <h1>\${escapeHtml(meta.name)}</h1>
+          <span class="laws-detail-count">\${formatCount(articleCount)} مادة</span>
+        </header>
+        <form class="laws-article-search" data-law-search-form>
+          <label class="laws-article-search-field" for="laws-article-number">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="laws-article-number" name="article" type="number" min="1" \${articleCount ? 'max="' + articleCount + '"' : ''} step="1" inputmode="numeric" placeholder="رقم المادة" required>
+          </label>
+          <button type="submit" class="laws-search-submit">انتقال</button>
+        </form>
+        <p class="laws-search-hint">\${articleCount ? 'أدخل رقماً من 1 إلى ' + formatCount(articleCount) : 'أدخل رقم المادة المطلوبة.'}</p>
+        <button type="button" class="laws-read-all" data-law-read>
+          <span><i class="fas fa-book-open" aria-hidden="true"></i><strong>قراءة القانون كاملاً</strong></span>
+          <i class="fas fa-chevron-left laws-read-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="laws-content" data-law-content><div class="laws-loading" role="status">اختر قراءة القانون كاملاً أو ابحث عن رقم مادة.</div></div>
+      </div>\`;
+
+    const backButton = target.querySelector('[data-laws-list-back]');
     backButton.addEventListener('click', renderLawList);
-    window.MizanSectionNavigation?.wrapButton(backButton,{section:'القوانين العراقية',trail:[meta.name]});
+    window.MizanSectionNavigation?.wrapButton(backButton, { section: 'القوانين العراقية', trail: [meta.name] });
     target.querySelector('[data-law-read]').addEventListener('click', () => loadAndRender(meta, null));
     target.querySelector('[data-law-search-form]').addEventListener('submit', event => {
       event.preventDefault();
       const number = Number(new FormData(event.currentTarget).get('article'));
-      if (!Number.isInteger(number) || number < 1) return;
+      if (!Number.isInteger(number) || number < 1 || (articleCount && number > articleCount)) return;
       loadAndRender(meta, number);
     });
   }
 
   function renderArticle(article) {
     const text = Array.isArray(article.paragraphs) ? article.paragraphs.join('\\n\\n') : (article.text || '');
-    return `
-      <article class="law-article" id="law-article-${Number(article.number)}">
-        <div class="law-article-heading"><span>المادة (${Number(article.number)})</span><button type="button" data-copy-article="${Number(article.number)}" aria-label="نسخ نص المادة"><i class="fas fa-copy"></i><span>نسخ</span></button></div>
-        ${article.title ? '<h3>' + escapeHtml(article.title) + '</h3>' : ''}
-        <div class="law-article-text">${escapeHtml(text)}</div>
-      </article>`;
+    return \`
+      <article class="law-article" id="law-article-\${Number(article.number)}">
+        <div class="law-article-heading"><span>المادة (\${Number(article.number)})</span><button type="button" data-copy-article="\${Number(article.number)}" aria-label="نسخ نص المادة"><i class="fas fa-copy"></i><span>نسخ</span></button></div>
+        \${article.title ? '<h3>' + escapeHtml(article.title) + '</h3>' : ''}
+        <div class="law-article-text">\${escapeHtml(text)}</div>
+      </article>\`;
   }
 
   function bindCopyButtons(target) {
@@ -191,7 +253,7 @@
       const closingMarkup = typeof closing === 'string' && closing.trim()
         ? '<section class="law-closing"><h2>الخاتمة</h2><div>' + escapeHtml(closing) + '</div></section>'
         : '';
-      content.innerHTML = '<div class="laws-reading-toolbar"><strong>نص القانون</strong><span>' + articles.length + ' مادة</span></div>' +
+      content.innerHTML = '<div class="laws-reading-toolbar"><strong>نص القانون</strong><span>' + formatCount(articles.length) + ' مادة</span></div>' +
         preamble + contentsIndex + articles.map(renderArticle).join('') + closingMarkup;
       const contentsForm = content.querySelector('.law-contents-index');
       contentsForm?.addEventListener('submit', event => {

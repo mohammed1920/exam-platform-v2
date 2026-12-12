@@ -127,7 +127,7 @@
         return;
       }
       const script = document.createElement('script');
-      script.src = 'assets/features/laws/js/laws.js?v=1.9';
+      script.src = 'assets/features/laws/js/laws.js?v=2.0';
       script.dataset.mizanLawsLoader = '1';
       script.onload = () => window.mizanLaws ? resolve(window.mizanLaws) : reject(new Error('تعذر تهيئة قسم القوانين'));
       script.onerror = () => reject(new Error('تعذر تحميل قسم القوانين'));
