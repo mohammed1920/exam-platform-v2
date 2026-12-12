@@ -206,7 +206,6 @@ main.container{
   opacity:1;
   transition:opacity var(--mizan-duration-medium) ease;
 }
-.home-category-card:hover:after{opacity:1;}
 .home-category-card:active{transform:translateY(-1px) scale(.992);}
 .home-category-card:focus-visible{
   outline:var(--mizan-focus-ring-width) solid var(--mizan-focus-ring);
