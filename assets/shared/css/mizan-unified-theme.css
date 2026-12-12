@@ -2178,3 +2178,17 @@ html body :is(.ji-search,.lawyers-search)>i{
 @media(prefers-reduced-motion:reduce){.mizan-section-nav__back{transition:none}.mizan-section-nav__back:hover{transform:none}}
 
 .mizan-article-page-topbar>.mizan-section-nav{flex:1 1 auto;width:auto;margin:0}
+
+/* Page-title alignment: final shared cascade for full-width section headings. */
+html body #judicial-institute-section .ji-header-home,
+html body #laws-section .laws-page-header{
+  display:block;width:100%;margin-inline:auto;padding:0;text-align:center;
+}
+html body #judicial-institute-section .ji-header-home .mizan-section-hero-heading,
+html body #laws-section .laws-page-header .mizan-section-hero-heading{
+  display:block;width:100%;min-width:0;margin-inline:auto;text-align:center;
+}
+html body #judicial-institute-section .ji-header-home .mizan-section-hero-heading h1,
+html body #laws-section .laws-page-header .mizan-section-hero-heading h1{
+  display:block;width:100%;margin-inline:0;text-align:center;
+}
