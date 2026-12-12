@@ -1331,7 +1331,6 @@ html body header .mizan-header-copy h1{
   border-color:var(--mizan-contact-phone-border-dark);
 }
 .results-box,
-.home-category-card[data-home-action],
 .petition-form-panel{
   border-top:2px solid var(--mizan-gold-line);
 }
