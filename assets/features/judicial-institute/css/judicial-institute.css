@@ -41,9 +41,6 @@
 
 
 .ji-note{display:flex;align-items:flex-start;gap:var(--mizan-space-2);margin:var(--mizan-space-4) 0 0;color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);line-height:1.7}
-.ji-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:var(--mizan-space-2);color:var(--mizan-muted);font-size:var(--mizan-font-size-xs)}
-.ji-breadcrumb button{padding:var(--mizan-space-1) 0;border:0;background:none;color:var(--mizan-primary-500);font:inherit;font-weight:800;cursor:pointer}
-.ji-breadcrumb>span{color:var(--mizan-heading);font-weight:800}
 .ji-intro-compact{padding:0}
 .ji-subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--mizan-space-3)}
 .ji-subject-card{display:flex;align-items:center;gap:var(--mizan-space-3);min-width:0;padding:var(--mizan-space-4);border:var(--mizan-section-card-border-width) solid var(--mizan-border);border-radius:var(--mizan-radius-xl);color:var(--mizan-text);text-align:right;cursor:pointer;transition:var(--mizan-transition-standard)}
