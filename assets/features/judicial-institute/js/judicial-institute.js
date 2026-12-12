@@ -57,33 +57,12 @@
     return '<div class="ji-shell" dir="rtl">'+heading+content+'</div>';
   }
   function renderLanding(){
-    const all=archiveYears();
-    const savedCount=savedIds().length;
-    return shell(
-      '<section class="ji-entry-list">'+
-      '<button type="button" class="ji-bank-card" data-ji-action="archive">'+
-        '<span class="ji-entry-icon"><i class="fas fa-landmark" aria-hidden="true"></i></span>'+
-        '<span class="ji-entry-copy"><strong>بنك أسئلة الأعوام السابقة</strong><small>تصفح أسئلة الامتحانات حسب السنة والمادة القانونية.</small></span>'+
-        '<span class="ji-entry-stats">'+
-          '<span><strong>'+data.years.reduce((n,y)=>n+yearQuestionCount(y),0)+'</strong><small>سؤال</small></span>'+
-          '<span><strong>'+data.subjects.length+'</strong><small>مواد</small></span>'+
-          '<span><strong>'+all.length+'</strong><small>سنوات</small></span>'+
-        '</span>'+
-        '<i class="fas fa-arrow-left ji-entry-arrow" aria-hidden="true"></i>'+
-      '</button>'+
-      '<button type="button" class="ji-bank-card ji-answers-entry" data-ji-action="answers">'+
-        '<span class="ji-entry-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>'+
-        '<span class="ji-entry-copy"><strong>أسئلة وأجوبة المعهد القضائي</strong><small>أسئلة نظرية ووقائع عملية مع الإجابات والحلول القانونية.</small></span>'+
-        '<span class="ji-entry-stats"><span><strong>Q&amp;A</strong><small>موسوعة مستقلة</small></span></span>'+
-        '<i class="fas fa-arrow-left ji-entry-arrow" aria-hidden="true"></i>'+
-      '</button>'+
-      '<button type="button" class="ji-entry-card ji-saved-entry" data-ji-action="saved">'+
-        '<span class="ji-entry-icon"><i class="fas fa-bookmark" aria-hidden="true"></i></span>'+
-        '<span class="ji-entry-copy"><strong>المحفوظات</strong><small>الأسئلة التي حفظتها للرجوع إليها لاحقاً.</small></span>'+
-        '<b class="ji-entry-count">'+savedCount+'</b>'+
-        '<i class="fas fa-arrow-left ji-entry-arrow" aria-hidden="true"></i>'+
-      '</button>'+
-      '</section>',true);
+    const questionCount=data.years.reduce((total,year)=>total+yearQuestionCount(year),0);
+    return shell(window.MizanSectionCard.renderGrid([
+      {title:'بنك أسئلة الأعوام السابقة',description:'تصفح أسئلة الامتحانات حسب السنة والمادة القانونية.',icon:'fas fa-landmark',count:questionCount,unit:'سؤال',action:'archive',actionAttribute:'data-ji-action',variant:'wide'},
+      {title:'أسئلة وأجوبة المعهد القضائي',description:'أسئلة نظرية ووقائع عملية مع الإجابات والحلول القانونية.',icon:'fas fa-book-open',count:0,action:'answers',actionAttribute:'data-ji-action',variant:'wide'},
+      {title:'الأسئلة المحفوظة',description:'الأسئلة التي حفظتها للرجوع إليها لاحقاً.',icon:'fas fa-bookmark',count:savedIds().length,unit:'سؤال',action:'saved',actionAttribute:'data-ji-action',variant:'wide'}
+    ]),true);
   }
   function catalogPage(content){
     return '<div class="ji-shell mizan-catalog-page" dir="rtl">'+content+'</div>';
