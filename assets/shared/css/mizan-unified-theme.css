@@ -1799,7 +1799,6 @@ html body :is(
   .lawyer-card h3,.mizan-article-card h3,.mizan-profile-section h3
 ){color:var(--mizan-heading)}
 html body :is(
-  .home-category-card:not([data-home-action="books"]) small,
   .ji-entry-copy small small,.ji-subject-copy small,.ji-subject-count,
   .laws-card-copy small,.laws-choice-card small,
   .petition-template-card p,.lawyer-card p,
