@@ -68,14 +68,12 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .procedures-workf
 @media(max-width:600px){.procedures-title-item{padding:14px}.procedures-detail-card{padding:18px}}
 
 .procedures-search-panel{margin-top:var(--mizan-space-4);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-.procedures-search-panel>label{display:flex;align-items:center;gap:10px;margin-bottom:var(--mizan-space-3);color:var(--mizan-procedures-search-fg);font-weight:800;line-height:1.6}
-.procedures-search-panel>label i{color:var(--mizan-procedures-search-action)}
-.procedures-search-field{display:flex;align-items:center;gap:8px;min-width:0}
+.procedures-search-field{display:flex;align-items:center;gap:var(--mizan-space-2);min-width:0}
+.procedures-search-icon{flex:0 0 auto;color:var(--mizan-procedures-search-action);font-size:var(--mizan-font-size-lg)}
 
 .procedures-search-field input{width:100%;min-width:0;padding:11px 2px;border:0;outline:0;background:transparent;color:var(--mizan-procedures-search-fg);font:inherit}
 .procedures-search-field input::placeholder{color:var(--mizan-procedures-search-muted);opacity:1}
 .procedures-search-field button{width:32px;height:32px;border:0;border-radius:9px;background:var(--mizan-procedures-search-clear-bg);color:var(--mizan-procedures-search-action);cursor:pointer}
-.procedures-search-panel>p{margin:9px 0 0;color:var(--mizan-procedures-search-muted);font-size:var(--mizan-font-size-xs);line-height:1.7}
 .procedures-search-results,.procedures-category-results{margin-top:var(--mizan-space-3)}
 .procedures-search-empty{margin:0;padding:12px 2px;color:var(--mizan-procedures-search-muted);font-size:var(--mizan-font-size-sm);line-height:1.8}
 .procedures-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:var(--mizan-space-2)}
@@ -85,7 +83,6 @@ html:not([data-theme="light"]):not([data-admin-theme="light"]) .procedures-workf
 .procedures-category-results .procedures-title-item,.procedures-search-results .procedures-title-item{background:var(--mizan-procedures-results-card-bg);box-shadow:none}
 /* Layout refinements: section search first; category results replace the cards in-place. */
 .procedures-search-panel{margin-top:0;margin-bottom:var(--mizan-space-4)}
-.procedures-search-panel>p{display:none}
 .procedures-content-panel{min-width:0;scroll-margin-top:16px}
 #procedures-category-grid[hidden],.procedures-category-results[hidden],.procedures-detail[hidden]{display:none}
 .procedures-category-results{margin-top:0}
