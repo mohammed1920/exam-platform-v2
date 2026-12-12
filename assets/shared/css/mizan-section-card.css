@@ -101,24 +101,29 @@ button.mizan-section-card:focus-visible{
   height:var(--mizan-section-card-wide-icon-size);
 }
 .mizan-section-card--wide .mizan-section-card__copy{
-  flex:1 1 auto;
+  flex:1 1 0;
   width:auto;
+  min-width:0;
 }
 .mizan-section-card--wide .mizan-section-card__title{
   margin:0;
   overflow:hidden;
   font-size:var(--mizan-section-card-wide-title-size);
-  text-overflow:ellipsis;
+  text-overflow:clip;
   white-space:nowrap;
 }
 .mizan-section-card--wide .mizan-section-card__badge{
+  flex:0 0 auto;
   align-self:center;
+  gap:var(--mizan-space-1);
   margin-top:0;
+  padding:var(--mizan-section-card-wide-badge-padding);
+  font-size:var(--mizan-section-card-wide-badge-size);
 }
 .mizan-section-card__arrow{
   flex:0 0 auto;
   color:var(--mizan-section-card-text-muted);
-  font-size:var(--mizan-font-size-sm);
+  font-size:var(--mizan-font-size-xs);
 }
 .mizan-section-card--disabled{
   border-style:dashed;
