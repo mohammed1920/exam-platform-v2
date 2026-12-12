@@ -1758,7 +1758,6 @@ html:is([data-theme="light"],[data-admin-theme="light"]) body .exam-dashboard-ta
 .mizan-pulpit-hero.mizan-section-hero,.petitions-hero.mizan-section-hero,.laws-page-header.mizan-section-hero,.laws-detail-header.mizan-section-hero,.procedures-hero.mizan-section-hero{margin:0 0 var(--mizan-space-5)}
 .petitions-hero.mizan-section-hero{margin:var(--mizan-petitions-hero-margin)}
 .mizan-pulpit-hero.mizan-section-hero .mizan-pulpit-hero-actions{padding-top:0}
-.ji-header.mizan-section-hero .ji-back{align-self:flex-start}
 @media(max-width:600px){
   .mizan-section-hero{gap:var(--mizan-space-2)}
   .mizan-section-hero-heading h1,.mizan-section-hero-heading h2{font-size:var(--mizan-section-hero-title-size-mobile)}
@@ -2177,3 +2176,5 @@ html body :is(.ji-search,.lawyers-search)>i{
 .mizan-section-nav__separator{flex:0 0 auto;color:var(--mizan-muted);font-size:var(--mizan-font-size-xs);opacity:.8}
 @media(max-width:600px){.mizan-section-nav{gap:var(--mizan-space-3);margin-bottom:var(--mizan-space-3)}.mizan-section-nav__back{min-height:var(--mizan-control-min-height);padding:var(--mizan-space-2) var(--mizan-space-3)}.mizan-section-nav__trail{gap:var(--mizan-space-1-5);font-size:var(--mizan-font-size-sm)}}
 @media(prefers-reduced-motion:reduce){.mizan-section-nav__back{transition:none}.mizan-section-nav__back:hover{transform:none}}
+
+.mizan-article-page-topbar>.mizan-section-nav{flex:1 1 auto;width:auto;margin:0}

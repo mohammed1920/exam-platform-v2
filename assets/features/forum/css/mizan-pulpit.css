@@ -494,16 +494,6 @@ html[data-theme="light"] .mizan-read-btn:hover{
   background:var(--mizan-accent-tile-bg);
   transform:translateY(-1px);
 }
-.mizan-article-page-label{
-  color:var(--mizan-muted);
-  font-size:var(--mizan-font-size-2xs);
-  display:inline-flex;
-  align-items:center;
-  gap:var(--mizan-gap-tight);
-}
-.mizan-article-page-label i{
-  color:var(--mizan-accent-text);
-}
 .mizan-article-share{
   display:inline-flex;
   align-items:center;
@@ -650,9 +640,6 @@ html[data-theme="light"] .mizan-read-btn:hover{
   .mizan-article-reading-footer{
     align-items:flex-start;
     flex-direction:column;
-  }
-  .mizan-article-page-label{
-    display:none;
   }
 }
 /* اسم المساهم في صفحة المقال قابل للضغط لفتح البروفايل */
