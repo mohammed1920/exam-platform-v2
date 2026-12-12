@@ -6,12 +6,11 @@
   const categoryRoot=document.getElementById('services-categories');
   const resultsRoot=document.getElementById('services-results');
   const searchInput=document.getElementById('services-search-input');
-  const backButton=document.getElementById('services-back');
   const toolbar=document.querySelector('.services-toolbar');
   const toolbarTitle=toolbar?.querySelector('h3');
   const toolbarDescription=toolbar?.querySelector('p');
   const searchLabel=searchInput?.closest('.services-search');
-  if(!categoryRoot||!resultsRoot||!searchInput||!backButton||!toolbar||!toolbarTitle||!toolbarDescription)return;
+  if(!categoryRoot||!resultsRoot||!searchInput||!toolbar||!toolbarTitle||!toolbarDescription)return;
   let categoryBackButton=null;
 
   function escapeHtml(value){
@@ -102,7 +101,6 @@
     }
     renderServices();
   });
-  backButton.addEventListener('click',()=>window.app?.navigateTo?.('home'));
   async function init(){
     try{
       const response=await fetch(DATA_URL,{cache:'no-store'});
