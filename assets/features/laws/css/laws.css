@@ -1,8 +1,6 @@
 /* واجهة القوانين العراقية — تستخدم نظام ألوان ميزان المركزي. */
 .laws-section{padding:var(--mizan-space-4,16px);direction:rtl}
 .laws-page{width:min(100%,1000px);margin:0 auto;padding-bottom:32px;color:var(--mizan-text)}
-.laws-page-header{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:100%;margin-inline:auto}
-.laws-page-header .mizan-section-hero-heading{width:100%;margin-inline:auto;text-align:center}
 .laws-back-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-md,12px);background:var(--mizan-card);color:var(--mizan-text);font:inherit;font-weight:700;cursor:pointer}
 .laws-page-header>.laws-back-btn{float:right;color:var(--mizan-text);background:var(--mizan-surface);border-color:var(--mizan-border)}
 .laws-eyebrow{margin:0 0 5px;color:var(--mizan-primary-600);font-size:var(--mizan-font-size-xs);font-weight:800}
