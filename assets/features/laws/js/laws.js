@@ -52,9 +52,9 @@
     if (!target) return;
     target.innerHTML = `
       <div class="laws-page">
-        <header class="laws-page-header mizan-section-hero">
+        <section class="mizan-section-hero">
           <div class="mizan-section-hero-heading"><h1>القوانين العراقية</h1></div>
-        </header>
+        </section>
         <div class="laws-list-toolbar">
           <div><h2>التشريعات المتاحة</h2></div>
           <span class="laws-count" data-laws-count>—</span>

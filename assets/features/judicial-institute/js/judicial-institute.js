@@ -52,7 +52,7 @@
   }
   function shell(content,showHomeHeading){
     const heading=showHomeHeading
-      ? '<header class="ji-header mizan-section-hero ji-header-home"><div class="mizan-section-hero-heading"><h1>المعهد القضائي</h1></div></header>'
+      ? '<section class="mizan-section-hero"><div class="mizan-section-hero-heading"><h1>المعهد القضائي</h1></div></section>'
       : '';
     return '<div class="ji-shell" dir="rtl">'+heading+content+'</div>';
   }
