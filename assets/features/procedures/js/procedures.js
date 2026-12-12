@@ -178,7 +178,8 @@
       icon:category.icon,
       count:counts[category.id],
       unit:'إجراء',
-      action:'category:'+category.id
+      action:'category:'+category.id,
+      variant:'wide'
     }));
     cards.push({
       title:'إقامة الدعوى بصورة عامة',
