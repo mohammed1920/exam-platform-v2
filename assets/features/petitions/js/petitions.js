@@ -354,7 +354,7 @@
     const root=document.getElementById('petition-browse');if(!root)return;
     const q=String(query||'').trim().toLowerCase();const source=items||state.templates;
     const filtered=source.filter(t=>!q||[t.name,t.category,t.description].join(' ').toLowerCase().includes(q));
-    root.innerHTML='<button class="back-btn petition-category-back" id="petition-category-back"><i class="fas fa-arrow-right"></i> الأقسام</button><div class="petition-category-heading"><span>'+esc(category.name)+'</span></div><div class="petition-tools"><label><i class="fas fa-search"></i><input id="petition-search" placeholder="ابحث ضمن نماذج هذا القسم..."></label><span id="petition-count">'+filtered.length+' نموذج</span></div><div id="petition-template-grid" class="petition-template-grid"></div>';
+    root.innerHTML='<button class="back-btn petition-category-back" id="petition-category-back"><i class="fas fa-arrow-right"></i> الأقسام</button><div class="petition-tools"><label><i class="fas fa-search"></i><input id="petition-search" placeholder="ابحث ضمن نماذج هذا القسم..."></label><span id="petition-count">'+filtered.length+' نموذج</span></div><div id="petition-template-grid" class="petition-template-grid"></div>';
     const categoryBack=document.getElementById('petition-category-back');categoryBack.onclick=()=>navigateBack('categories');
     window.MizanSectionNavigation?.wrapButton(categoryBack,{section:'العرائض والطلبات',trail:[category.name]});
     document.getElementById('petition-search').oninput=e=>drawTemplateCards(e.target.value,category,source);
