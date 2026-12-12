@@ -51,9 +51,7 @@
     return file.questions;
   }
   function shell(content){
-    const showBack=state.level!=='home';
-    return '<div class="ji-shell" dir="rtl"><header class="ji-header mizan-section-hero '+(showBack?'ji-header-inner':'ji-header-home')+'">'+
-      (showBack?'<button class="ji-back" type="button" data-ji-action="back" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>رجوع</span></button>':'')+
+    return '<div class="ji-shell" dir="rtl"><header class="ji-header mizan-section-hero ji-header-home">'+
       '<div class="mizan-section-hero-heading"><h1>المعهد القضائي</h1></div>'+
       '</header>'+content+
       '</div>';
