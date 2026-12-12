@@ -55,7 +55,6 @@
     return '<div class="ji-shell" dir="rtl"><header class="ji-header mizan-section-hero '+(showBack?'ji-header-inner':'ji-header-home')+'">'+
       (showBack?'<button class="ji-back" type="button" data-ji-action="back" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>رجوع</span></button>':'')+
       '<div class="mizan-section-hero-heading"><h1>المعهد القضائي</h1></div>'+
-      (showBack?'':'<p class="ji-brand-description">مساحة منظمة للتحضير لامتحانات المعهد القضائي ومراجعة المواد القانونية.</p>')+
       '</header>'+content+
       '</div>';
   }
@@ -149,7 +148,7 @@
   function renderSubjects(){
     const entry=yearEntry(state.year), available=entry&&Array.isArray(entry.subjects)?entry.subjects:[], count=yearQuestionCount(entry);
     return shell('<section class="ji-breadcrumb"><button type="button" data-ji-action="years">الأرشيف</button><i class="fas fa-chevron-left"></i><span>امتحانات '+esc(state.year)+'</span></section>'+
-      '<section class="ji-intro ji-intro-compact mizan-section-hero"><span class="ji-kicker">أرشيف سنة '+esc(state.year)+'</span><div class="mizan-section-hero-heading"><h2>اختر المادة القانونية</h2></div><p>تصفح الأسئلة حسب المادة، مع المحافظة على ترتيبها ونصوصها.</p><div class="ji-stats ji-stats-single"><div><strong>'+count+'</strong><span>سؤال متاح لهذه السنة</span></div><div><strong>'+available.length+'</strong><span>مواد متاحة لهذه السنة</span></div></div></section>'+
+      '<section class="ji-intro ji-intro-compact mizan-section-hero"><div class="mizan-section-hero-heading"><h2>اختر المادة القانونية</h2></div><div class="ji-stats ji-stats-single"><div><strong>'+count+'</strong><span>سؤال متاح لهذه السنة</span></div><div><strong>'+available.length+'</strong><span>مواد متاحة لهذه السنة</span></div></div></section>'+
       '<section class="ji-panel"><div class="ji-section-heading"><div><span class="ji-kicker">المواد الدراسية</span><h2>مواد المعهد القضائي</h2></div></div><div class="ji-subject-grid">'+available.map((item,i)=>{
         const s=subject(item.subjectId);if(!s)return '';
         const total=Number(item.questionCount||0);

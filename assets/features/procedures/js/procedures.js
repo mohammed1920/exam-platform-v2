@@ -51,7 +51,6 @@
           <div class="mizan-section-hero-heading">
             <h2>إجراءات الدعاوى والمعاملات</h2>
           </div>
-          <p>دليل عملي منظم للإجراءات القضائية في العراق</p>
         </section>
         <div id="procedures-feedback" class="procedures-feedback" role="status" hidden></div>
         <div id="procedures-access-state" class="procedures-access-state"></div>

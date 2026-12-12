@@ -54,7 +54,6 @@
       <div class="laws-page">
         <header class="laws-page-header mizan-section-hero">
           <div class="mizan-section-hero-heading"><h1>القوانين العراقية</h1></div>
-          <p>تصفح التشريعات العراقية واطّلع على الديباجات والمواد القانونية بطريقة منظمة.</p>
         </header>
         <div class="laws-list-toolbar">
           <div><h2>التشريعات المتاحة</h2></div>
@@ -104,7 +103,6 @@
         <div class="laws-top-actions"><button type="button" class="laws-back-btn" data-laws-list-back><i class="fas fa-arrow-right"></i> قائمة القوانين</button></div>
         <header class="laws-detail-header mizan-section-hero">
           <div class="mizan-section-hero-heading"><h1>${escapeHtml(meta.name)}</h1></div>
-          <p class="laws-subtitle">${escapeHtml(meta.description || 'اختر طريقة الاطلاع على نص القانون')}</p>
         </header>
         <div class="laws-choice-grid">
           <button type="button" class="laws-choice-card" data-law-read><span><i class="fas fa-book-open"></i></span><strong>قراءة القانون كاملًا</strong><small>عرض الديباجة والمواد بالتسلسل</small></button>
