@@ -562,6 +562,7 @@ class ExamApp {
     if (!header || !container) return;
 
     header.innerHTML = `<h2>${this.escapeHtml(this.currentBook.title)}</h2><p>اختر الفصل الذي تريد بدء امتحانه:</p>`;
+    window.MizanSectionNavigation?.wrapButton(document.getElementById('back-to-books'),{section:'الكتب',trail:[this.currentBook.title]});
     container.innerHTML = '';
 
     const chapterCount = Number(this.currentBook.chapters) || 0;
@@ -1239,7 +1240,11 @@ class ExamApp {
     if (customExamEntryBtn) customExamEntryBtn.onclick = () => this.showCustomExamSetup();
 
     const customExamBackBtn = document.getElementById('custom-exam-back-btn');
-    if (customExamBackBtn) customExamBackBtn.onclick = () => this.navigateTo('home');
+    if (customExamBackBtn) {
+      customExamBackBtn.onclick = () => this.navigateTo('home');
+      window.MizanSectionNavigation?.wrapButton(customExamBackBtn,{section:'الكتب',trail:['الاختبار العشوائي']});
+    }
+    window.MizanSectionNavigation?.wrapButton(document.getElementById('back-from-review'),{section:'الاختبارات',trail:['مراجعة الإجابات الخاطئة']});
 
     const customExamStartBtn = document.getElementById('custom-exam-start-btn');
     if (customExamStartBtn) customExamStartBtn.onclick = () => this.handleCustomExamStart();
