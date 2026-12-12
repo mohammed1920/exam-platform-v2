@@ -127,7 +127,7 @@
         return;
       }
       const script = document.createElement('script');
-      script.src = 'assets/features/laws/js/laws.js?v=1.7';
+      script.src = 'assets/features/laws/js/laws.js?v=1.8';
       script.dataset.mizanLawsLoader = '1';
       script.onload = () => window.mizanLaws ? resolve(window.mizanLaws) : reject(new Error('تعذر تهيئة قسم القوانين'));
       script.onerror = () => reject(new Error('تعذر تحميل قسم القوانين'));
@@ -211,7 +211,7 @@
         return;
       }
       const script = document.createElement('script');
-      script.src = 'assets/features/petitions/js/petitions.js?v=3.13';
+      script.src = 'assets/features/petitions/js/petitions.js?v=3.14';
       script.dataset.petitionsLoader = '1';
       script.onload = () => resolve(window.petitions);
       script.onerror = () => reject(new Error('تعذر تحميل قسم العرائض والطلبات'));

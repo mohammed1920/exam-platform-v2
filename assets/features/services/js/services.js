@@ -72,9 +72,10 @@
         window.MizanSectionNavigation?.wrapButton(categoryBackButton,{section:'بوابة الخدمات',trail:[category.label]});
       }
       categoryBackButton.hidden=false;
+      categoryBackButton.closest('.mizan-section-nav')?.removeAttribute('hidden');
       searchInput.placeholder='ابحث داخل '+category.label;
     }else{
-      if(categoryBackButton)categoryBackButton.hidden=true;
+      if(categoryBackButton){categoryBackButton.hidden=true;categoryBackButton.closest('.mizan-section-nav')?.setAttribute('hidden','');}
       searchInput.placeholder='ابحث عن موقع أو تطبيق أو خدمة';
       state.query='';
       searchInput.value='';

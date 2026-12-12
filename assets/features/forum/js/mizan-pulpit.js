@@ -302,8 +302,7 @@
         '<div class="mizan-article-page">' +
           '<div class="mizan-article-page-topbar">' +
             '<button type="button" class="mizan-article-back" data-mizan-article-back><i class="fas fa-arrow-right"></i><span>العودة إلى المشاركات</span></button>' +
-            '<span class="mizan-article-page-label"><i class="fas fa-feather-pointed"></i> منبر ميزان</span>' +
-            '<button type="button" class="mizan-article-share" data-mizan-share-article="' + esc(doc.id) + '" data-article-title="' + esc(a.title || 'مقال من منبر ميزان') + '"><i class="fas fa-share-nodes"></i><span>مشاركة المقال</span></button>' +
+             '<button type="button" class="mizan-article-share" data-mizan-share-article="' + esc(doc.id) + '" data-article-title="' + esc(a.title || 'مقال من منبر ميزان') + '"><i class="fas fa-share-nodes"></i><span>مشاركة المقال</span></button>' +
           '</div>' +
           '<article class="mizan-article-reading">' +
             '<div class="mizan-article-reading-meta"><span>' + esc(a.type || 'مقالة قانونية') + '</span><time>' + esc(formatDate(a.publishedAt || a.createdAt)) + '</time></div>' +
