@@ -7,10 +7,8 @@
   const resultsRoot=document.getElementById('services-results');
   const searchInput=document.getElementById('services-search-input');
   const toolbar=document.querySelector('.services-toolbar');
-  const toolbarTitle=toolbar?.querySelector('h3');
-  const toolbarDescription=toolbar?.querySelector('p');
   const searchLabel=searchInput?.closest('.services-search');
-  if(!categoryRoot||!resultsRoot||!searchInput||!toolbar||!toolbarTitle||!toolbarDescription)return;
+  if(!categoryRoot||!resultsRoot||!searchInput||!toolbar)return;
   let categoryBackButton=null;
 
   function escapeHtml(value){
@@ -57,24 +55,20 @@
     state.activeCategory=category?category.id:null;
     categoryRoot.hidden=!!category;
     resultsRoot.hidden=!category;
-    toolbarTitle.textContent=category?category.label:'استكشف الخدمات';
-    toolbarDescription.textContent=category?'تصفح الخدمات المتاحة ضمن هذا القسم.':'مصادر وأدوات مختارة في مكان واحد.';
     if(searchLabel)searchLabel.hidden=false;
     if(category){
       if(!categoryBackButton){
         categoryBackButton=document.createElement('button');
         categoryBackButton.type='button';
-        categoryBackButton.className='services-back services-category-back';
-        categoryBackButton.innerHTML='<i class="fas fa-arrow-right" aria-hidden="true"></i> العودة إلى التصنيفات';
+        categoryBackButton.className='services-category-back';
+        categoryBackButton.innerHTML='<i class="fas fa-arrow-right" aria-hidden="true"></i><span>رجوع للتصنيفات</span>';
         categoryBackButton.addEventListener('click',()=>history.back());
         toolbar.parentElement.insertBefore(categoryBackButton,toolbar);
-        window.MizanSectionNavigation?.wrapButton(categoryBackButton,{section:'بوابة الخدمات',trail:[category.label]});
       }
       categoryBackButton.hidden=false;
-      categoryBackButton.closest('.mizan-section-nav')?.removeAttribute('hidden');
       searchInput.placeholder='ابحث داخل '+category.label;
     }else{
-      if(categoryBackButton){categoryBackButton.hidden=true;categoryBackButton.closest('.mizan-section-nav')?.setAttribute('hidden','');}
+      if(categoryBackButton)categoryBackButton.hidden=true;
       searchInput.placeholder='ابحث عن موقع أو تطبيق أو خدمة';
       state.query='';
       searchInput.value='';
@@ -96,8 +90,6 @@
       const searching=!!state.query.trim();
       categoryRoot.hidden=searching;
       resultsRoot.hidden=!searching;
-      toolbarTitle.textContent=searching?'نتائج البحث':'استكشف الخدمات';
-      toolbarDescription.textContent=searching?'نتائج البحث في جميع أقسام بوابة الخدمات.':'مصادر وأدوات مختارة في مكان واحد.';
     }
     renderServices();
   });
