@@ -1,8 +1,6 @@
 /* المعهد القضائي — يستهلك نظام الألوان ورموز التصميم المركزية في ميزان. */
 .judicial-institute-section{box-sizing:border-box;width:100%;max-width:var(--mizan-content-width-wide);min-width:0;margin-inline:auto;padding:var(--mizan-space-5) var(--mizan-content-padding) var(--mizan-section-content-bottom-safe);color:var(--mizan-text);direction:rtl;text-align:right;overflow-x:clip}.judicial-institute-section *,.judicial-institute-section *::before,.judicial-institute-section *::after{box-sizing:border-box}
 .ji-shell{display:grid;gap:var(--mizan-space-5);width:100%;max-width:100%;min-width:0;color:var(--mizan-text);direction:rtl}
-.ji-header-home{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:100%;margin-inline:auto}
-.ji-header-home .mizan-section-hero-heading{width:100%;margin-inline:auto;text-align:center}
 .ji-kicker{display:block;color:var(--mizan-primary-500);font-size:var(--mizan-font-size-xs);font-weight:800}
 
 .ji-stats{display:flex;flex-wrap:wrap;gap:var(--mizan-space-3);margin-top:var(--mizan-space-5)}
