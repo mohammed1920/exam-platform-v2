@@ -531,18 +531,18 @@ html:is([data-theme="light"],[data-admin-theme="light"]){
 /* Chapter CTA and app-install button tokens. */
 :root{
   --mizan-chapter-button-shadow:0 7px 16px color-mix(in srgb,var(--mizan-black) 16%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mizan-white) 20%,transparent);
-  --mizan-install-button-bg:linear-gradient(135deg,color-mix(in srgb,var(--mizan-bg-dark) 96%,transparent),var(--mizan-header-glass-deep));
-  --mizan-install-button-fg:var(--mizan-primary-300);
-  --mizan-install-button-border:var(--mizan-primary-500-border);
-  --mizan-install-button-border-hover:var(--mizan-primary-300);
-  --mizan-install-button-shadow:0 5px 16px color-mix(in srgb,var(--mizan-black) 14%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mizan-white) 6%,transparent);
+  --mizan-install-button-bg:var(--mizan-gold-gradient);
+  --mizan-install-button-fg:var(--mizan-bg-dark);
+  --mizan-install-button-border:var(--mizan-gold-border-strong);
+  --mizan-install-button-border-hover:var(--mizan-gold-primary);
+  --mizan-install-button-shadow:var(--mizan-shadow-tone-gold);
 }
 html:is([data-theme="light"],[data-admin-theme="light"]){
-  --mizan-install-button-bg:color-mix(in srgb,var(--mizan-white) 97%,transparent);
-  --mizan-install-button-fg:var(--mizan-primary-700);
-  --mizan-install-button-border:var(--mizan-header-gold-accent);
-  --mizan-install-button-border-hover:var(--mizan-header-gold-accent);
-  --mizan-install-button-shadow:0 8px 24px color-mix(in srgb,var(--mizan-bg-dark) 14%,transparent);
+  --mizan-install-button-bg:var(--mizan-primary-500);
+  --mizan-install-button-fg:var(--mizan-white);
+  --mizan-install-button-border:var(--mizan-primary-600);
+  --mizan-install-button-border-hover:var(--mizan-primary-700);
+  --mizan-install-button-shadow:0 8px 20px color-mix(in srgb,var(--mizan-primary-700) 20%,transparent);
 }
 
 /* Secondary, outline, and soft button variants. */
