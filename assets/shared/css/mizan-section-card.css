@@ -105,6 +105,11 @@ button.mizan-section-card:focus-visible{
   align-self:center;
   margin-top:0;
 }
+.mizan-section-card__arrow{
+  flex:0 0 auto;
+  color:var(--mizan-section-card-text-muted);
+  font-size:var(--mizan-font-size-sm);
+}
 .mizan-section-card--disabled{
   border-style:dashed;
   border-color:var(--mizan-section-card-disabled-border);
