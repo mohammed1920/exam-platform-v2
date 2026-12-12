@@ -16,6 +16,11 @@
       "icon": "fa-scale-balanced"
     },
     {
+      "id": "unions",
+      "label": "النقابات والاتحادات العراقية",
+      "icon": "fa-people-group"
+    },
+    {
       "id": "apps",
       "label": "التطبيقات الخدمية",
       "icon": "fa-mobile-screen-button"
@@ -699,6 +704,106 @@
         "Android"
       ],
       "logo": "https://play-lh.googleusercontent.com/E7uvqIgIsh3xVApjh0zJVH5-HZX8jLZyEC67mtGqqZWG4C0d3vwcIkUqdd3BMLP1SXsUrUPBzoIIYzTuqVoJm0k=w240-h480"
+    },
+    {
+      "id": "iraqi-bar-association",
+      "name": "نقابة المحامين العراقيين",
+      "description": "الموقع الرسمي لنقابة المحامين العراقيين، لمتابعة أخبار النقابة وخدمات الانتماء وتسجيل المكاتب والبحث في جدول المحامين والشكاوى.",
+      "url": "https://lawyers.gov.iq/",
+      "icon": "fa-scale-balanced",
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Flawyers.gov.iq&sz=128",
+      "category": "unions",
+      "tags": [
+        "نقابة",
+        "نقابات العراق",
+        "اتحادات مهنية"
+      ]
+    },
+    {
+      "id": "iraqi-engineers-syndicate",
+      "name": "نقابة المهندسين العراقية",
+      "description": "الموقع الرسمي لنقابة المهندسين العراقية، ويضم معلومات النقابة وفروعها وخدماتها المهنية.",
+      "url": "https://www.ieu-iq.org/",
+      "icon": "fa-helmet-safety",
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.ieu-iq.org&sz=128",
+      "category": "unions",
+      "tags": [
+        "نقابة",
+        "نقابات العراق",
+        "اتحادات مهنية"
+      ]
+    },
+    {
+      "id": "iraqi-journalists-syndicate",
+      "name": "نقابة الصحفيين العراقيين",
+      "description": "الموقع الرسمي لنقابة الصحفيين العراقيين، لمتابعة أخبار النقابة ومكتبتها وأبوابها المهنية والإعلامية.",
+      "url": "https://iraqijs.org/",
+      "icon": "fa-newspaper",
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Firaqijs.org&sz=128",
+      "category": "unions",
+      "tags": [
+        "نقابة",
+        "نقابات العراق",
+        "اتحادات مهنية"
+      ]
+    },
+    {
+      "id": "iraqi-medical-association",
+      "name": "نقابة أطباء العراق",
+      "description": "الموقع الرسمي لنقابة أطباء العراق، ويقدم معلومات النقابة وخدمات الانتساب وتجديد الهوية والأخبار والقوانين المهنية.",
+      "url": "https://www.ima.org.iq/",
+      "icon": "fa-user-doctor",
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.ima.org.iq&sz=128",
+      "category": "unions",
+      "tags": [
+        "نقابة",
+        "نقابات العراق",
+        "اتحادات مهنية"
+      ]
+    },
+    {
+      "id": "iraqi-pharmacists-association",
+      "name": "نقابة صيادلة العراق",
+      "description": "الموقع الرسمي لنقابة صيادلة العراق، ويضم الخدمات الإلكترونية وتجديد الهوية وإجازات الصيدليات والتحقق من العضوية.",
+      "url": "https://ipa.org.iq/",
+      "icon": "fa-prescription-bottle-medical",
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fipa.org.iq&sz=128",
+      "category": "unions",
+      "tags": [
+        "نقابة",
+        "نقابات العراق",
+        "اتحادات مهنية"
+      ]
+    },
+    {
+      "id": "iraqi-teachers-union",
+      "name": "نقابة المعلمين العراقيين",
+      "description": "الموقع الرسمي لنقابة المعلمين العراقيين، لمتابعة أخبار النقابة وقوانينها وفروعها وخدماتها المهنية.",
+      "url": "https://www.iqteachers-union.com/",
+      "icon": "fa-chalkboard-teacher",
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.iqteachers-union.com&sz=128",
+      "category": "unions",
+      "tags": [
+        "نقابة",
+        "نقابات العراق",
+        "اتحادات مهنية"
+      ]
+    },
+    {
+      "id": "iraqi-national-library",
+      "name": "دار الكتب والوثائق الوطنية",
+      "description": "الموقع الرسمي لدار الكتب والوثائق الوطنية التابعة لوزارة الثقافة، للبحث في المصادر والموجودات والكتب والوثائق والرسائل الجامعية، والتعرف على خدمات الدار للباحثين.",
+      "category": "research",
+      "url": "https://www.iraqnla.gov.iq/",
+      "logo": "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.iraqnla.gov.iq&sz=128",
+      "icon": "fa-book-open",
+      "tags": [
+        "دار الكتب والوثائق",
+        "المكتبة الوطنية",
+        "الوثائق العراقية",
+        "بحث ومراجع",
+        "مصادر"
+      ]
     }
   ]
 }
