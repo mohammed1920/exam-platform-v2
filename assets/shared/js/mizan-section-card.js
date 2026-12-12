@@ -25,8 +25,9 @@
       const content = '<span class="mizan-section-card__icon" aria-hidden="true"><i class="' +
         escapeHtml(item.icon || 'fas fa-file-lines') + '"></i></span>' +
         '<span class="mizan-section-card__copy"><strong class="mizan-section-card__title">' +
-        escapeHtml(item.title) + '</strong><small class="mizan-section-card__description">' +
-        escapeHtml(item.description) + '</small></span>' + badge +
+        escapeHtml(item.title) + '</strong>' +
+        (item.description ? '<small class="mizan-section-card__description">' +
+          escapeHtml(item.description) + '</small>' : '') + '</span>' + badge +
         (wide ? '<i class="fas fa-chevron-left mizan-section-card__arrow" aria-hidden="true"></i>' : '');
 
       if (disabled) {
