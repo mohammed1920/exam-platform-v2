@@ -314,6 +314,8 @@
   --mizan-laws-title-gap:var(--mizan-gap-tight);
   --mizan-laws-section-title-size:clamp(18px,3.5vw,30px);
   --mizan-laws-card-title-size:clamp(14px,1.7vw,18px);
+  --mizan-section-hero-title-size:clamp(1.8rem,4vw,2.5rem);
+  --mizan-section-hero-title-size-mobile:clamp(1.55rem,6vw,2rem);
 }
 @media (max-width:650px){
   :root{

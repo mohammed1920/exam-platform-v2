@@ -1749,13 +1749,8 @@ html:is([data-theme="light"],[data-admin-theme="light"]) body .exam-dashboard-ta
 .mizan-section-hero-heading{display:block;width:100%;min-width:0;text-align:center}
 .mizan-section-hero-heading h1,.mizan-section-hero-heading h2{
   margin:0;color:var(--mizan-heading);font-family:var(--mizan-font-family-display);
-  font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;line-height:1.35;letter-spacing:-.02em;
+  font-size:var(--mizan-section-hero-title-size);font-weight:900;line-height:1.35;letter-spacing:-.02em;
   text-align:center;text-wrap:balance;
-}
-.mizan-section-hero .ji-kicker{margin:0 0 var(--mizan-space-1);color:var(--mizan-primary-600);font-size:var(--mizan-font-size-xs);font-weight:800}
-.mizan-section-hero>p,.mizan-section-hero .laws-subtitle,.mizan-section-hero .ji-brand-description{
-  max-width:680px;margin:var(--mizan-space-2) auto 0;color:var(--mizan-muted);
-  font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.8;text-align:center;
 }
 .mizan-section-hero .home-hero-actions,.mizan-section-hero .mizan-pulpit-hero-actions{
   position:static;justify-content:center;align-self:stretch;margin-top:var(--mizan-space-3);padding-top:0;
@@ -1766,8 +1761,7 @@ html:is([data-theme="light"],[data-admin-theme="light"]) body .exam-dashboard-ta
 .ji-header.mizan-section-hero .ji-back{align-self:flex-start}
 @media(max-width:600px){
   .mizan-section-hero{gap:var(--mizan-space-2)}
-  .mizan-section-hero-heading h1,.mizan-section-hero-heading h2{font-size:clamp(1.55rem,6vw,2rem)}
-  .mizan-section-hero>p,.mizan-section-hero .laws-subtitle,.mizan-section-hero .ji-brand-description{font-size:var(--mizan-font-size-sm)}
+  .mizan-section-hero-heading h1,.mizan-section-hero-heading h2{font-size:var(--mizan-section-hero-title-size-mobile)}
 }
 
 /* Shared card system: all non-book cards inherit the central Mizan palette.

@@ -1,8 +1,5 @@
 /* Mizan lawyer directory — shared design tokens only. */
 .lawyers-section{width:min(100%,1120px);margin-inline:auto;padding:var(--mizan-space-4) var(--mizan-space-5) 36px;color:var(--mizan-text)}
-.lawyers-hero{display:block;width:100%;margin:0 auto var(--mizan-space-5);padding:var(--mizan-space-4) 0 var(--mizan-space-2);text-align:center;background:transparent;border:0;box-shadow:none}
-.lawyers-hero h2{margin:0;color:var(--mizan-heading);font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;line-height:1.35;letter-spacing:-.02em}
-.lawyers-hero p{max-width:680px;margin:var(--mizan-space-2) auto 0;color:var(--mizan-muted);font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.8}
 .lawyers-regions{display:flex;justify-content:center;gap:var(--mizan-space-2);flex-wrap:wrap;margin:0 0 var(--mizan-space-1)}
 .lawyers-region-chip{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:var(--mizan-space-2) var(--mizan-space-4);border:1px solid var(--mizan-border);border-radius:var(--mizan-radius-pill);background:var(--mizan-surface);color:var(--mizan-muted);font:inherit;font-size:var(--mizan-font-size-xs);font-weight:700;cursor:pointer;transition:var(--mizan-transition-standard)}
 .lawyers-region-chip:hover{border-color:var(--mizan-primary-500);color:var(--mizan-heading)}
