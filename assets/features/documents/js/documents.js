@@ -681,6 +681,7 @@ $('savedProjects').onclick=async event=>{
   }
 };
 $('documents-back').onclick=()=>{if(window.app?.navigateTo)window.app.navigateTo('home');};
+window.MizanSectionNavigation?.wrapButton($('documents-back'),{section:'ميزان',trail:['مستمسكاتي']});
 refreshSavedProjects().catch(error=>console.warn('Local document storage is unavailable:',error));
 
 })();

@@ -69,6 +69,7 @@
         categoryBackButton.innerHTML='<i class="fas fa-arrow-right" aria-hidden="true"></i> العودة إلى التصنيفات';
         categoryBackButton.addEventListener('click',()=>history.back());
         toolbar.parentElement.insertBefore(categoryBackButton,toolbar);
+        window.MizanSectionNavigation?.wrapButton(categoryBackButton,{section:'بوابة الخدمات',trail:[category.label]});
       }
       categoryBackButton.hidden=false;
       searchInput.placeholder='ابحث داخل '+category.label;

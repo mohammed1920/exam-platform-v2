@@ -314,8 +314,9 @@
             '<div class="mizan-article-reading-footer"><span>نُشر في منبر ميزان</span><button type="button" class="mizan-article-back" data-mizan-article-back><i class="fas fa-arrow-right"></i> العودة إلى المشاركات</button></div>' +
           '</article>' +
         '</div>';
-      page.querySelectorAll('[data-mizan-article-back]').forEach(btn => {
+      page.querySelectorAll('[data-mizan-article-back]').forEach((btn,index) => {
         btn.onclick = () => window.mizanPulpit?.open();
+        if(index===0)window.MizanSectionNavigation?.wrapButton(btn,{section:'منبر ميزان',trail:[a.title||'المقال']});
       });
       articleHtmlCache.set(id, page.innerHTML);
       window.scrollTo({top:0, behavior:'smooth'});

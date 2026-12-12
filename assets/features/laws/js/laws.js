@@ -114,7 +114,9 @@
         </div>
         <div class="laws-content" data-law-content><div class="laws-loading" role="status">سيتم تحميل نص القانون عند اختيار القراءة أو البحث عن مادة.</div></div>
       </div>`;
-    target.querySelector('[data-laws-list-back]').addEventListener('click', renderLawList);
+    const backButton=target.querySelector('[data-laws-list-back]');
+    backButton.addEventListener('click', renderLawList);
+    window.MizanSectionNavigation?.wrapButton(backButton,{section:'القوانين العراقية',trail:[meta.name]});
     target.querySelector('[data-law-read]').addEventListener('click', () => loadAndRender(meta, null));
     target.querySelector('[data-law-search-form]').addEventListener('submit', event => {
       event.preventDefault();
