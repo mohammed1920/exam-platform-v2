@@ -27,18 +27,16 @@
       const oldTrail=existing.querySelector('.mizan-section-nav__trail');
       if(oldTrail)oldTrail.outerHTML=trailMarkup(options?.section,options?.trail);
       button.classList.add('mizan-section-nav__back');
+      button.innerHTML='<i class="fas fa-arrow-right" aria-hidden="true"></i><span>'+escapeHtml(options?.backLabel||'رجوع')+'</span>';
+      button.setAttribute('aria-label',options?.backLabel||'رجوع');
       return existing;
     }
     const nav=document.createElement('nav');
     nav.className='mizan-section-nav';
     nav.setAttribute('aria-label','مسار التنقل');
     button.classList.add('mizan-section-nav__back');
-    if(!button.querySelector('i')){
-      const icon=document.createElement('i');
-      icon.className='fas fa-arrow-right';
-      icon.setAttribute('aria-hidden','true');
-      button.prepend(icon);
-    }
+    button.innerHTML='<i class="fas fa-arrow-right" aria-hidden="true"></i><span>'+escapeHtml(options?.backLabel||'رجوع')+'</span>';
+    button.setAttribute('aria-label',options?.backLabel||'رجوع');
     const parent=button.parentNode;
     parent.insertBefore(nav,button);
     nav.append(button);
