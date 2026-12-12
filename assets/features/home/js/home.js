@@ -114,26 +114,13 @@
 
   window.MizanHomeActions = { run };
 
-  let lawsLoadPromise = null;
+  // laws.js is a small feature controller loaded once with the application shell.
+  // Its legal JSON files remain lazy-loaded only after the user opens a law.
   function loadLaws() {
-    if (window.mizanLaws && typeof window.mizanLaws.open === 'function') return Promise.resolve(window.mizanLaws);
-    if (lawsLoadPromise) return lawsLoadPromise;
-    // laws.css is loaded once by index.html; do not replace its version or inject duplicates.
-    lawsLoadPromise = new Promise((resolve, reject) => {
-      const existing = document.querySelector('script[data-mizan-laws-loader]');
-      if (existing) {
-        existing.addEventListener('load', () => window.mizanLaws ? resolve(window.mizanLaws) : reject(new Error('تعذر تهيئة قسم القوانين')), { once: true });
-        existing.addEventListener('error', () => reject(new Error('تعذر تحميل قسم القوانين')), { once: true });
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = 'assets/features/laws/js/laws.js?v=2.0';
-      script.dataset.mizanLawsLoader = '1';
-      script.onload = () => window.mizanLaws ? resolve(window.mizanLaws) : reject(new Error('تعذر تهيئة قسم القوانين'));
-      script.onerror = () => reject(new Error('تعذر تحميل قسم القوانين'));
-      document.body.appendChild(script);
-    }).catch(error => { lawsLoadPromise = null; throw error; });
-    return lawsLoadPromise;
+    if (window.mizanLaws && typeof window.mizanLaws.open === 'function') {
+      return Promise.resolve(window.mizanLaws);
+    }
+    return Promise.reject(new Error('لم تتم تهيئة وحدة القوانين من ملفات التطبيق'));
   }
   window.loadMizanLaws = loadLaws;
 
