@@ -322,7 +322,8 @@
         icon:category.icon,
         count,
         unit:'نموذج',
-        action:'category:'+id
+        action:'category:'+id,
+        variant:'wide'
       };
     }).filter(Boolean);
     root.innerHTML=window.MizanSectionCard.renderGrid(cards)+
